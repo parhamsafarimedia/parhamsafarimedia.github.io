@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parham Safari · Reels for aesthetic doctors</title>
+<meta name="claude:search" content="Portfolio of Parham Safari, a medical marketer and video editor for aesthetic doctors. A dark editorial site: a hero wall of real Reel covers drifting in columns, before-and-after video pairs (one rebuilt in English, with sound), a coverflow of his most-viewed Reels with real stats in front of a floating wall of the 57 doctors he worked with, brand films, services, process, New Year pricing and FAQ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06080c;--ink:#f4f2ee;--dim:#8e949c;--line:#ffffff17;--a:#9fd6ff;--r:20px;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{display:block}
+.w{max-width:1240px;margin-inline:auto;padding-inline:24px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--a)}
+.lab{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:40px;font-weight:600;font-size:15px;transition:transform .3s,background .3s}
+.btn:hover{transform:translateY(-2px)}
+.b1{background:var(--ink);color:#06080c}
+.b2{border:1px solid #ffffff30}.b2:hover{background:#ffffff10}
+.grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:22px clamp(20px,4vw,48px);transition:padding .4s,background-color .4s,border-color .4s;border-bottom:1px solid transparent;background:linear-gradient(#06080cf0,#06080c99 60%,transparent)}
+nav.sc{background-image:none}
+nav.sc{padding-block:12px;background:#06080cb8;border-color:var(--line);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .mk{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:italic 400 24px/1 "Instrument Serif",serif;color:#06080c;background:linear-gradient(140deg,#fff,#9fd6ff);box-shadow:0 0 24px #9fd6ff55}
+.logo b{display:block;font-weight:600;font-size:15px;letter-spacing:-.01em;line-height:1.15}
+.logo small{display:block;font-size:12px;color:var(--dim)}
+.links{display:flex;gap:30px}
+.links a{position:relative;font-size:14px;color:#c3c7cd;transition:color .2s}
+.links a:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--a);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.links a:hover{color:var(--ink)}.links a:hover:after{transform:scaleX(1);transform-origin:left}
+.nc{justify-self:end;display:inline-flex;align-items:center;gap:10px;padding:11px 18px 11px 14px;border-radius:40px;font-size:14px;font-weight:600;color:var(--ink);border:1px solid #9fd6ff55;background:linear-gradient(#9fd6ff14,#9fd6ff05);transition:background .3s,border-color .3s}
+.nc:hover{background:#9fd6ff22;border-color:var(--a)}
+.nc svg{width:18px;height:18px;fill:#3ad07a}
+
+/* hero */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden}
+.par{position:absolute;inset:0;transition:translate 1.2s cubic-bezier(.2,.8,.2,1)}
+.cols{position:absolute;inset:-30vh -12vw;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;transform:perspective(1800px) rotateX(26deg) rotate(-9deg) scale(.92);transform-origin:50% 45%}
+.col{overflow:hidden}
+.track{display:flex;flex-direction:column;gap:14px;animation:up var(--d,60s) linear infinite}
+.col:nth-child(even) .track{animation-name:down}
+@keyframes up{to{transform:translateY(-50%)}}@keyframes down{from{transform:translateY(-50%)}to{transform:none}}
+.tile{aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#11151c;box-shadow:0 20px 50px #0008,inset 0 0 0 1px #ffffff14}
+.tile.v{box-shadow:0 0 0 1px #9fd6ff40,0 20px 60px #9fd6ff22}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover}
+.veil{position:absolute;inset:0;background:radial-gradient(44% 52% at 50% 56%,#06080cf2 0%,#06080cd8 48%,#06080c78 78%,#06080c40 100%),linear-gradient(#06080c 0%,transparent 16%,transparent 72%,#06080c 100%)}
+.hc{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:90px 20px 40px}
+.hero h1{text-shadow:0 10px 60px #000c;font-size:clamp(50px,9vw,144px);line-height:.92;letter-spacing:-.045em;font-weight:700;margin:18px 0 22px}
+.hero h1 em{font-size:1.08em;letter-spacing:-.02em}
+.hero p{max-width:560px;margin:0 auto;color:#d6d9de;font-size:18px;text-shadow:0 2px 20px #000}
+.hero .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.hstats{display:flex;justify-content:center;gap:34px;margin-top:44px;flex-wrap:wrap}
+.hstats div{text-align:left}.hstats b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1}.hstats span{font-size:13px;color:var(--dim)}
+.hstats i{width:1px;background:var(--line)}
+
+section{position:relative;padding:130px 0 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:50px;flex-wrap:wrap}
+h2{font-size:clamp(38px,5.4vw,78px);line-height:.98;letter-spacing:-.04em;font-weight:700;margin:12px 0 0}
+.head p{max-width:400px;color:var(--dim);margin:0}
+
+/* before / after */
+.pair{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;padding:44px 0;border-top:1px solid var(--line)}
+.pair:last-child{border-bottom:1px solid var(--line)}
+.pair .n{font-size:13px;color:var(--dim)}
+.pair h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;margin:10px 0 14px;font-weight:600;line-height:1.05}
+.pair ul{list-style:none;padding:0;margin:0;color:#c3c7cd}
+.pair li{padding:10px 0;border-top:1px solid var(--line);display:flex;gap:12px}
+.pair li:before{content:"→";color:var(--a)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vbox{position:relative;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:#11151c;border:1px solid var(--line)}
+.vbox video{width:100%;height:100%;object-fit:cover}
+.vs figure{margin:0}
+.vs figcaption{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;color:var(--ink);font-weight:500}
+.vs figcaption span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:500}
+.vs figcaption i{width:7px;height:7px;border-radius:50%;background:#ffffff40}
+.vs .aft figcaption i{background:var(--a);box-shadow:0 0 12px var(--a)}
+.vs .aft .vbox{box-shadow:0 0 0 1px #9fd6ff55,0 30px 80px #9fd6ff1f}
+.tag{position:absolute;top:12px;left:12px;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600;background:#06080cb0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line)}
+.vbox.after .tag{background:var(--ink);color:#06080c}
+
+/* english */
+.en{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.en .vs{position:relative}
+.en .vbox.after{box-shadow:0 0 0 1px #9fd6ff55,0 30px 80px #9fd6ff22}
+.snd{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:30px;border:0;cursor:pointer;font:600 13px "Inter Tight",sans-serif;background:var(--ink);color:#06080c;transition:transform .2s}
+.snd:hover{transform:scale(1.04)}
+.snd i{width:8px;height:8px;border-radius:50%;background:#ff4f8f;animation:pl 1.4s infinite}
+.snd.on i{background:#2fbf71}
+@keyframes pl{50%{opacity:.25}}
+.lang{display:flex;gap:10px;align-items:center;margin:26px 0 0;font-size:14px;color:var(--dim)}
+.lang b{padding:6px 12px;border-radius:20px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+.lang span{color:var(--a)}
+.en .note{font-size:13px;color:var(--dim);margin-top:18px}
+
+/* work */
+.band{position:relative;height:calc(var(--cw)*16/9 + 210px);margin-top:10px;--cw:clamp(200px,22vw,290px)}
+.wall{position:absolute;inset:0 -24px;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.face{position:absolute;width:var(--s);height:var(--s);border-radius:50%;overflow:hidden;opacity:calc(.32 + var(--l,0)*.68);filter:grayscale(calc(1 - var(--l,0)));transform:scale(calc(1 + var(--l,0)*.3));transition:opacity .3s,filter .3s,transform .3s,box-shadow .3s;box-shadow:0 0 0 calc(var(--l,0)*2px) var(--a),0 0 calc(var(--l,0)*30px) #9fd6ff80;background:#11151c}
+.face img{width:100%;height:100%;object-fit:cover}
+.face:hover{z-index:2}
+.tip{position:fixed;z-index:45;pointer-events:none;padding:8px 12px;border-radius:12px;background:#0b0e14e8;border:1px solid var(--line);font-size:13px;opacity:0;transition:opacity .15s;white-space:nowrap}
+.tip b{display:block}.tip span{color:var(--dim)}
+.strip{position:absolute;left:0;right:0;top:calc(var(--cw)*8/9 + 40px);height:0;touch-action:pan-y;cursor:grab}
+.card{position:absolute;left:50%;top:0;width:var(--cw);aspect-ratio:9/16;margin-left:calc(var(--cw)/-2);translate:0 -50%;border-radius:var(--r);overflow:hidden;background:#11151c;box-shadow:0 40px 80px #000a;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s,filter .8s;--cw:clamp(200px,22vw,290px)}
+.card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .vw{position:absolute;left:12px;bottom:12px;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:600;background:#06080cb0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.meta{position:absolute;left:50%;translate:-50% 0;top:calc(var(--cw)*16/9 + 52px);z-index:20;display:flex;justify-content:center;align-items:center;gap:20px;padding:10px 10px 10px 12px;border-radius:40px;background:#0b0e14d0;border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);white-space:nowrap;box-shadow:0 20px 50px #0009}
+.meta:before{content:"";position:absolute;left:50%;top:-12px;width:1px;height:12px;background:var(--line)}
+.who{display:flex;align-items:center;gap:12px}
+.who img{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px #ff4f8f}
+.who b{display:block;font-size:15px}.who span{font-size:13px;color:var(--dim)}
+.mnum{display:flex;gap:22px}.mnum div{font-size:13px;color:var(--dim)}.mnum b{display:block;font-size:22px;color:var(--ink);font-weight:600;letter-spacing:-.02em}
+.ctrl{display:flex;gap:8px}.ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff30;background:none;color:var(--ink);font-size:18px;cursor:pointer;transition:background .2s}.ctrl button:hover{background:#ffffff12}
+.ig{font-size:13px;color:var(--a)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:60px;align-items:start}
+.about .big{font-size:clamp(24px,2.5vw,34px);line-height:1.15;letter-spacing:-.01em;margin:0}
+.about .big span{color:var(--dim)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.facts div{padding:18px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--dim)}.facts b{display:block;font-size:26px;color:var(--ink);font-weight:600}
+
+/* services */
+.svc{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:80px minmax(0,1fr) minmax(0,1.2fr);gap:30px;padding:28px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .4s}
+.row:hover{padding-left:12px}
+.row .n{color:var(--dim);font-size:14px}.row h3{margin:0;font-size:clamp(22px,2.4vw,32px);font-weight:600;letter-spacing:-.02em}.row p{margin:0;color:var(--dim)}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.step{padding-top:20px;border-top:1px solid var(--line)}
+.step .serif{font-size:64px;line-height:1;color:var(--a)}
+.step h3{margin:14px 0 6px;font-size:20px;font-weight:600}.step p{margin:0;color:var(--dim);font-size:15px}
+
+.xmas{position:relative;margin-top:-40px;padding:80px clamp(20px,3vw,44px) 44px;border-radius:32px;overflow:hidden;background:radial-gradient(70% 60% at 15% 0%,#c4243a33,transparent 60%),radial-gradient(60% 60% at 95% 10%,#1f7a4a33,transparent 60%),linear-gradient(#0d0f15,#080a0f);border:1px solid #ffffff14}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:var(--o);filter:blur(.4px);animation:fall var(--t) linear infinite;animation-delay:var(--dl)}
+@keyframes fall{to{transform:translate(var(--dx),640px)}}
+.sale{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px;margin-bottom:34px}
+.ribbon{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:30px;background:linear-gradient(90deg,#c4243a,#e0485c);font-weight:700;font-size:14px;box-shadow:0 10px 30px #c4243a55}
+.ribbon b{font-size:18px}
+.sale h3{margin:14px 0 0;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;font-weight:600}
+.sale h3 em{color:#ffd88a}
+.cd{display:flex;gap:10px}
+.cd div{min-width:72px;padding:12px 10px;border-radius:16px;text-align:center;background:#ffffff0a;border:1px solid #ffffff1a;backdrop-filter:blur(8px)}
+.cd b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.cd span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.spots{margin-top:12px;font-size:14px;color:#ffd88a;display:flex;align-items:center;gap:8px}.spots:before{content:"";width:8px;height:8px;border-radius:50%;background:#3ad07a;box-shadow:0 0 10px #3ad07a}
+.price{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pc{position:relative;padding:26px;border-radius:var(--r);border:1px solid var(--line);display:flex;flex-direction:column;background:#0b0e14cc}
+.pc.hot{background:linear-gradient(160deg,#fff,#f1ece4);color:#06080c;border-color:#ffd88a;box-shadow:0 0 0 1px #ffd88a,0 30px 70px #c4243a33}
+.pc .tagx{position:absolute;top:-12px;right:18px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;background:#c4243a;color:#fff}
+.pc .nm{font-weight:600}.pc .sub{font-size:13px;opacity:.6;margin-top:2px}
+.pc s{display:block;margin-top:18px;font-size:16px;opacity:.5}
+.pc .v{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1;color:inherit}
+.pc:not(.hot) .v{color:#fff}
+.pc .per{font-size:14px;opacity:.6;margin:4px 0 20px}
+.pc ul{list-style:none;padding:0;margin:0 0 4px;font-size:15px}.pc li{padding:7px 0;border-top:1px solid #8e949c33}
+.pc .offx{position:absolute;top:22px;right:20px;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;background:#c4243a22;color:#ff8a98;border:1px solid #c4243a66}
+.pc.hot .offx{background:#c4243a;color:#fff}
+.consult{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:22px;padding:22px 24px;border-radius:var(--r);border:1px solid #ffd88a55;background:linear-gradient(90deg,#ffd88a14,#ffffff05)}
+.consult b{display:block;font-size:20px;font-weight:600}.consult span{color:#c3c7cd;font-size:15px}
+.films{display:grid;gap:16px}.fh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.fv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.film{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#11151c;border:1px solid var(--line)}
+.film.vert{aspect-ratio:4/5}.films .film .cap{align-items:flex-start;justify-content:flex-end}.film .cap{flex-direction:column;align-items:flex-start;gap:4px}.film:after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,#000a);pointer-events:none}.film .cap{z-index:1}
+.film video,.film img{width:100%;height:100%;object-fit:cover}
+.film .cap{position:absolute;left:16px;bottom:14px;right:16px;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.film .cap b{font-size:18px;font-weight:600;text-shadow:0 2px 14px #000}.film .cap span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#d6d9de}
+.film.ph{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#0d1017 0 14px,#10141c 14px 28px)}
+.film.ph div{text-align:center;color:var(--dim);font-size:14px}.film.ph b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.brands{margin-top:70px}
+.mq{margin-top:22px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mqt{display:flex;width:max-content;animation:mq 40s linear infinite}
+.mq:hover .mqt{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mqt span{padding:0 34px;font-size:clamp(26px,3vw,40px);font-weight:600;letter-spacing:-.02em;color:#ffffff59;white-space:nowrap;transition:color .3s;border-right:1px solid var(--line)}
+.mqt span:nth-child(3n+2){font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+.mqt span:hover{color:var(--ink)}
+.pnote{position:relative;margin:22px 0 0;font-size:13px;color:var(--dim)}
+
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:24px 0;font-size:clamp(18px,1.8vw,22px);font-weight:500;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--a);font-size:26px;line-height:1;transition:rotate .3s}
+.faq details[open] summary:after{rotate:45deg}
+.faq p{margin:0 0 24px;color:var(--dim);max-width:720px}
+
+.end{padding:170px 0 120px;text-align:center}
+.end h2{font-size:clamp(54px,10vw,160px);line-height:.9}
+.end p{color:var(--dim);margin:26px auto 34px;max-width:480px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--dim);font-size:14px;margin-top:110px}
+
+.rv{opacity:0;transform:translateY(30px)}
+@media(max-width:900px){.fh{grid-template-columns:minmax(0,1fr)}.fv{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fv .cap b{font-size:13px}.fv .cap span{display:none}.cd div{min-width:60px}.cd b{font-size:24px}.xmas{padding-top:56px}.meta .mnum div:nth-child(2){display:none}.meta{gap:12px;padding:8px 8px 8px 10px}.meta .ig{display:none}.mnum{gap:12px}.mnum div:last-child{display:none}.who span{display:none}.cols{inset:-20vh -30vw}.veil{background:linear-gradient(#06080c 0%,#06080c99 14%,#06080cd8 30%,#06080ce6 70%,#06080c 100%)}.hstats{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:18px 40px}.en{grid-template-columns:minmax(0,1fr);gap:28px}.cols{grid-template-columns:repeat(3,minmax(0,1fr))}.col:nth-child(n+4){display:none}.links,.logo small{display:none}nav{grid-template-columns:1fr auto;padding:14px 16px}.nc{padding:10px 14px 10px 12px;font-size:13px}.hstats{gap:20px}.hstats i{display:none}.pair,.about{grid-template-columns:minmax(0,1fr);gap:28px}.row{grid-template-columns:40px minmax(0,1fr)}.row p{grid-column:2}.steps,.price{grid-template-columns:repeat(2,minmax(0,1fr))}.mnum b{font-size:18px}}
+@media(max-width:600px){.price{grid-template-columns:minmax(0,1fr)}.xmas{padding-inline:16px}.cd{width:100%}.cd div{flex:1;min-width:0}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.track{animation:none}.rv{opacity:1;transform:none}html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<nav id="nav"><a class="logo" href="#top"><span class="mk">P</span><span><b>Parham Safari</b><small>Medical marketing &amp; video</small></span></a><div class="links"><a href="#ba">Before / After</a><a href="#work">Work</a><a href="#films">Films</a><a href="#price">Pricing</a><a href="#faq-s">FAQ</a></div><a class="nc wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Free consultation</a></nav>
+
+<header class="hero" id="top">
+  <div class="par" id="par"><div class="cols" id="cols" aria-hidden="true"></div></div>
+  <div class="veil"></div>
+  <div class="hc">
+    <div class="lab">Medical marketing · Video · Brand films</div>
+    <h1>Reels that make<br><em>patients book.</em></h1>
+    <p>Medical marketing for aesthetic doctors and clinics. Reels, brand films and a social media plan that turns views into consultations.</p>
+    <div class="cta"><a class="btn b1 wa">Book a free consultation</a><a class="btn b2" href="#work">See the work</a></div>
+    <div class="hstats" id="hstats"></div>
+  </div>
+</header>
+
+<section class="w" id="ba">
+  <div class="head"><div><div class="lab rv">Before / After</div><h2 class="rv">Same doctor.<br><em>Different Reel.</em></h2></div><p class="rv">Both versions play side by side, so you can see exactly what the edit adds.</p></div>
+  <div id="pairs"></div>
+</section>
+
+<section id="work">
+  <div class="w head"><div><div class="lab rv">Selected work</div><h2 class="rv"><span id="nw">Ten</span> Reels.<br><em>57 doctors</em> behind them.</h2></div><p class="rv"><span id="nw2">Ten</span> talking-head Reels I edited this year, with their real numbers, plus my favourite motion edits. Every face behind them is a doctor or clinic I filmed and edited for. Hover one to see who.</p></div>
+  <div class="band" id="band"><div class="wall" id="wall"></div><div class="strip" id="strip"></div>
+  <div class="meta"><div class="who" id="who"></div><div class="mnum" id="mnum"></div><a class="ig" id="ig" target="_blank" rel="noopener">Watch on Instagram ↗</a><div class="ctrl"><button id="prev" aria-label="Previous Reel">←</button><button id="next" aria-label="Next Reel">→</button></div></div></div>
+</section>
+
+<section class="w" id="films">
+  <div class="head"><div><div class="lab rv">Beyond Reels</div><h2 class="rv">Brand films<br><em>and teasers.</em></h2></div><p class="rv">Brand films, event teasers and AI campaigns for clinics and brands. One of them ran for months on screens at Shandiz Galleria.</p></div>
+  <div class="films" id="fl"></div>
+</section>
+
+<section class="w" id="about">
+  <div class="about">
+    <div><div class="lab rv">About</div><h2 class="rv">In the room,<br><em>then in the edit.</em></h2></div>
+    <div>
+      <p class="big rv">I'm Parham. For five years I've run social media marketing, content and brand films for companies in pharma, education and finance. <span>For the past year I've focused on medicine: I filmed and edited Reels for 57 aesthetic doctors and clinics, most of them about Profhilo and skin boosters. I know the treatments, the questions patients ask, and which first seconds keep them watching.</span></p>
+      <div class="facts rv" id="facts"></div>
+    </div>
+  </div>
+  <div class="brands rv"><div class="lab">Brands I've worked with</div><div class="mq"><div class="mqt" id="mq"></div></div></div>
+</section>
+
+<section class="w" id="svc">
+  <div class="head"><div><div class="lab rv">What you get</div><h2 class="rv">Everything after<br><em>you press record.</em></h2></div></div>
+  <div class="svc" id="sv"></div>
+</section>
+
+<section class="w">
+  <div class="head"><div><div class="lab rv">Process</div><h2 class="rv">You film. I edit.<br><em>You post.</em></h2></div></div>
+  <div class="steps" id="steps"></div>
+</section>
+
+<section class="w" id="price">
+  <div class="head"><div><div class="lab rv">Pricing</div><h2 class="rv">Start with<br><em>one Reel.</em></h2></div><p class="rv">Three ways to work together. Monthly plans, no long contract.</p></div>
+  <div class="xmas rv"><div class="snow" id="snow" aria-hidden="true"></div>
+    <div class="sale"><div><span class="ribbon">🎄 New Year Sale <b>up to −60%</b></span><h3>Up to <em>60% off</em> every plan, until the countdown ends.</h3><div class="spots" id="spots" hidden></div></div>
+      <div class="cd" id="cd"><div><b>00</b><span>days</span></div><div><b>00</b><span>hours</span></div><div><b>00</b><span>min</span></div><div><b>00</b><span>sec</span></div></div></div>
+    <div class="price" id="pr"></div>
+    <div class="consult"><div><b>Not sure which plan fits?</b><span>Book a free consultation. Tell me about your clinic and I'll suggest a plan for your situation.</span></div><a class="btn b1 wa">Book a free call</a></div>
+    <p class="pnote">Prices in USD. Every plan includes the full filming course.</p>
+  </div>
+</section>
+
+<section class="w" id="faq-s">
+  <div class="head"><div><div class="lab rv">Questions</div><h2 class="rv">Before you<br><em>send a clip.</em></h2></div></div>
+  <div class="faq" id="faq"></div>
+</section>
+
+<section class="w end">
+  <div class="lab rv">Contact</div>
+  <h2 class="rv">Send me<br><em>one clip.</em></h2>
+  <p class="rv">Start with a free consultation on WhatsApp. Tell me about your clinic, and I'll suggest a plan that fits.</p>
+  <a class="btn b1 wa rv">Book a free consultation</a>
+  <div class="foot"><span>Parham Safari · Reels for aesthetic doctors</span><span id="ct"></span></div>
+</section>
+<div class="tip" id="tip"></div>
+
+<script src="data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const D=window.D,$=i=>document.getElementById(i);
+const WA='https://wa.me/989362669171';{const nv=$('nav'),f=()=>nv.classList.toggle('sc',scrollY>40);addEventListener('scroll',f,{passive:true});f()}document.querySelectorAll('.wa').forEach(a=>a.href=WA);
+$('ct').textContent='+98 936 266 9171 · safari.parham98@gmail.com';
+const fmt=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,'')+'M':n>=1e3?Math.round(n/1e3)+'K':String(n);
+const doc={};D.docs.forEach(d=>doc[d.u]=d);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// hero: columns of real Reel covers with live Reels in between
+{const covers=D.reels.filter(r=>r.img&&!(D.hide||[]).includes(r.code)).map(r=>r.img);const n=8;let h='';
+ const vids=[...D.top.map(t=>[t.vid,t.img]),[D.pairs[0].after,''],[D.pairs[1].after,'']].filter(v=>v[0]);let k=0;
+ const mob=innerWidth<900;
+ for(let c=0;c<n;c++){const list=[];for(let i=0;i<7;i++)list.push(covers[(c*7+i*3+c)%covers.length]);
+  const vi=mob?[3]:[1,4];
+  const mk=dup=>list.map((s,i)=>{if(vi.includes(i)){const v=vids[(k++)%vids.length];return `<div class="tile v"><video src="${v[0]}" ${v[1]?`poster="${v[1]}"`:''} muted loop playsinline preload="${dup?'none':'auto'}"></video></div>`}return `<div class="tile"><img src="${s}" alt="" loading="${c<3?'eager':'lazy'}"></div>`}).join('');
+  h+=`<div class="col"><div class="track" style="--d:${54+c*8}s">${mk(0)}${mk(1)}</div></div>`}
+ $('cols').innerHTML=h;
+ const hio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{rootMargin:'120px'});
+ document.querySelectorAll('#cols video').forEach(v=>hio.observe(v));
+ if(!reduce)addEventListener('pointermove',e=>{$('par').style.translate=`${(e.clientX/innerWidth-.5)*-36}px ${(e.clientY/innerHeight-.5)*-24}px`},{passive:true});}
+$('hstats').innerHTML=[[D.total.reels,'Reels edited'],[fmt(D.total.views),'views'],[D.docs.length,'doctors and clinics'],[D.total.over100k,'Reels over 100K']].map((s,i)=>(i?'<i></i>':'')+`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+
+// before / after
+$('pairs').innerHTML=D.pairs.map((p,i)=>`<div class="pair rv"><div><div class="n">0${i+1} — ${p.who}</div><h3>${p.t}</h3><ul>${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="vs"><figure><div class="vbox"><video src="${p.before}" muted loop playsinline preload="metadata"></video></div><figcaption><i></i><span>Before</span>${p.bl}</figcaption></figure><figure class="aft"><div class="vbox after"><video src="${p.after}" muted loop playsinline preload="metadata"></video>${p.snd?'<button class="snd" type="button"><i></i><span>Sound on</span></button>':''}</div><figcaption><i></i><span>After</span>${p.al}</figcaption></figure></div></div>`).join('');
+const pio=new IntersectionObserver(es=>es.forEach(e=>e.target.querySelectorAll('video').forEach(v=>{if(e.isIntersecting){v.currentTime=0;v.play().catch(()=>{})}else{v.pause();v.muted=true;const b=v.parentNode.querySelector('.snd');if(b){b.classList.remove('on');b.lastChild.textContent='Sound on'}}})),{threshold:.4});
+document.querySelectorAll('.pair .snd').forEach(bt=>{const v=bt.parentNode.querySelector('video');bt.onclick=()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}bt.classList.toggle('on',!v.muted);bt.lastChild.textContent=v.muted?'Sound on':'Sound off'}});
+document.querySelectorAll('.pair').forEach(p=>pio.observe(p));
+
+const words=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'];$('nw').textContent=words[D.top.length]||D.top.length;$('nw2').textContent=words[D.top.length]||D.top.length;
+
+// doctor wall
+{const wall=$('wall'),tip=$('tip');let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const faces=[];
+ const docs=D.docs.slice();const cols=12,rows=6;const cells=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)cells.push([c,r]);
+ cells.sort(()=>rnd()-.5);
+ docs.forEach((d,i)=>{const [c,r]=cells[i];const s=Math.round(36+rnd()*34);const x=(c+.15+rnd()*.7)/cols*100,y=(r+.15+rnd()*.7)/rows*100;
+  const el=document.createElement('div');el.className='face';el.style.cssText=`--s:${s}px;left:calc(${x}% - ${s/2}px);top:calc(${y}% - ${s/2}px)`;el.innerHTML=`<img src="${d.pic}" alt="@${d.u}" loading="lazy">`;el.dataset.z=(s-36)/34;
+  el.onmouseenter=()=>{tip.innerHTML=`<b>@${d.u}</b><span>${d.f?d.f+' followers':''}</span>`;tip.style.opacity=1};el.onmouseleave=()=>tip.style.opacity=0;
+  wall.appendChild(el);faces.push(el)});
+ let mx=-1e3,my=-1e3,q=0;const light=()=>{q=0;for(const f of faces){const r=f.getBoundingClientRect(),l=Math.max(0,1-Math.hypot(r.left+r.width/2-mx,r.top+r.height/2-my)/180);f.style.setProperty('--l',l.toFixed(2))}};
+ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';if(!q){q=1;requestAnimationFrame(light)}},{passive:true});
+ addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(light)}},{passive:true});
+ window.__faces=faces;}
+
+// coverflow of the 10 most-viewed Reels
+{const R=D.top,strip=$('strip'),n=R.length;let cur=0,timer=null;
+ strip.innerHTML=R.map((r,i)=>`<div class="card" data-i="${i}">${r.img?`<img src="${r.img}" alt="Reel by @${r.who[0]||'clinic'}">`:''}${r.vid?`<video muted loop playsinline autoplay preload="auto" src="${r.vid}" poster="${r.img||''}"></video>`:''}<span class="vw">${r.hl?'✦ Motion highlight':fmt(r.pc)+' views'}</span></div>`).join('');
+ const cards=[...strip.children];
+ const show=()=>{const step=Math.min(innerWidth*.2,250);cards.forEach((c,i)=>{let d=i-cur;if(d>n/2)d-=n;if(d<-n/2)d+=n;const a=Math.abs(d);
+   c.style.transform=`translateX(${d*step}px) scale(${1-Math.min(a,3)*.13}) rotateY(${-d*6}deg)`;c.style.opacity=a>3?0:1;c.style.filter=a?`brightness(${1-a*.2}) saturate(${1-a*.15})`:'none';c.style.zIndex=10-a;
+   });
+  const r=R[cur],w=r.who.find(u=>doc[u])||r.who[0],d=doc[w]||{};
+  $('who').innerHTML=w?`${d.pic?`<img src="${d.pic}" alt="">`:''}<div><b>${d.u||!/\s/.test(w)?'@'+w:w}</b><span>${d.f?d.f+' followers':''}</span></div>`:'';
+  $('mnum').innerHTML=r.hl?`<div><b>✦</b>motion highlight</div><div><b>${cur+1}/${n}</b>Reel</div>`:`<div><b>${fmt(r.pc)}</b>views</div><div><b>${fmt(r.lc)}</b>likes</div><div><b>${cur+1}/${n}</b>Reel</div>`;
+  $('ig').style.display=r.code?'':'none';if(r.code)$('ig').href='https://www.instagram.com/reel/'+r.code+'/'};
+ const go=k=>{cur=(cur+k+n)%n;show()};
+ const auto=()=>{clearInterval(timer);if(!reduce)timer=setInterval(()=>go(1),4200)};
+ $('next').onclick=()=>{go(1);auto()};$('prev').onclick=()=>{go(-1);auto()};
+ cards.forEach(c=>c.onclick=()=>{const i=+c.dataset.i;if(i!==cur){cur=i;show();auto()}});
+ let sx=null;strip.addEventListener('pointerdown',e=>{sx=e.clientX});addEventListener('pointerup',e=>{if(sx!==null){const dx=e.clientX-sx;if(Math.abs(dx)>40){go(dx<0?1:-1);auto()}sx=null}});
+ $('band').addEventListener('mouseenter',()=>clearInterval(timer));$('band').addEventListener('mouseleave',auto);
+ addEventListener('keydown',e=>{const r=$('band').getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+ addEventListener('resize',show);show();auto();
+ new IntersectionObserver(es=>es.forEach(e=>cards.forEach(c=>{const v=c.querySelector('video');if(!v)return;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()})),{threshold:.1}).observe($('band'));}
+
+{const B=['Profhilo','IBSA','Aliaxin','Plenhyage','Algeness','Dermaregen','Innovosense','Sanostol','Espad','KMT'];const h=B.map(b=>`<span>${b}</span>`).join('');$('mq').innerHTML=h+h;}
+{const T=D.teasers||[];const H=T.filter(t=>t.o==='h'),V=T.filter(t=>t.o==='v');
+ const tile=(t,cls)=>`<div class="film ${cls} rv"><video src="${t.v}" poster="${t.p}" muted loop playsinline autoplay preload="metadata"></video><div class="cap"><b>${t.t}</b><span>${t.c}</span></div></div>`;
+ $('fl').innerHTML=`<div class="fh">${H.map(t=>tile(t,'')).join('')}</div><div class="fv">${V.map(t=>tile(t,'vert')).join('')}</div>`;
+ const fio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.15});$('fl').querySelectorAll('video').forEach(v=>fio.observe(v));}
+$('facts').innerHTML=[[D.docs.length,'doctors and clinics'],[fmt(D.total.views),'views on their Reels'],['5 years','in social media marketing'],['Pharma · Education · Finance','industries']].map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('');
+$('sv').innerHTML=[['Talking-head editing','Tight cuts and clean pacing. Your best take, not your longest.'],['Motion graphics','Animated diagrams, product cards and treatment steps, so patients understand what you do.'],['Captions and sound','Word-by-word captions people read with the sound off, plus music and sound design.'],['Scientific scripts and PR','Medically accurate scripts that explain treatments clearly and build trust, for doctors and for brands. Good content becomes good public relations.'],['Hooks','Openings that stop the scroll, written before you film.'],['English versions','Filmed in another language? I rebuild the Reel in English, with voice, lip-sync and captions.'],['Brand films and teasers','Clinic films, product teasers and campaign videos, from idea to final cut.'],['Filming course','A full course on filming yourself: phone setup, light, sound and the gear to buy. Included in every plan.']].map((s,i)=>`<div class="row rv"><span class="n">0${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+$('steps').innerHTML=[['Free consultation','We talk about your clinic and goals, and I suggest the plan that fits you.'],['You film','With my filming course on phone setup, light, sound and gear.'],['You send','Upload the raw clips by link or WhatsApp. No trimming needed.'],['I edit','Cut, motion graphics, captions and sound, in 48–72 hours.']].map((s,i)=>`<div class="step rv"><div class="serif">0${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+{const SALE={end:'2027-01-31T23:59:59Z',spots:'3 doctors booked this month · only 2 spots left'};
+ const OFF=[.2,.3,.45,.6];const P=[['Single Reel','Edit only',45,'one Reel',['You film, I edit','Motion graphics, captions, sound','2 revision rounds']],
+  ['Edit','Edit only',320,'per month',['8 Reels a month','Motion graphics, captions, sound','2 revisions each']],
+  ['Brand','Identity + content',790,'per month',['Your own visual identity and Reel templates','8 Reels + 4 carousels a month','Monthly strategy call'],1],
+  ['VIP','Full page management',1490,'per month',['Strategy, scripts and posting plan','12 Reels + 12 carousels + Stories','Monthly KPI report: views, followers, DMs, bookings']]];
+ const m=n=>'$'+n.toLocaleString('en-US');
+ const live=Date.now()<Date.parse(SALE.end);
+ $('pr').innerHTML=P.map((p,k)=>`<div class="pc ${p[5]?'hot':''}">${p[5]?'<span class="tagx">Most popular</span>':''}<span class="nm">${p[0]}</span><span class="sub">${p[1]}</span>${live?`<s>${m(p[2])}</s>`:''}<span class="v" style="${live?'':'margin-top:18px'}">${m(live?Math.round(p[2]*(1-OFF[k])):p[2])}</span>${live?`<span class="offx">−${OFF[k]*100}%</span>`:''}<span class="per">${p[3]}</span><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+ if(!live){document.querySelector('.sale').style.display='none'}
+ if(SALE.spots){$('spots').hidden=false;$('spots').textContent=SALE.spots}
+ const cd=$('cd').querySelectorAll('b'),tick=()=>{let t=Math.max(0,Date.parse(SALE.end)-Date.now())/1e3;[86400,3600,60,1].forEach((u,i)=>{const v=Math.floor(t/u);t-=v*u;cd[i].textContent=String(v).padStart(2,'0')})};tick();setInterval(tick,1000);
+ let h='';for(let i=0;i<46;i++){const z=(1+Math.random()*3).toFixed(1);h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;--z:${z}px;--o:${(.25+Math.random()*.6).toFixed(2)};--t:${(7+Math.random()*9).toFixed(1)}s;--dl:-${(Math.random()*14).toFixed(1)}s;--dx:${(Math.random()*60-30).toFixed(0)}px"></i>`}$('snow').innerHTML=h;
+ window.__P=P;window.__S=SALE;}
+$('faq').innerHTML=[['Is the first consultation free?','Yes. Book a call, tell me about your clinic, and I\'ll suggest a plan based on your situation. No obligation.'],['What do I need to film?','Every client gets a full filming course: how to set up your phone, light and sound, and which gear to buy. After that you can film yourself easily and send me the clips.'],['How fast do I get the Reel?','48–72 hours after you send the raw clips. On a monthly plan we agree a posting calendar in advance.'],['Do you write what I say?','Yes. I write scientific scripts based on what patients ask about: accurate, clear and good for your reputation. You review them before you film.'],["What if I don't like the edit?",'Two rounds of changes are included with every Reel.'],['Do you post on my account?','No. You get finished files and a cover frame, and you or your team post them.'],['Can you make my Reels in English?','Yes. If you film in another language, I can make an English version with an AI voice in your tone and matched lip-sync. Nothing is posted until you approve it.'],['How do I pay?','We agree on a method that works for you before the first Reel.']].map(q=>`<details class="rv"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+
+if(window.gsap&&!reduce){
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.from('.tile',{opacity:0,y:60,duration:1.4,stagger:{each:.02,from:'center'},ease:'power3.out'});
+ gsap.from('.hc>*',{opacity:0,y:40,filter:'blur(10px)',duration:1.2,stagger:.1,ease:'power3.out',delay:.3});
+ gsap.from('nav>*',{opacity:0,y:-20,duration:1,stagger:.08,delay:.2});
+ const hs={trigger:'.hero',start:'top top',end:'bottom top',scrub:1};
+ gsap.to('#par',{scrollTrigger:hs,scale:1.25,yPercent:-8,ease:'none'});
+ gsap.to('.hc',{scrollTrigger:hs,y:-120,opacity:0,ease:'none'});
+ gsap.utils.toArray('.rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
+ window.__faces.forEach(f=>{const z=+f.dataset.z;gsap.fromTo(f,{y:90*(z+.3)},{y:-90*(z+.3),ease:'none',scrollTrigger:{trigger:'#band',start:'top bottom',end:'bottom top',scrub:true}});gsap.to(f,{x:'+='+(Math.random()*14-7),duration:3+Math.random()*3,yoyo:true,repeat:-1,ease:'sine.inOut'})});
+ gsap.from('#strip',{y:80,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'#band',start:'top 70%'}});
+}else document.querySelectorAll('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'});
+}
+</script>
+</body>
+</html>
