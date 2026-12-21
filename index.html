@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Parham Safari · Medical marketing for aesthetic doctors</title>
-<meta name="description" content="Medical marketing for aesthetic doctors and clinics: talking-head Reels, brand films and social media. 94 Reels, 7.9M views, 57 doctors.">
+<meta name="description" content="Medical marketing for aesthetic doctors and clinics: talking-head Reels, brand films and social media. 200+ Reels, 7.9M views, 57 doctors.">
 <meta property="og:title" content="Parham Safari · Medical marketing for aesthetic doctors">
-<meta property="og:description" content="Reels, brand films and social media for aesthetic doctors. 94 Reels, 7.9M views, 57 doctors.">
+<meta property="og:description" content="Reels, brand films and social media for aesthetic doctors. 200+ Reels, 7.9M views, 57 doctors.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://parhamsafarimedia.github.io/">
 <meta name="theme-color" content="#06080c">
@@ -316,7 +316,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const hio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{rootMargin:'120px'});
  document.querySelectorAll('#cols video').forEach(v=>hio.observe(v));
  if(!reduce)addEventListener('pointermove',e=>{$('par').style.translate=`${(e.clientX/innerWidth-.5)*-36}px ${(e.clientY/innerHeight-.5)*-24}px`},{passive:true});}
-$('hstats').innerHTML=[[D.total.reels,'Reels edited'],[fmt(D.total.views),'views'],[D.docs.length,'doctors and clinics'],[D.total.over100k,'Reels over 100K']].map((s,i)=>(i?'<i></i>':'')+`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+$('hstats').innerHTML=[['200+','Reels edited'],[fmt(D.total.views),'views'],[D.docs.length,'doctors and clinics'],[D.total.over100k,'Reels over 100K']].map((s,i)=>(i?'<i></i>':'')+`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
 
 // before / after
 $('pairs').innerHTML=D.pairs.map((p,i)=>`<div class="pair rv"><div><div class="n">0${i+1} — ${p.who}</div><h3>${p.t}</h3><ul>${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="vs"><figure><div class="vbox"><video src="${p.before}" muted loop playsinline preload="metadata"></video></div><figcaption><i></i><span>Before</span>${p.bl}</figcaption></figure><figure class="aft"><div class="vbox after"><video src="${p.after}" muted loop playsinline preload="metadata"></video>${p.snd?'<button class="snd" type="button"><i></i><span>Sound on</span></button>':''}</div><figcaption><i></i><span>After</span>${p.al}</figcaption></figure></div></div>`).join('');
