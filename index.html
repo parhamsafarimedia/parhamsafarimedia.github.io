@@ -343,7 +343,7 @@ const words=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nin
  window.__faces=faces;}
 
 // coverflow of the 10 most-viewed Reels
-{const R=D.top,strip=$('strip'),n=R.length;let cur=0,timer=null;
+{const R=D.top,strip=$('strip'),n=R.length;let cur=Math.min(2,n-1),timer=null;
  strip.innerHTML=R.map((r,i)=>`<div class="card" data-i="${i}">${r.img?`<img src="${r.img}" alt="Reel by @${r.who[0]||'clinic'}">`:''}${r.vid?`<video muted loop playsinline autoplay preload="auto" src="${r.vid}" poster="${r.img||''}"></video>`:''}<span class="vw">${r.hl?'✦ Motion highlight':fmt(r.pc)+' views'}</span></div>`).join('');
  const cards=[...strip.children];
  const show=()=>{const step=Math.min(innerWidth*.2,250);cards.forEach((c,i)=>{let d=i-cur;if(d>n/2)d-=n;if(d<-n/2)d+=n;const a=Math.abs(d);
