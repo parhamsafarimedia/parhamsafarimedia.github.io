@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://parhamsafarimedia.github.io/">
 <meta name="theme-color" content="#06080c">
-<meta name="claude:search" content="Portfolio of Parham Safari, a medical marketer and video editor for aesthetic doctors. A dark editorial site: a hero wall of real Reel covers drifting in columns, before-and-after video pairs (one rebuilt in English, with sound), a coverflow of his most-viewed Reels with real stats in front of a floating wall of the 57 doctors he worked with, brand films, services, process, New Year pricing and FAQ.">
+<meta name="claude:search" content="Portfolio of Parham Safari, a medical marketer and video editor for aesthetic doctors. A dark editorial site: a hero wall of real Reel covers drifting in columns, before-and-after video pairs (one rebuilt in English, with sound), a coverflow of his most-viewed Reels with real stats in front of a floating wall of the 57 doctors he worked with, brand films, services, process, plans and FAQ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -160,10 +160,15 @@ h2{font-size:clamp(38px,5.4vw,78px);line-height:.98;letter-spacing:-.04em;font-w
 .cd b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
 .cd span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .spots{margin-top:12px;font-size:14px;color:#ffd88a;display:flex;align-items:center;gap:8px}.spots:before{content:"";width:8px;height:8px;border-radius:50%;background:#3ad07a;box-shadow:0 0 10px #3ad07a}
+.plans{position:relative}
+.pc .freq{display:inline-block;margin:18px 0 18px;padding:5px 12px;border-radius:20px;border:1px solid #8e949c55;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.8;align-self:flex-start}
+.pc ul{flex:1}
+.pc .q{margin-top:22px;justify-content:center;min-height:46px}
+.b1d{background:#06080c;color:#fff}
 .price{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.pc{position:relative;padding:26px;border-radius:var(--r);border:1px solid var(--line);display:flex;flex-direction:column;background:#0b0e14cc}
+.pc{position:relative;padding:28px 24px 24px;border-radius:var(--r);border:1px solid var(--line);display:flex;flex-direction:column;background:#0b0e14cc}
 .pc.hot{background:linear-gradient(160deg,#fff,#f1ece4);color:#06080c;border-color:#ffd88a;box-shadow:0 0 0 1px #ffd88a,0 30px 70px #c4243a33}
-.pc .tagx{position:absolute;top:-12px;right:18px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;background:#c4243a;color:#fff}
+.pc .tagx{position:absolute;top:-12px;right:18px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;background:var(--a);color:#06080c}
 .pc .nm{font-weight:600}.pc .sub{font-size:13px;opacity:.6;margin-top:2px}
 .pc s{display:block;margin-top:18px;font-size:16px;opacity:.5}
 .pc .v{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1;color:inherit}
@@ -216,7 +221,7 @@ h2{font-size:clamp(38px,5.4vw,78px);line-height:.98;letter-spacing:-.04em;font-w
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
-<nav id="nav"><a class="logo" href="#top"><span class="mk">P</span><span><b>Parham Safari</b><small>Medical marketing &amp; video</small></span></a><div class="links"><a href="#ba">Before / After</a><a href="#work">Work</a><a href="#films">Films</a><a href="#price">Pricing</a><a href="#faq-s">FAQ</a></div><a class="nc wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Free consultation</a></nav>
+<nav id="nav"><a class="logo" href="#top"><span class="mk">P</span><span><b>Parham Safari</b><small>Medical marketing &amp; video</small></span></a><div class="links"><a href="#ba">Before / After</a><a href="#work">Work</a><a href="#films">Films</a><a href="#price">Plans</a><a href="#faq-s">FAQ</a></div><a class="nc wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Free consultation</a></nav>
 
 <header class="hero" id="top">
   <div class="par" id="par"><div class="cols" id="cols" aria-hidden="true"></div></div>
@@ -268,13 +273,11 @@ h2{font-size:clamp(38px,5.4vw,78px);line-height:.98;letter-spacing:-.04em;font-w
 </section>
 
 <section class="w" id="price">
-  <div class="head"><div><div class="lab rv">Pricing</div><h2 class="rv">Start with<br><em>one Reel.</em></h2></div><p class="rv">Three ways to work together. Monthly plans, no long contract.</p></div>
-  <div class="xmas rv"><div class="snow" id="snow" aria-hidden="true"></div>
-    <div class="sale"><div><span class="ribbon">🎄 New Year Sale <b>up to −60%</b></span><h3>Up to <em>60% off</em> every plan, until the countdown ends.</h3><div class="spots" id="spots" hidden></div></div>
-      <div class="cd" id="cd"><div><b>00</b><span>days</span></div><div><b>00</b><span>hours</span></div><div><b>00</b><span>min</span></div><div><b>00</b><span>sec</span></div></div></div>
+  <div class="head"><div><div class="lab rv">Plans</div><h2 class="rv">Three ways<br><em>to work together.</em></h2></div><p class="rv">Every plan is shaped around your clinic after a free consultation. No long contract.</p></div>
+  <div class="plans rv">
     <div class="price" id="pr"></div>
-    <div class="consult"><div><b>Not sure which plan fits?</b><span>Book a free consultation. Tell me about your clinic and I'll suggest a plan for your situation.</span></div><a class="btn b1 wa">Book a free call</a></div>
-    <p class="pnote">Prices in USD. Every plan includes the full filming course.</p>
+    <div class="consult"><div><b>Not sure which plan fits?</b><span>Book a free consultation. Tell me about your clinic and I'll suggest a plan and a quote for your situation.</span></div><a class="btn b1 wa">Book a free call</a></div>
+    <p class="pnote">Every plan includes the full filming course.</p>
   </div>
 </section>
 
@@ -299,7 +302,7 @@ h2{font-size:clamp(38px,5.4vw,78px);line-height:.98;letter-spacing:-.04em;font-w
 {
 const D=window.D,$=i=>document.getElementById(i);
 const WA='https://wa.me/989362669171';{const nv=$('nav'),f=()=>nv.classList.toggle('sc',scrollY>40);addEventListener('scroll',f,{passive:true});f()}document.querySelectorAll('.wa').forEach(a=>a.href=WA);
-$('ct').textContent='+98 936 266 9171 · safari.parham98@gmail.com';
+$('ct').textContent='safari.parham98@gmail.com';
 const fmt=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,'')+'M':n>=1e3?Math.round(n/1e3)+'K':String(n);
 const doc={};D.docs.forEach(d=>doc[d.u]=d);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -331,8 +334,8 @@ const words=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nin
  const docs=D.docs.slice();const cols=12,rows=6;const cells=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)cells.push([c,r]);
  cells.sort(()=>rnd()-.5);
  docs.forEach((d,i)=>{const [c,r]=cells[i];const s=Math.round(36+rnd()*34);const x=(c+.15+rnd()*.7)/cols*100,y=(r+.15+rnd()*.7)/rows*100;
-  const el=document.createElement('div');el.className='face';el.style.cssText=`--s:${s}px;left:calc(${x}% - ${s/2}px);top:calc(${y}% - ${s/2}px)`;el.innerHTML=`<img src="${d.pic}" alt="@${d.u}" loading="lazy">`;el.dataset.z=(s-36)/34;
-  el.onmouseenter=()=>{tip.innerHTML=`<b>@${d.u}</b><span>${d.f?d.f+' followers':''}</span>`;tip.style.opacity=1};el.onmouseleave=()=>tip.style.opacity=0;
+  const el=document.createElement('div');el.className='face';el.style.cssText=`--s:${s}px;left:calc(${x}% - ${s/2}px);top:calc(${y}% - ${s/2}px)`;el.innerHTML=`<img src="${d.pic}" alt="${d.u?'@'+d.u:''}" loading="lazy">`;el.dataset.z=(s-36)/34;
+  el.onmouseenter=()=>{if(!d.u)return;tip.innerHTML=`<b>@${d.u}</b><span>${d.f?d.f+' followers':''}</span>`;tip.style.opacity=1};el.onmouseleave=()=>tip.style.opacity=0;
   wall.appendChild(el);faces.push(el)});
  let mx=-1e3,my=-1e3,q=0;const light=()=>{q=0;for(const f of faces){const r=f.getBoundingClientRect(),l=Math.max(0,1-Math.hypot(r.left+r.width/2-mx,r.top+r.height/2-my)/180);f.style.setProperty('--l',l.toFixed(2))}};
  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';if(!q){q=1;requestAnimationFrame(light)}},{passive:true});
@@ -368,19 +371,12 @@ const words=['Zero','One','Two','Three','Four','Five','Six','Seven','Eight','Nin
 $('facts').innerHTML=[[D.docs.length,'doctors and clinics'],[fmt(D.total.views),'views on their Reels'],['5 years','in social media marketing'],['Pharma · Education · Finance','industries']].map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('');
 $('sv').innerHTML=[['Talking-head editing','Tight cuts and clean pacing. Your best take, not your longest.'],['Motion graphics','Animated diagrams, product cards and treatment steps, so patients understand what you do.'],['Captions and sound','Word-by-word captions people read with the sound off, plus music and sound design.'],['Scientific scripts and PR','Medically accurate scripts that explain treatments clearly and build trust, for doctors and for brands. Good content becomes good public relations.'],['Hooks','Openings that stop the scroll, written before you film.'],['English versions','Filmed in another language? I rebuild the Reel in English, with voice, lip-sync and captions.'],['Brand films and teasers','Clinic films, product teasers and campaign videos, from idea to final cut.'],['Filming course','A full course on filming yourself: phone setup, light, sound and the gear to buy. Included in every plan.']].map((s,i)=>`<div class="row rv"><span class="n">0${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 $('steps').innerHTML=[['Free consultation','We talk about your clinic and goals, and I suggest the plan that fits you.'],['You film','With my filming course on phone setup, light, sound and gear.'],['You send','Upload the raw clips by link or WhatsApp. No trimming needed.'],['I edit','Cut, motion graphics, captions and sound, in 48–72 hours.']].map((s,i)=>`<div class="step rv"><div class="serif">0${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
-{const SALE={end:'2027-01-31T23:59:59Z',spots:'3 doctors booked this month · only 2 spots left'};
- const OFF=[.2,.3,.45,.6];const P=[['Single Reel','One-off edit',45,'one Reel',['You film, I edit','Motion graphics, captions, sound','2 revision rounds']],
-  ['Edit','Editing only',320,'per month',['8 Reels a month','Motion graphics, captions, sound','2 revisions each']],
-  ['Brand','Identity + content',790,'per month',['Your own visual identity and Reel templates','8 Reels + 4 carousels a month','Monthly strategy call'],1],
-  ['VIP','Full page management',1490,'per month',['Strategy, scripts and posting plan','12 Reels + 12 carousels + Stories','Monthly KPI report: views, followers, DMs, bookings']]];
- const m=n=>'$'+n.toLocaleString('en-US');
- const live=Date.now()<Date.parse(SALE.end);
- $('pr').innerHTML=P.map((p,k)=>`<div class="pc ${p[5]?'hot':''}">${p[5]?'<span class="tagx">Most popular</span>':''}<span class="nm">${p[0]}</span><span class="sub">${p[1]}</span>${live?`<s>${m(p[2])}</s>`:''}<span class="v" style="${live?'':'margin-top:18px'}">${m(live?Math.round(p[2]*(1-OFF[k])):p[2])}</span>${live?`<span class="offx">−${OFF[k]*100}%</span>`:''}<span class="per">${p[3]}</span><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
- if(!live){document.querySelector('.sale').style.display='none'}
- if(SALE.spots){$('spots').hidden=false;$('spots').textContent=SALE.spots}
- const cd=$('cd').querySelectorAll('b'),tick=()=>{let t=Math.max(0,Date.parse(SALE.end)-Date.now())/1e3;[86400,3600,60,1].forEach((u,i)=>{const v=Math.floor(t/u);t-=v*u;cd[i].textContent=String(v).padStart(2,'0')})};tick();setInterval(tick,1000);
- let h='';for(let i=0;i<46;i++){const z=(1+Math.random()*3).toFixed(1);h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;--z:${z}px;--o:${(.25+Math.random()*.6).toFixed(2)};--t:${(7+Math.random()*9).toFixed(1)}s;--dl:-${(Math.random()*14).toFixed(1)}s;--dx:${(Math.random()*60-30).toFixed(0)}px"></i>`}$('snow').innerHTML=h;
- window.__P=P;window.__S=SALE;}
+{const P=[['Single Reel','One-off edit','Per Reel',['You film, I edit','Motion graphics, captions, sound','2 revision rounds']],
+  ['Edit','Editing only','Monthly',['8 Reels a month','Motion graphics, captions, sound','2 revisions each']],
+  ['Brand','Identity + content','Monthly',['Your own visual identity and Reel templates','8 Reels + 4 carousels a month','Monthly strategy call'],1],
+  ['VIP','Full page management','Monthly',['Strategy, scripts and posting plan','12 Reels + 12 carousels + Stories','Monthly KPI report: views, followers, DMs, bookings']]];
+ $('pr').innerHTML=P.map(p=>`<div class="pc ${p[4]?'hot':''}">${p[4]?'<span class="tagx">Most popular</span>':''}<span class="nm">${p[0]}</span><span class="sub">${p[1]}</span><span class="per freq">${p[2]}</span><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p[4]?'b1d':'b2'} wa q">Get a quote</a></div>`).join('');
+ document.querySelectorAll('#pr .wa').forEach(a=>{a.href='https://wa.me/989362669171';a.target='_blank';a.rel='noopener'});}
 $('faq').innerHTML=[['Is the first consultation free?','Yes. Book a call, tell me about your clinic, and I\'ll suggest a plan based on your situation. No obligation.'],['What do I need to film?','Every client gets a full filming course: how to set up your phone, light and sound, and which gear to buy. After that you can film yourself easily and send me the clips.'],['How fast do I get the Reel?','48–72 hours after you send the raw clips. On a monthly plan we agree a posting calendar in advance.'],['Do you write what I say?','Yes. I write scientific scripts based on what patients ask about: accurate, clear and good for your reputation. You review them before you film.'],["What if I don't like the edit?",'Two rounds of changes are included with every Reel.'],['Do you post on my account?','No. You get finished files and a cover frame, and you or your team post them.'],['Can you make my Reels in English?','Yes. If you film in another language, I can make an English version with an AI voice in your tone and matched lip-sync. Nothing is posted until you approve it.'],['How do I pay?','We agree on a method that works for you before the first Reel.']].map(q=>`<details class="rv"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 
 if(window.gsap&&!reduce){
