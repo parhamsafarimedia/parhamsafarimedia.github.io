@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Parham Safari · Medical marketing for aesthetic doctors</title>
-<meta name="description" content="Medical marketing for aesthetic doctors and clinics: talking-head Reels, brand films and social media. 200+ Reels, 4.9M views, 57 doctors.">
+<meta name="description" content="Medical marketing for aesthetic doctors and clinics: talking-head Reels, brand films and social media. 4.9M views, 57 doctors.">
 <meta property="og:title" content="Parham Safari · Medical marketing for aesthetic doctors">
-<meta property="og:description" content="Reels, brand films and social media for aesthetic doctors. 200+ Reels, 4.9M views, 57 doctors.">
+<meta property="og:description" content="Reels, brand films and social media for aesthetic doctors. 4.9M views, 57 doctors.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://parhamsafarimedia.github.io/">
 <meta name="theme-color" content="#06080c">
@@ -211,7 +211,7 @@ h2{font-size:clamp(38px,5.4vw,78px);line-height:.98;letter-spacing:-.04em;font-w
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--dim);font-size:14px;margin-top:110px}
 
 .rv{opacity:0;transform:translateY(30px)}
-@media(max-width:900px){.fh{grid-template-columns:minmax(0,1fr)}.fv{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fv .cap b{font-size:13px}.fv .cap span{display:none}.cd div{min-width:60px}.cd b{font-size:24px}.xmas{padding-top:56px}.meta .mnum div:nth-child(2){display:none}.meta{gap:12px;padding:8px 8px 8px 10px}.meta .ig{display:none}.mnum{gap:12px}.mnum div:last-child{display:none}.who span{display:none}.cols{inset:-20vh -30vw}.veil{background:linear-gradient(#06080c 0%,#06080c99 14%,#06080cd8 30%,#06080ce6 70%,#06080c 100%)}.hstats{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:18px 40px}.en{grid-template-columns:minmax(0,1fr);gap:28px}.cols{grid-template-columns:repeat(3,minmax(0,1fr))}.col:nth-child(n+4){display:none}.links,.logo small{display:none}nav{grid-template-columns:1fr auto;padding:14px 16px}.nc{padding:10px 14px 10px 12px;font-size:13px}.hstats{gap:20px}.hstats i{display:none}.pair,.about{grid-template-columns:minmax(0,1fr);gap:28px}.row{grid-template-columns:40px minmax(0,1fr)}.row p{grid-column:2}.steps,.price{grid-template-columns:repeat(2,minmax(0,1fr))}.mnum b{font-size:18px}}
+@media(max-width:900px){.fh{grid-template-columns:minmax(0,1fr)}.fv{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fv .cap b{font-size:13px}.fv .cap span{display:none}.cd div{min-width:60px}.cd b{font-size:24px}.xmas{padding-top:56px}.meta .mnum div:nth-child(2){display:none}.meta{gap:12px;padding:8px 8px 8px 10px}.meta .ig{display:none}.mnum{gap:12px}.mnum div:last-child{display:none}.who span{display:none}.cols{inset:-20vh -30vw}.veil{background:linear-gradient(#06080c 0%,#06080c99 14%,#06080cd8 30%,#06080ce6 70%,#06080c 100%)}.hstats{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:18px 40px}.en{grid-template-columns:minmax(0,1fr);gap:28px}.cols{grid-template-columns:repeat(3,minmax(0,1fr))}.col:nth-child(n+4){display:none}.links,.logo small{display:none}nav{grid-template-columns:1fr auto;padding:14px 16px}.nc{padding:10px 14px 10px 12px;font-size:13px}.hstats{gap:20px}.hstats i{display:none}.pair,.about{grid-template-columns:minmax(0,1fr);gap:28px}.row{grid-template-columns:40px minmax(0,1fr)}.row p{grid-column:2}.steps,.price{grid-template-columns:repeat(2,minmax(0,1fr))}.mnum b{font-size:18px}}
 @media(max-width:600px){.price{grid-template-columns:minmax(0,1fr)}.xmas{padding-inline:16px}.cd{width:100%}.cd div{flex:1;min-width:0}}
 @media(max-width:600px){.band{height:calc(var(--cw)*16/9 + 150px)}.meta{max-width:calc(100vw - 24px);gap:10px}.meta .ctrl{display:none}.who b{font-size:14px}
 .fv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-inline:-24px;padding-inline:24px;scrollbar-width:none}.fv::-webkit-scrollbar{display:none}.fv .film{flex:0 0 62%;scroll-snap-align:start}.fv .cap span{display:block}
@@ -319,7 +319,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const hio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{rootMargin:'120px'});
  document.querySelectorAll('#cols video').forEach(v=>hio.observe(v));
  if(!reduce)addEventListener('pointermove',e=>{$('par').style.translate=`${(e.clientX/innerWidth-.5)*-36}px ${(e.clientY/innerHeight-.5)*-24}px`},{passive:true});}
-$('hstats').innerHTML=[['200+','Reels edited'],[fmt(D.total.views),'views'],[D.docs.length,'doctors and clinics'],[D.total.over100k,'Reels over 100K']].map((s,i)=>(i?'<i></i>':'')+`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+$('hstats').innerHTML=[[fmt(D.total.views),'views'],[D.docs.length,'doctors and clinics'],[D.total.over100k,'Reels over 100K']].map((s,i)=>(i?'<i></i>':'')+`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
 
 // before / after
 $('pairs').innerHTML=D.pairs.map((p,i)=>`<div class="pair rv"><div><div class="n">0${i+1} — ${p.who}</div><h3>${p.t}</h3><ul>${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="vs"><figure><div class="vbox"><video src="${p.before}" muted loop playsinline preload="metadata"></video></div><figcaption><i></i><span>Before</span>${p.bl}</figcaption></figure><figure class="aft"><div class="vbox after"><video src="${p.after}" muted loop playsinline preload="metadata"></video>${p.snd?'<button class="snd" type="button"><i></i><span>Sound on</span></button>':''}</div><figcaption><i></i><span>After</span>${p.al}</figcaption></figure></div></div>`).join('');
