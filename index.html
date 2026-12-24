@@ -75,7 +75,7 @@ h2{font-size:clamp(38px,5.4vw,78px);line-height:.98;letter-spacing:-.04em;font-w
 
 /* before / after */
 .pair{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;padding:44px 0}
-.pair:last-child{border-bottom:1px solid var(--line)}
+
 .pair .n{font-size:13px;color:var(--dim)}
 .pair h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;margin:10px 0 14px;font-weight:600;line-height:1.05}
 .pair ul{list-style:none;padding:0;margin:0;color:#c3c7cd}
@@ -321,6 +321,36 @@ details summary{transition:color .3s}details summary:hover{color:var(--a)}
 .dtx{position:absolute;left:460px;right:0;bottom:0;padding:0 36px 32px;pointer-events:none;z-index:3}.dtx p{max-width:560px;color:#4a4f56}.dtx .lab{color:#52a700}.dtx h3{color:#1d1f22}
 @media(max-width:1000px){.dstage{height:auto;padding:20px 20px 0}.dstage .two{position:relative;left:auto;top:auto;bottom:auto;width:auto;max-width:420px}.tbs{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:360px;margin-top:10px}.dring{top:56%;left:50%;width:300px}.dlogo{width:150px;right:20px;top:auto;bottom:auto;position:relative;display:block;margin:0 0 14px auto}.dtx{position:relative;left:auto;padding:16px 4px 26px}.t1{left:8%}.t2{left:48%}}
 @media(prefers-reduced-motion:reduce){.tb img,.dgl i{animation:none}}
+
+/* v1.6 seamless joins (preview) */
+.hero{-webkit-mask-image:linear-gradient(#000 62%,transparent 100%);mask-image:linear-gradient(#000 62%,transparent 100%)}
+#ba{position:relative;z-index:2;margin-top:-16vh}
+.xwrap{position:absolute;top:0;left:50%;width:100vw;margin-left:-50vw;height:100%;pointer-events:none;z-index:3}
+.glows{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.glows i{position:absolute;left:50%;width:1400px;height:900px;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,#123a7a40,#0b1f4a22 55%,transparent);filter:blur(10px)}
+main,body>section{position:relative}
+.xcard{position:absolute;z-index:3;width:150px;aspect-ratio:9/16;border-radius:16px;overflow:hidden;box-shadow:0 30px 70px #000a;border:1px solid #ffffff1f;pointer-events:none;will-change:transform}
+.xcard img{width:100%;height:100%;object-fit:cover;display:block}
+.xcard.b{width:110px;filter:blur(2px) brightness(.7)}
+.dstage{overflow:visible}
+.dstage .tbs{z-index:2}
+.dstage .tbs{top:-64px}
+@media(min-width:901px){.dstage .dlogo{left:34px;right:auto}}
+.fder{position:relative}
+.fder::after{content:"";position:absolute;left:8%;right:8%;bottom:-180px;height:320px;background:radial-gradient(closest-side,#e3e3e314,transparent);pointer-events:none}
+@media(max-width:900px){#ba{margin-top:-10vh}.xcard{display:none}.dstage .tbs{top:auto;margin-top:-70px}}
+
+/* v1.6b phone joins + desktop cards */
+.pcard{display:none}
+@media(max-width:900px){
+ #ba{margin-top:-26vh}
+ .pcard{display:block;position:absolute;z-index:3;right:22px;top:141px;width:66px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;box-shadow:0 20px 40px #000c;border:1px solid #ffffff24;pointer-events:none;will-change:transform}
+ .pcard img{width:100%;height:100%;object-fit:cover;display:block}
+ .dstage{margin-top:70px}
+ .dstage .dlogo{margin:6px auto 14px 8px}
+ .tpeek{position:absolute;right:14px;top:-74px;height:150px;z-index:4;pointer-events:none;filter:drop-shadow(0 18px 24px #0007);rotate:14deg;will-change:transform}
+}
+@media(min-width:901px){.tpeek{display:none}}
 </style>
 </head>
 <body>
@@ -473,7 +503,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('hstats').innerHTML=[[fmt(D.total.views),'views'],[D.docs.length,'doctors and clinics'],[D.total.over100k,'Reels over 100K']].map((s,i)=>(i?'<i></i>':'')+`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
 
 // before / after
-$('pairs').innerHTML=D.pairs.map((p,i)=>`<div class="pair rv"><div><div class="n">0${i+1} — ${p.who}</div><h3>${p.t}</h3><ul>${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul>${p.u&&(doc[p.u]||p.pic)?(()=>{const d=doc[p.u]||{};return `<a class="pwho" href="https://www.instagram.com/${p.u}/" target="_blank" rel="noopener"><img src="${p.pic||d.pic}" alt=""><span><b>@${p.u}</b><small>${(p.f||d.f)?(p.f||d.f)+' followers · ':''}Instagram ↗</small></span></a>`})():''}</div><div class="vs${p.before?'':' solo'}">${p.before?`<figure><div class="vbox"><video src="${p.before}" muted loop playsinline preload="metadata"></video></div><figcaption><i></i><span>Before</span>${p.bl}</figcaption></figure>`:''}<figure class="aft"><div class="vbox after"><video src="${p.after}" muted loop playsinline preload="metadata"></video>${p.snd?'<button class="snd" type="button"><i></i><span>Sound on</span></button>':''}</div><figcaption><i></i><span>${p.before?'After':'Edit'}</span>${p.al}</figcaption></figure></div></div>`).join('');
+$('pairs').innerHTML=D.pairs.map((p,i)=>`<div class="pair rv"><div><div class="n">0${i+1} — ${p.who}</div><h3>${p.t}</h3><ul>${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul>${p.u&&(doc[p.u]||p.pic)?(()=>{const d=doc[p.u]||{};return `<a class="pwho" href="https://www.instagram.com/${p.u}/" target="_blank" rel="noopener"><img src="${p.pic||d.pic}" alt=""><span><b>@${p.u}</b><small>${(p.f||d.f)?(p.f||d.f)+' followers · ':''}Instagram ↗</small></span></a>`})():''}</div><div class="vs${p.before?'':' solo'}">${p.before?`<figure><div class="vbox"><video src="${p.before}" poster="${p.before.replace('m/v/','m/f/pp_').replace('.mp4','.jpg')}" muted loop playsinline preload="metadata"></video></div><figcaption><i></i><span>Before</span>${p.bl}</figcaption></figure>`:''}<figure class="aft"><div class="vbox after"><video src="${p.after}" poster="${p.after.replace('m/v/','m/f/pp_').replace('.mp4','.jpg')}" muted loop playsinline preload="metadata"></video>${p.snd?'<button class="snd" type="button"><i></i><span>Sound on</span></button>':''}</div><figcaption><i></i><span>${p.before?'After':'Edit'}</span>${p.al}</figcaption></figure></div></div>`).join('');
 const pio=new IntersectionObserver(es=>es.forEach(e=>e.target.querySelectorAll('video').forEach(v=>{if(e.isIntersecting){v.currentTime=0;v.play().catch(()=>{})}else{v.pause();v.muted=true;const b=v.parentNode.querySelector('.snd');if(b){b.classList.remove('on');b.lastChild.textContent='Sound on'}}})),{threshold:.4});
 document.querySelectorAll('.pair .snd').forEach(bt=>{const v=bt.parentNode.querySelector('video');bt.onclick=()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}bt.classList.toggle('on',!v.muted);bt.lastChild.textContent=v.muted?'Sound on':'Sound off'}});
 document.querySelectorAll('.pair').forEach(p=>pio.observe(p));
@@ -557,6 +587,29 @@ if(window.gsap&&!reduce){
  gsap.from('#strip',{y:80,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'#band',start:'top 70%'}});
 }else document.querySelectorAll('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'});
 }
+
+// v1.6 seamless joins (preview)
+{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const top=y=>y;const at=sel=>{const e=document.querySelector(sel);return e?e.getBoundingClientRect().top+scrollY:0};
+ const g=document.createElement('div');g.className='glows';document.body.prepend(g);document.body.style.position='relative';
+ const place=()=>{g.style.height=document.body.scrollHeight+'px';g.innerHTML=['#work','#films','#svc','#faq-s','#contact'].map(s=>`<i style="top:${at(s)}px"></i>`).join('')};
+ setTimeout(place,600);addEventListener('resize',place);
+ if(innerWidth>=1280){const imgs=D.top.map(t=>t.img).filter(Boolean);const ba=document.getElementById('ba');const xw=document.createElement('div');xw.className='xwrap';ba.appendChild(xw);
+  const C=[['',40,'calc(50% - 10px)',-160,1],['b',330,'calc(50% - 130px)',-60,.5]];
+  C.forEach((c,i)=>{const d=document.createElement('div');d.className='xcard '+c[0];d.style.top=c[1]+'px';d.style.left=c[2];d.innerHTML=`<img src="${imgs[(i*3+1)%imgs.length]}" alt="">`;xw.appendChild(d);
+   if(window.gsap&&!RM)gsap.fromTo(d,{y:220*c[4],rotate:(i%2?6:-6)},{y:c[3]*c[4],rotate:(i%2?-3:3),ease:'none',scrollTrigger:{trigger:ba,start:'top bottom',end:'top -40%',scrub:true}})});
+  if(window.gsap&&!RM)gsap.from('#ba .pair:first-child .vs',{y:120,ease:'none',stagger:.1,scrollTrigger:{trigger:'#ba',start:'top bottom',end:'top 20%',scrub:true}});}
+ if(window.gsap&&!RM)gsap.fromTo('.dstage .tbs',{y:60},{y:-30,ease:'none',scrollTrigger:{trigger:'.dstage',start:'top bottom',end:'bottom top',scrub:true}});}
+
+// v1.6b phone joins + film lead-in
+{const RM2=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const ba=document.getElementById('ba');const im=(D.top.find(t=>/swan/.test(t.img||''))||D.top[0]).img;
+ const pc=document.createElement('div');pc.className='pcard';pc.innerHTML=`<img src="${im}" alt="">`;ba.appendChild(pc);
+ const st=document.querySelector('.dstage');const tp=document.createElement('img');tp.className='tpeek';tp.src='m/f/tube_ha.webp';tp.alt='';st.appendChild(tp);
+ if(window.gsap&&!RM2&&innerWidth<=900){gsap.fromTo(pc,{y:4,rotate:7},{y:-2,rotate:-4,ease:'none',scrollTrigger:{trigger:ba,start:'top bottom',end:'top 10%',scrub:true}});
+  gsap.fromTo(tp,{y:70},{y:-20,ease:'none',scrollTrigger:{trigger:st,start:'top bottom',end:'top 20%',scrub:true}});}
+ const S0={kafaee:.6,sarkarat:.4,cong25:.3,dregev:.5};
+ document.querySelectorAll('.fcase video,.fino video').forEach(v=>{const k=Object.keys(S0).find(k=>(v.getAttribute('src')||'').includes(k));if(!k)return;const s0=S0[k];
+  v.loop=false;v.addEventListener('loadedmetadata',()=>{if(v.currentTime<s0)v.currentTime=s0});v.addEventListener('ended',()=>{v.currentTime=s0;v.play().catch(()=>{})})});}
 </script>
 </body>
 </html>
