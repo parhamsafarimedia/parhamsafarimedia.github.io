@@ -315,7 +315,7 @@ details summary{transition:color .3s}details summary:hover{color:var(--a)}
 .t1{left:12%;transform:translate(calc(var(--nx)*26px),calc(var(--ny)*16px)) rotate(calc(-9deg + var(--nx)*4deg)) rotateY(calc(var(--nx)*18deg)) rotateX(calc(var(--ny)*-10deg))}
 .t2{left:50%;top:6%;height:94%;transform:translate(calc(var(--nx)*40px),calc(var(--ny)*22px)) rotate(calc(8deg + var(--nx)*5deg)) rotateY(calc(var(--nx)*22deg)) rotateX(calc(var(--ny)*-10deg))}.t2 img{animation-delay:-3s}
 @keyframes tbf{to{translate:0 -14px}}
-.tb figcaption{position:absolute;left:50%;bottom:-8px;translate:-50% 0;white-space:nowrap;padding:8px 14px;border-radius:30px;background:#06080cc4;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff26;font-size:13px;font-weight:600;opacity:0;transition:opacity .35s,translate .35s;pointer-events:none}.tb figcaption small{display:block;font-weight:400;color:#9fdc6c;font-size:11px}
+.tb figcaption{position:absolute;left:50%;bottom:-8px;translate:-50% 0;white-space:nowrap;padding:8px 14px;border-radius:30px;background:linear-gradient(160deg,#ffffffd9,#ffffff8c);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);border:1px solid #ffffffe6;box-shadow:0 12px 30px #0000001f,inset 0 1px 0 #fff;color:#16191d;font-size:13px;font-weight:600;opacity:0;transition:opacity .35s,translate .35s;pointer-events:none}.tb figcaption small{display:block;font-weight:500;color:#3f8f00;font-size:11px}
 .tb:hover,.tb.on{z-index:3}.tb:hover figcaption,.tb.on figcaption{opacity:1;translate:-50% -10px}.tbs:has(.tb:hover) .tb:not(:hover){filter:saturate(.6) opacity(.55)}
 .tb:hover img{animation-play-state:paused}
 .dtx{position:absolute;left:460px;right:0;bottom:0;padding:0 36px 32px;pointer-events:none;z-index:3}.dtx p{max-width:560px;color:#4a4f56}.dtx .lab{color:#52a700}.dtx h3{color:#1d1f22}
@@ -351,11 +351,44 @@ main,body>section{position:relative}
  .tpeek{position:absolute;right:14px;top:-74px;height:150px;z-index:4;pointer-events:none;filter:drop-shadow(0 18px 24px #0007);rotate:14deg;will-change:transform}
 }
 @media(min-width:901px){.tpeek{display:none}}
+
+/* v1.7 header photo, wall cards */
+.mk{overflow:hidden;padding:0;background:#11151c;box-shadow:0 0 0 1.5px #9fd6ff88,0 0 22px #9fd6ff40}
+.mk img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+.fly{position:absolute;z-index:5;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px #000b;border:1px solid #ffffff22;pointer-events:none;will-change:transform,opacity;aspect-ratio:9/16;transform-origin:50% 50%}
+.fly img{width:100%;height:100%;object-fit:cover;display:block}
+#cols .tile.gone{visibility:hidden}
+
+/* v1.7 plans */
+.price{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:980px){.price{grid-template-columns:minmax(0,1fr)}}
+.pc .nm{font-size:22px;letter-spacing:-.01em}
+.pc .freq{margin:10px 0 14px}
+.pc .who{font:italic 400 23px/1.2 "Instrument Serif",serif;margin:0 0 10px;color:#cfe9ff}
+.pc.hot .who{color:#0b2a4a}
+.pc .res{margin:0 0 16px;font-size:15px;color:#c3c7cd}
+.pc.hot .res{color:#3a3f46}
+.pc .ym{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.pc .ym div{padding:10px 12px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff14;font-size:13px;line-height:1.4;color:#c3c7cd}
+.pc.hot .ym div{background:#06080c0a;border-color:#06080c1a;color:#3a3f46}
+.pc .ym b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--a);margin-bottom:4px}
+.pc.hot .ym b{color:#1f6fb8}
+.pc .why{margin:14px 0 0;font-size:13px;color:#5a4a1c}
+.safe{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.safe li{padding:8px 14px;border-radius:30px;border:1px solid #ffffff1f;background:#ffffff06;font-size:13px;color:#d6d9de}
+.safe li::before{content:"✓";color:#5fd38a;margin-right:8px;font-weight:700}
+.pnote a{color:var(--a);text-decoration:underline;text-underline-offset:3px}
+
+.free{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px;margin-bottom:18px;padding:24px 26px;border-radius:var(--r);border:1px solid #5fd38a55;background:linear-gradient(100deg,#5fd38a1a,#9fd6ff0d 60%,#ffffff05)}
+.free>div{flex:1;min-width:240px}
+.free b{display:block;font-size:24px;font-weight:600;letter-spacing:-.01em}
+.free span{color:#c3c7cd;font-size:15px}
+.free .fs{flex:none;padding:6px 12px;border-radius:20px;background:#5fd38a;color:#06210f;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 </style>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
-<nav id="nav"><a class="logo" href="#top"><span class="mk">P</span><span><b>Parham Safari</b><small>Medical marketing &amp; video</small></span></a><div class="links"><a href="#ba">Before / After</a><a href="#work">Work</a><a href="#films">Films</a><a href="#price">Plans</a><a href="#faq-s">FAQ</a></div><a class="nc wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Free consultation</a></nav>
+<nav id="nav"><a class="logo" href="#top"><span class="mk"><img src="m/p/av_me.webp" alt="Parham Safari" width="38" height="38"></span><span><b>Parham Safari</b><small>Medical marketing &amp; video</small></span></a><div class="links"><a href="#ba">Before / After</a><a href="#work">Work</a><a href="#films">Films</a><a href="#price">Plans</a><a href="#faq-s">FAQ</a></div><a class="nc wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Free consultation</a></nav>
 
 <header class="hero" id="top">
   <div class="par" id="par"><div class="cols" id="cols" aria-hidden="true"></div></div>
@@ -365,7 +398,7 @@ main,body>section{position:relative}
     <h1>Reels that make<br><em>patients book.</em></h1>
     <p>Reels, brand films and social media for aesthetic doctors and clinics. You film, I take care of the rest.</p>
     <div class="cta"><a class="btn b1 wa">Book a free consultation</a><a class="btn b2" href="#work">See the work</a></div>
-    <ul class="pros"><li>Aesthetic doctors and clinics only</li><li>Your phone footage is enough</li><li>No long contract</li></ul>
+    <ul class="pros"><li>Aesthetic doctors and clinics only</li><li>Your phone footage is enough</li><li>First Reel free after a call</li><li>No long contract</li></ul>
     <div class="hstats" id="hstats"></div>
   </div>
 </header>
@@ -448,11 +481,12 @@ main,body>section{position:relative}
 </section>
 
 <section class="w" id="price">
-  <div class="head"><div><div class="lab rv">Plans</div><h2 class="rv">Four ways<br><em>to work together.</em></h2></div><p class="rv">Every plan is shaped around your clinic after a free consultation. No long contract.</p></div>
+  <div class="head"><div><div class="lab rv">Plans</div><h2 class="rv">Pick the one<br><em>that sounds like you.</em></h2></div><p class="rv">Three monthly plans. Each starts with a free consultation, has no long contract and includes the full filming course.</p></div>
   <div class="plans rv">
+    <div class="free"><span class="fs">Start here</span><div><b>Your first Reel is free.</b><span>Book the free consultation, send me one raw clip, and judge a finished Reel before you choose a plan. One free Reel per clinic, after the consultation.</span></div><a class="btn b1 wa" data-free="1">Get my free Reel</a></div>
     <div class="price" id="pr"></div>
-    <div class="consult"><div><b>Not sure which plan fits?</b><span>Book a free consultation. Tell me about your clinic and I'll suggest a plan and a quote for your situation.</span></div><a class="btn b1 wa">Book a free call</a></div>
-    <p class="pnote">Every plan includes the full filming course.</p>
+    <ul class="safe"><li>Free consultation first</li><li>No long contract</li><li>2 revision rounds per Reel</li><li>Each Reel back in 48–72 hours</li><li>Nothing is posted without your approval</li></ul>
+    <p class="pnote">Reels I've made for 57 doctors and clinics have passed 4.9M views. Not sure which plan fits? <a class="wa" data-plan="">Ask me on WhatsApp</a> and I'll suggest one after a short call.</p>
   </div>
 </section>
 
@@ -468,7 +502,7 @@ main,body>section{position:relative}
       <div class="lab">Contact</div>
       <h2>Send me your page.<br><em>I'll show you what to fix first.</em></h2>
       <p>A free call on WhatsApp. We look at your Instagram together, and you leave with a clear first step. No obligation.</p>
-      <ol class="esteps"><li><b>01</b><span>Message me your Instagram page</span></li><li><b>02</b><span>We talk it through on a free call</span></li><li><b>03</b><span>You get a plan for your first Reels</span></li></ol>
+      <ol class="esteps"><li><b>01</b><span>Message me your Instagram page</span></li><li><b>02</b><span>We talk it through on a free call</span></li><li><b>03</b><span>Send one clip and get your first Reel free</span></li></ol>
       <a class="btn ewa wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Free consultation on WhatsApp</a>
     </div>
   </div>
@@ -482,7 +516,7 @@ main,body>section{position:relative}
 <script>
 {
 const D=window.D,$=i=>document.getElementById(i);
-const WA='https://wa.me/989362669171?text='+encodeURIComponent('Hi Parham, I would like a free consultation. My Instagram page: ');{const nv=$('nav'),f=()=>nv.classList.toggle('sc',scrollY>40);addEventListener('scroll',f,{passive:true});f()}document.querySelectorAll('.wa').forEach(a=>a.href=WA);
+const WA='https://wa.me/989362669171?text='+encodeURIComponent('Hi Parham, I would like a free consultation and my free first Reel. My Instagram page: ');{const nv=$('nav'),f=()=>nv.classList.toggle('sc',scrollY>40);addEventListener('scroll',f,{passive:true});f()}document.querySelectorAll('.wa').forEach(a=>a.href=WA);
 $('ct').textContent='safari.parham98@gmail.com';
 const fmt=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,'')+'M':n>=1e3?Math.round(n/1e3)+'K':String(n);
 const doc={};D.docs.forEach(d=>doc[d.u]=d);
@@ -567,14 +601,14 @@ document.querySelectorAll('.fino').forEach(F=>{const v=F.querySelector('video'),
  if(matchMedia('(hover:none)').matches){let a=0;const tick=()=>{if(S.getBoundingClientRect().bottom>0&&S.getBoundingClientRect().top<innerHeight){a+=.012;set(Math.sin(a)*.8,Math.cos(a*.7)*.5)}requestAnimationFrame(tick)};tick()}}}
 $('facts').innerHTML=[[D.docs.length,'doctors and clinics'],[fmt(D.total.views),'views on their Reels'],['5 years','in social media marketing'],['Pharma · Education · Finance','industries']].map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('');
 $('sv').innerHTML=[['Talking-head editing','Tight cuts and clean pacing. Your best take, not your longest.'],['Motion graphics','Animated diagrams, product cards and treatment steps, so patients understand what you do.'],['Captions and sound','Word-by-word captions people read with the sound off, plus music and sound design.'],['Scientific scripts and PR','Medically accurate scripts that explain treatments clearly and build trust with patients and brands.'],['Hooks','Openings that stop the scroll, written before you film.'],['English versions','Filmed in another language? I rebuild the Reel in English, with voice, lip-sync and captions.'],['Brand films and teasers','Clinic films, product teasers and campaign videos, from idea to final cut.'],['Filming course','How to film yourself: phone setup, light, sound and the gear to buy. Included in every plan.']].map((s,i)=>`<div class="row rv"><span class="n">0${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
-$('steps').innerHTML=[['Free consultation','We look at your page and your goals together, and I suggest what to do first.'],['You film','With my filming course on phone setup, light, sound and gear.'],['You send','Upload the raw clips by link or WhatsApp. No trimming needed.'],['I edit','Cut, motion graphics, captions and sound, in 48–72 hours.']].map((s,i)=>`<div class="step rv"><div class="serif">0${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
-{const P=[['Single Reel','One-off edit','Per Reel',['You film, I edit','Motion graphics, captions, sound','2 revision rounds']],
-  ['Edit','Editing only','Monthly',['8 Reels a month','Motion graphics, captions, sound','2 revision rounds each']],
-  ['Brand','Identity + content','Monthly',['Your own visual identity and Reel templates','8 Reels + 4 carousels a month','Monthly strategy call'],1],
-  ['VIP','Full page management','Monthly',['Strategy, scripts and posting plan','12 Reels + 12 carousels + Stories','Monthly KPI report: views, followers, DMs, bookings']]];
- $('pr').innerHTML=P.map(p=>`<div class="pc ${p[4]?'hot':''}">${p[4]?'<span class="tagx">Most popular</span>':''}<span class="nm">${p[0]}</span><span class="sub">${p[1]}</span><span class="per freq">${p[2]}</span><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p[4]?'b1d':'b2'} wa q">Get a quote</a></div>`).join('');
- document.querySelectorAll('#pr .wa').forEach(a=>{a.href=WA;a.target='_blank';a.rel='noopener'});}
-$('faq').innerHTML=[['Is the first consultation free?','Yes. Book a call, tell me about your clinic, and I\'ll suggest a plan based on your situation. No obligation.'],['What do I need to film?','Your phone is enough. Every client gets a filming course: phone setup, light, sound and which gear to buy.'],['How fast do I get the Reel?','48–72 hours after you send the raw clips. On a monthly plan we agree a posting calendar in advance.'],['Do you write what I say?','Yes. I write scientific scripts based on what patients ask about: accurate, clear and good for your reputation. You review them before you film.'],["What if I don't like the edit?",'Two rounds of changes are included with every Reel.'],['Do you post on my account?','On the VIP plan I plan and manage the page with you. On the other plans you get finished files and a cover, and your team posts them.'],['Can you make my Reels in English?','Yes. If you film in another language, I can make an English version with an AI voice in your tone and matched lip-sync. Nothing is posted until you approve it.'],['Can you guarantee views or bookings?','No one honestly can. I can show you the real numbers of the Reels I’ve made, and each month we look at what worked and do more of it.'],['What about patient privacy?','I only use footage you are allowed to share. Patient faces and before-and-after results go out only with their written consent, and nothing is posted before you approve it.'],['How do I pay?','We agree on a method that works for you before the first Reel.']].map(q=>`<details class="rv"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+$('steps').innerHTML=[['Free consultation','We look at your page and your goals together, and I suggest what to do first. Your first Reel is free.'],['You film','With my filming course on phone setup, light, sound and gear.'],['You send','Upload the raw clips by link or WhatsApp. No trimming needed.'],['I edit','Cut, motion graphics, captions and sound, in 48–72 hours.']].map((s,i)=>`<div class="step rv"><div class="serif">0${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+{const P=[
+ {n:'Edit',q:'“I can film. I just need someone to edit.”',r:'Your raw clips come back as finished Reels, ready to post.',l:['8 Reels a month','Motion graphics, word-by-word captions and sound','2 revision rounds on every Reel'],y:'Film on your phone and send the clips.',m:'Cutting, motion graphics, captions and sound.'},
+ {n:'Brand',hot:'Best place to start',q:'“I want my page to look like a serious brand.”',r:'A page with its own look, so patients recognise your Reels before they read your name.',l:['Your own visual identity and Reel templates','8 Reels + 4 carousels a month','A monthly strategy call'],y:'Film and send the clips.',m:'Your look, the edits, the carousels and the monthly plan.',why:'Recommended because a consistent look makes every Reel and carousel work harder for you.'},
+ {n:'VIP',q:'“I want someone to run my whole page.”',r:'Your page planned, written and run, with a monthly report on what it brought in.',l:['Strategy, scripts and a posting plan','12 Reels + 12 carousels + Stories a month','Monthly report: views, followers, DMs, bookings'],y:'Film from the scripts I write.',m:'The plan, scripts, edits, posting and the report.'}];
+ $('pr').innerHTML=P.map(p=>`<div class="pc ${p.hot?'hot':''}">${p.hot?`<span class="tagx">${p.hot}</span>`:''}<span class="nm">${p.n}</span><span class="per freq">Monthly</span><p class="who">${p.q}</p><p class="res">${p.r}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="ym"><div><b>You</b>${p.y}</div><div><b>Me</b>${p.m}</div></div>${p.why?`<p class="why">${p.why}</p>`:''}<a class="btn ${p.hot?'b1d':'b2'} wa q" data-plan="the ${p.n} plan">Start with ${p.n}</a></div>`).join('');
+ document.querySelectorAll('#price .wa').forEach(a=>{const pl=a.dataset.plan;a.href=a.dataset.free?WA:pl?'https://wa.me/989362669171?text='+encodeURIComponent(`Hi Parham, I'm interested in ${pl}. My Instagram page: `):WA;a.target='_blank';a.rel='noopener'});}
+$('faq').innerHTML=[['Is the first consultation free?','Yes. Book a call, tell me about your clinic, and I\'ll suggest a plan based on your situation. No obligation.'],['Is the first Reel really free?','Yes. After the consultation, send me one raw clip and I\'ll edit it at no cost, so you can judge the work before you choose a plan. One free Reel per clinic.'],['What do I need to film?','Your phone is enough. Every client gets a filming course: phone setup, light, sound and which gear to buy.'],['How fast do I get the Reel?','48–72 hours after you send the raw clips. On a monthly plan we agree a posting calendar in advance.'],['Do you write what I say?','Yes. I write scientific scripts based on what patients ask about: accurate, clear and good for your reputation. You review them before you film.'],["What if I don't like the edit?",'Two rounds of changes are included with every Reel.'],['Do you post on my account?','On the VIP plan I plan and manage the page with you. On the other plans you get finished files and a cover, and your team posts them.'],['Can you make my Reels in English?','Yes. If you film in another language, I can make an English version with an AI voice in your tone and matched lip-sync. Nothing is posted until you approve it.'],['Can you guarantee views or bookings?','No one honestly can. I can show you the real numbers of the Reels I’ve made, and each month we look at what worked and do more of it.'],['What about patient privacy?','I only use footage you are allowed to share. Patient faces and before-and-after results go out only with their written consent, and nothing is posted before you approve it.'],['How do I pay?','We agree on a method that works for you before the first Reel.']].map(q=>`<details class="rv"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 
 if(window.gsap&&!reduce){
  gsap.registerPlugin(ScrollTrigger);
@@ -593,23 +627,39 @@ if(window.gsap&&!reduce){
  const g=document.createElement('div');g.className='glows';document.body.prepend(g);document.body.style.position='relative';
  const place=()=>{g.style.height=document.body.scrollHeight+'px';g.innerHTML=['#work','#films','#svc','#faq-s','#contact'].map(s=>`<i style="top:${at(s)}px"></i>`).join('')};
  setTimeout(place,600);addEventListener('resize',place);
- if(innerWidth>=1280){const imgs=D.top.map(t=>t.img).filter(Boolean);const ba=document.getElementById('ba');const xw=document.createElement('div');xw.className='xwrap';ba.appendChild(xw);
-  const C=[['',40,'calc(50% - 10px)',-160,1],['b',330,'calc(50% - 130px)',-60,.5]];
-  C.forEach((c,i)=>{const d=document.createElement('div');d.className='xcard '+c[0];d.style.top=c[1]+'px';d.style.left=c[2];d.innerHTML=`<img src="${imgs[(i*3+1)%imgs.length]}" alt="">`;xw.appendChild(d);
-   if(window.gsap&&!RM)gsap.fromTo(d,{y:220*c[4],rotate:(i%2?6:-6)},{y:c[3]*c[4],rotate:(i%2?-3:3),ease:'none',scrollTrigger:{trigger:ba,start:'top bottom',end:'top -40%',scrub:true}})});
-  if(window.gsap&&!RM)gsap.from('#ba .pair:first-child .vs',{y:120,ease:'none',stagger:.1,scrollTrigger:{trigger:'#ba',start:'top bottom',end:'top 20%',scrub:true}});}
  if(window.gsap&&!RM)gsap.fromTo('.dstage .tbs',{y:60},{y:-30,ease:'none',scrollTrigger:{trigger:'.dstage',start:'top bottom',end:'bottom top',scrub:true}});}
 
 // v1.6b phone joins + film lead-in
 {const RM2=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const ba=document.getElementById('ba');const im=(D.top.find(t=>/swan/.test(t.img||''))||D.top[0]).img;
- const pc=document.createElement('div');pc.className='pcard';pc.innerHTML=`<img src="${im}" alt="">`;ba.appendChild(pc);
- const st=document.querySelector('.dstage');const tp=document.createElement('img');tp.className='tpeek';tp.src='m/f/tube_ha.webp';tp.alt='';st.appendChild(tp);
- if(window.gsap&&!RM2&&innerWidth<=900){gsap.fromTo(pc,{y:4,rotate:7},{y:-2,rotate:-4,ease:'none',scrollTrigger:{trigger:ba,start:'top bottom',end:'top 10%',scrub:true}});
-  gsap.fromTo(tp,{y:70},{y:-20,ease:'none',scrollTrigger:{trigger:st,start:'top bottom',end:'top 20%',scrub:true}});}
+  const st=document.querySelector('.dstage');const tp=document.createElement('img');tp.className='tpeek';tp.src='m/f/tube_ha.webp';tp.alt='';st.appendChild(tp);
+ if(window.gsap&&!RM2&&innerWidth<=900){gsap.fromTo(tp,{y:70},{y:-20,ease:'none',scrollTrigger:{trigger:st,start:'top bottom',end:'top 20%',scrub:true}});}
  const S0={kafaee:.6,sarkarat:.4,cong25:.3,dregev:.5};
  document.querySelectorAll('.fcase video,.fino video').forEach(v=>{const k=Object.keys(S0).find(k=>(v.getAttribute('src')||'').includes(k));if(!k)return;const s0=S0[k];
   v.loop=false;v.addEventListener('loadedmetadata',()=>{if(v.currentTime<s0)v.currentTime=s0});v.addEventListener('ended',()=>{v.currentTime=s0;v.play().catch(()=>{})})});}
+
+// v1.7 wall Reels travel into Before/After
+{const RM3=matchMedia('(prefers-reduced-motion: reduce)').matches;let tl=[];
+ const build=()=>{tl.forEach(t=>t.scrollTrigger&&t.scrollTrigger.kill());tl.forEach(t=>t.kill());tl=[];document.querySelectorAll('.fly').forEach(e=>e.remove());document.querySelectorAll('#cols .tile.gone').forEach(e=>e.classList.remove('gone'));
+  if(RM3||!window.gsap)return;const sy=scrollY,R=e=>{const b=e.getBoundingClientRect();let t=0,x=e;while(x){t+=x.offsetTop;x=x.offsetParent}return {l:b.left,t,r:b.right,b:t+e.offsetHeight,w:b.width,h:e.offsetHeight}};
+  const ba=document.getElementById('ba'),h2=R(ba.querySelector('h2')),stats=R(document.getElementById('hstats')),hero=R(document.getElementById('top'));const intro=ba.querySelector('h2 ~ p, .head p');const ip=intro?R(intro):null;
+  const mob=innerWidth<=900,W=innerWidth;let T=[];
+  if(mob){const y=Math.max(h2.t-14,stats.b+10);let w=W<380?58:66;if(ip&&y+w*16/9>ip.t-10)w=(ip.t-10-y)*9/16;const x=W-22-w;if(w>=44&&x>h2.r+8)T.push({x,y,w,rot:-4})}
+  else{const gl=h2.r+48,gr=(ip&&ip.t<h2.b+40?ip.l:W-120)-48,w=Math.min(150,Math.max(110,(gr-gl)/2.6)),h=w*16/9;
+   const fp0=R(ba.querySelector('.pair')),lim=fp0.t-24,fit=(y,w)=>Math.min(w,(lim-y)*9/16);const y1=h2.t-30,w1=fit(y1,w),y2=h2.t+30,w2=fit(y2,w*.82);if(gr-gl>=w1&&w1>=80)T.push({x:gl+(gr-gl)*.18,y:y1,w:w1,rot:-4});if(gr-gl>=w1+w2+40&&w2>=70)T.push({x:gl+(gr-gl)*.62,y:y2,w:w2,rot:4});}
+  const tiles=[...document.querySelectorAll('#cols .tile:not(.v)')].map(e=>({e,r:e.getBoundingClientRect()})).filter(o=>o.r.width>40&&o.r.top+sy>stats.b+12&&o.r.top+sy<hero.b-40&&o.r.left>0&&o.r.right<W);
+  T.forEach((t,i)=>{const th=t.w*16/9;let src=null,best=1e9;tiles.forEach(o=>{if(o.used)return;const top=o.r.top+sy;if(top>t.y+th)return;const d=Math.abs((o.r.left+o.r.width/2)-(t.x+t.w/2));if(d<best){best=d;src=o}});
+   const f=document.createElement('div');f.className='fly';f.style.cssText=`left:${t.x}px;top:${t.y}px;width:${t.w}px`;
+   let from;if(mob){const im=(src?src.e.querySelector('img').getAttribute('src'):(D.top[i]||D.top[0]).img);f.innerHTML=`<img src="${im}" alt="">`;from={x:60,y:0,scale:1.06,rotate:-9,opacity:0,filter:'brightness(.6)'}}else if(src){src.used=1;const im=src.e.querySelector('img');f.innerHTML=`<img src="${im.getAttribute('src')}" alt="">`;
+     const colL=h2.r+24,colR=(ip&&ip.t<h2.b+40?ip.l:W-120)-24,minTop=stats.b+12;
+     const fp=R(ba.querySelector('.pair'));const inCol=src.r.left>=colL&&src.r.right<=colR&&src.r.top+sy>=minTop&&src.r.bottom+sy<fp.t-10;
+     if(inCol){const sc=src.r.width*.9/t.w,cx=src.r.left+src.r.width/2,cy=src.r.top+sy+src.r.height/2;from={x:cx-(t.x+t.w/2),y:cy-(t.y+th/2),scale:sc,rotate:-9,opacity:.35,filter:'brightness(.55)'};src.e.classList.add('gone')}
+     else{const sc=Math.min(1.12,(colR-colL)/(t.w*1.25));const topNow=t.y-(th*sc-th)/2;from={x:0,y:Math.min(0,minTop-topNow),scale:sc,rotate:-9,opacity:0,filter:'brightness(.55)'}}}
+   else{const im=(D.top[i]||D.top[0]).img;f.innerHTML=`<img src="${im}" alt="">`;from={x:0,y:90,scale:1.12,rotate:-9,opacity:0,filter:'brightness(.6)'}}
+   document.body.appendChild(f);
+   const a=gsap.fromTo(f,from,{x:0,y:0,scale:1,rotate:t.rot,opacity:1,filter:'brightness(1)',ease:'power1.inOut',scrollTrigger:{trigger:ba,start:'top 92%',end:'top 18%',scrub:.6}});tl.push(a)});
+  ScrollTrigger.refresh()};
+ let to;const go=()=>{clearTimeout(to);to=setTimeout(build,250)};addEventListener('load',go);addEventListener('resize',()=>{if(Math.abs(innerWidth-(go.w||0))>40){go.w=innerWidth;go()}});go.w=innerWidth;setTimeout(build,1800);}
 </script>
 </body>
 </html>
