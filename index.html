@@ -522,7 +522,7 @@ section{padding-top:96px}
 </section>
 <div class="tip" id="tip"></div>
 
-<script src="data.js"></script>
+<script src="data.js?v=19"></script>
 <script src="gsap.min.js"></script>
 <script src="ScrollTrigger.min.js"></script>
 <script>
@@ -649,29 +649,6 @@ if(window.gsap&&!reduce){
  const S0={kafaee:.6,sarkarat:.4,cong25:.3,dregev:.5};
  document.querySelectorAll('.fcase video,.fino video').forEach(v=>{const k=Object.keys(S0).find(k=>(v.getAttribute('src')||'').includes(k));if(!k)return;const s0=S0[k];
   v.loop=false;v.addEventListener('loadedmetadata',()=>{if(v.currentTime<s0)v.currentTime=s0});v.addEventListener('ended',()=>{v.currentTime=s0;v.play().catch(()=>{})})});}
-
-// v1.7 wall Reels travel into Before/After
-{const RM3=matchMedia('(prefers-reduced-motion: reduce)').matches;let tl=[];
- const build=()=>{tl.forEach(t=>t.scrollTrigger&&t.scrollTrigger.kill());tl.forEach(t=>t.kill());tl=[];document.querySelectorAll('.fly').forEach(e=>e.remove());document.querySelectorAll('#cols .tile.gone').forEach(e=>e.classList.remove('gone'));
-  if(RM3||!window.gsap)return;const sy=scrollY,R=e=>{const b=e.getBoundingClientRect();let t=0,x=e;while(x){t+=x.offsetTop;x=x.offsetParent}return {l:b.left,t,r:b.right,b:t+e.offsetHeight,w:b.width,h:e.offsetHeight}};
-  const ba=document.getElementById('ba'),h2=R(ba.querySelector('h2')),stats=R(document.getElementById('hstats')),hero=R(document.getElementById('top'));const intro=ba.querySelector('h2 ~ p, .head p');const ip=intro?R(intro):null;
-  const mob=innerWidth<=900,W=innerWidth;let T=[];
-  if(mob){const y=Math.max(h2.t-14,stats.b+10);let w=W<380?58:66;if(ip&&y+w*16/9>ip.t-10)w=(ip.t-10-y)*9/16;const x=W-22-w;if(w>=44&&x>h2.r+8)T.push({x,y,w,rot:-4})}
-  else if(false){const gl=h2.r+48,gr=(ip&&ip.t<h2.b+40?ip.l:W-120)-48,w=Math.min(150,Math.max(110,(gr-gl)/2.6)),h=w*16/9;
-   const fp0=R(ba.querySelector('.pair')),lim=fp0.t-24,fit=(y,w)=>Math.min(w,(lim-y)*9/16);const y1=h2.t-30,w1=fit(y1,w),y2=h2.t+30,w2=fit(y2,w*.82);if(gr-gl>=w1&&w1>=80)T.push({x:gl+(gr-gl)*.18,y:y1,w:w1,rot:-4});if(gr-gl>=w1+w2+40&&w2>=70)T.push({x:gl+(gr-gl)*.62,y:y2,w:w2,rot:4});}
-  const tiles=[...document.querySelectorAll('#cols .tile:not(.v)')].map(e=>({e,r:e.getBoundingClientRect()})).filter(o=>o.r.width>40&&o.r.top+sy>stats.b+12&&o.r.top+sy<hero.b-40&&o.r.left>0&&o.r.right<W);
-  T.forEach((t,i)=>{const th=t.w*16/9;let src=null,best=1e9;tiles.forEach(o=>{if(o.used)return;const top=o.r.top+sy;if(top>t.y+th)return;const d=Math.abs((o.r.left+o.r.width/2)-(t.x+t.w/2));if(d<best){best=d;src=o}});
-   const f=document.createElement('div');f.className='fly';f.style.cssText=`left:${t.x}px;top:${t.y}px;width:${t.w}px`;
-   let from;if(mob){const im=(src?src.e.querySelector('img').getAttribute('src'):(D.top[i]||D.top[0]).img);f.innerHTML=`<img src="${im}" alt="">`;from={x:60,y:0,scale:1.06,rotate:-9,opacity:0,filter:'brightness(.6)'}}else if(src){src.used=1;const im=src.e.querySelector('img');f.innerHTML=`<img src="${im.getAttribute('src')}" alt="">`;
-     const colL=h2.r+24,colR=(ip&&ip.t<h2.b+40?ip.l:W-120)-24,minTop=stats.b+12;
-     const fp=R(ba.querySelector('.pair'));const inCol=src.r.left>=colL&&src.r.right<=colR&&src.r.top+sy>=minTop&&src.r.bottom+sy<fp.t-10;
-     if(inCol){const sc=src.r.width*.9/t.w,cx=src.r.left+src.r.width/2,cy=src.r.top+sy+src.r.height/2;from={x:cx-(t.x+t.w/2),y:cy-(t.y+th/2),scale:sc,rotate:-9,opacity:.35,filter:'brightness(.55)'};src.e.classList.add('gone')}
-     else{const sc=Math.min(1.12,(colR-colL)/(t.w*1.25));const topNow=t.y-(th*sc-th)/2;from={x:0,y:Math.min(0,minTop-topNow),scale:sc,rotate:-9,opacity:0,filter:'brightness(.55)'}}}
-   else{const im=(D.top[i]||D.top[0]).img;f.innerHTML=`<img src="${im}" alt="">`;from={x:0,y:90,scale:1.12,rotate:-9,opacity:0,filter:'brightness(.6)'}}
-   document.body.appendChild(f);
-   const a=gsap.fromTo(f,from,{x:0,y:0,scale:1,rotate:t.rot,opacity:1,filter:'brightness(1)',ease:'power1.inOut',scrollTrigger:{trigger:ba,start:'top 92%',end:'top 18%',scrub:.6}});tl.push(a)});
-  ScrollTrigger.refresh()};
- let to;const go=()=>{clearTimeout(to);to=setTimeout(build,250)};addEventListener('load',go);addEventListener('resize',()=>{if(Math.abs(innerWidth-(go.w||0))>40){go.w=innerWidth;go()}});go.w=innerWidth;setTimeout(build,1800);}
 
 document.querySelectorAll('#ba video[poster]').forEach(v=>v.style.backgroundImage=`url(${v.getAttribute('poster')})`);
 
