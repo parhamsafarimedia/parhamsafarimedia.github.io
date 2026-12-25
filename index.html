@@ -35,7 +35,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:40;display:grid;grid-template-co
 nav.sc{background-image:none}
 nav.sc{padding-block:12px;background:#06080cb8;border-color:var(--line);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%)}
 .logo{display:flex;align-items:center;gap:12px}
-.logo .mk{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:italic 400 24px/1 "Instrument Serif",serif;color:#06080c;background:linear-gradient(140deg,#fff,#9fd6ff);box-shadow:0 0 24px #9fd6ff55}
 .logo b{display:block;font-weight:600;font-size:15px;letter-spacing:-.01em;line-height:1.15}
 .logo small{display:block;font-size:12px;color:var(--dim)}
 .links{display:flex;gap:30px}
@@ -235,11 +234,6 @@ h2{font-size:clamp(38px,5.4vw,78px);line-height:.98;letter-spacing:-.04em;font-w
 details summary{transition:color .3s}details summary:hover{color:var(--a)}
 @media(prefers-reduced-motion:reduce){.film,.vbox,.pc,.btn,.pwho{transition:none}}
 
-.me{position:relative;margin:40px 0 0;max-width:340px;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#11151c;box-shadow:0 0 0 1px #9fd6ff33,0 30px 80px #9fd6ff1a}
-.me img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:scale 1.4s cubic-bezier(.2,.8,.2,1)}.me:hover img{scale:1.03}
-.me:after{content:"";position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(transparent,#06080cee);pointer-events:none}
-.me figcaption{position:absolute;z-index:1;left:18px;bottom:16px;display:flex;flex-direction:column;gap:2px}.me b{font-size:18px;font-weight:600}.me span{font-size:13px;color:var(--dim)}
-@media(max-width:900px){.me{max-width:300px;margin-top:28px}}
 
 /* v1.3 */
 .pros{list-style:none;padding:0;margin:26px 0 0;display:flex;gap:8px 22px;justify-content:center;flex-wrap:wrap;font-size:14px;color:#c9cdd3}.pros li{display:flex;align-items:center;gap:8px}.pros li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--a)}
@@ -341,9 +335,6 @@ main,body>section{position:relative}
 }
 @media(min-width:901px){.tpeek{display:none}}
 
-/* v1.7 header photo, wall cards */
-.mk{overflow:hidden;padding:0;background:#11151c;box-shadow:0 0 0 1.5px #9fd6ff88,0 0 22px #9fd6ff40}
-.mk img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .fly{position:absolute;z-index:5;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px #000b;border:1px solid #ffffff22;pointer-events:none;will-change:transform,opacity;aspect-ratio:9/16;transform-origin:50% 50%}
 .fly img{width:100%;height:100%;object-fit:cover;display:block}
 #cols .tile.gone{visibility:hidden}
@@ -418,7 +409,7 @@ section{padding-top:96px}
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
-<nav id="nav"><a class="logo" href="#top"><span class="mk"><img src="m/p/av_me.webp" alt="Parham Safari" width="38" height="38"></span><span><b>Parham Safari</b><small>Medical marketing &amp; video</small></span></a><div class="links"><a href="#ba">Before / After</a><a href="#work">Work</a><a href="#films">Films</a><a href="#price">Plans</a><a href="#faq-s">FAQ</a></div><a class="nc wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Free consultation</a></nav>
+<nav id="nav"><a class="logo" href="#top"><span><b>Parham Safari</b><small>Medical marketing &amp; video</small></span></a><div class="links"><a href="#ba">Before / After</a><a href="#work">Work</a><a href="#films">Films</a><a href="#price">Plans</a><a href="#faq-s">FAQ</a></div><a class="nc wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Free consultation</a></nav>
 
 <header class="hero" id="top">
   <div class="par" id="par"><div class="cols" id="cols" aria-hidden="true"></div></div>
@@ -488,7 +479,7 @@ section{padding-top:96px}
 
 <section class="w" id="about">
   <div class="about">
-    <div><div class="lab rv">About</div><h2 class="rv">In the room,<br><em>then in the edit.</em></h2><figure class="me rv"><img src="m/p/portrait.jpg" alt="Parham Safari" loading="lazy" decoding="async"><figcaption><b>Parham Safari</b><span>Medical marketing and video</span></figcaption></figure></div>
+    <div><div class="lab rv">About</div><h2 class="rv">In the room,<br><em>then in the edit.</em></h2></div>
     <div>
       <p class="big rv">I'm Parham. For five years I've run social media marketing, content and brand films for companies in pharma, education and finance. <span>For the past year I've worked with aesthetic doctors and clinics. I know the treatments, the questions patients ask, and which first seconds keep them watching.</span></p>
       <div class="facts rv" id="facts"></div>
