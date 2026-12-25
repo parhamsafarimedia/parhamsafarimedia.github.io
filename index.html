@@ -384,6 +384,18 @@ main,body>section{position:relative}
 .free b{display:block;font-size:24px;font-weight:600;letter-spacing:-.01em}
 .free span{color:#c3c7cd;font-size:15px}
 .free .fs{flex:none;padding:6px 12px;border-radius:20px;background:#5fd38a;color:#06210f;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+/* v1.8 tighter joins */
+section{padding-top:96px}
+#ba{padding-top:0;margin-top:-16vh}
+#ba .pair{padding:28px 0}
+.hero{-webkit-mask-image:linear-gradient(#000 58%,transparent 100%);mask-image:linear-gradient(#000 58%,transparent 100%)}
+#ba .head{margin-bottom:10px}
+#ba .pair:first-child{padding-top:20px}
+.vs video{background:#11151c center/cover no-repeat}
+@media(max-width:900px){section{padding-top:72px}#ba{padding-top:0}}
+
+
 </style>
 </head>
 <body>
@@ -645,7 +657,7 @@ if(window.gsap&&!reduce){
   const ba=document.getElementById('ba'),h2=R(ba.querySelector('h2')),stats=R(document.getElementById('hstats')),hero=R(document.getElementById('top'));const intro=ba.querySelector('h2 ~ p, .head p');const ip=intro?R(intro):null;
   const mob=innerWidth<=900,W=innerWidth;let T=[];
   if(mob){const y=Math.max(h2.t-14,stats.b+10);let w=W<380?58:66;if(ip&&y+w*16/9>ip.t-10)w=(ip.t-10-y)*9/16;const x=W-22-w;if(w>=44&&x>h2.r+8)T.push({x,y,w,rot:-4})}
-  else{const gl=h2.r+48,gr=(ip&&ip.t<h2.b+40?ip.l:W-120)-48,w=Math.min(150,Math.max(110,(gr-gl)/2.6)),h=w*16/9;
+  else if(false){const gl=h2.r+48,gr=(ip&&ip.t<h2.b+40?ip.l:W-120)-48,w=Math.min(150,Math.max(110,(gr-gl)/2.6)),h=w*16/9;
    const fp0=R(ba.querySelector('.pair')),lim=fp0.t-24,fit=(y,w)=>Math.min(w,(lim-y)*9/16);const y1=h2.t-30,w1=fit(y1,w),y2=h2.t+30,w2=fit(y2,w*.82);if(gr-gl>=w1&&w1>=80)T.push({x:gl+(gr-gl)*.18,y:y1,w:w1,rot:-4});if(gr-gl>=w1+w2+40&&w2>=70)T.push({x:gl+(gr-gl)*.62,y:y2,w:w2,rot:4});}
   const tiles=[...document.querySelectorAll('#cols .tile:not(.v)')].map(e=>({e,r:e.getBoundingClientRect()})).filter(o=>o.r.width>40&&o.r.top+sy>stats.b+12&&o.r.top+sy<hero.b-40&&o.r.left>0&&o.r.right<W);
   T.forEach((t,i)=>{const th=t.w*16/9;let src=null,best=1e9;tiles.forEach(o=>{if(o.used)return;const top=o.r.top+sy;if(top>t.y+th)return;const d=Math.abs((o.r.left+o.r.width/2)-(t.x+t.w/2));if(d<best){best=d;src=o}});
@@ -660,6 +672,11 @@ if(window.gsap&&!reduce){
    const a=gsap.fromTo(f,from,{x:0,y:0,scale:1,rotate:t.rot,opacity:1,filter:'brightness(1)',ease:'power1.inOut',scrollTrigger:{trigger:ba,start:'top 92%',end:'top 18%',scrub:.6}});tl.push(a)});
   ScrollTrigger.refresh()};
  let to;const go=()=>{clearTimeout(to);to=setTimeout(build,250)};addEventListener('load',go);addEventListener('resize',()=>{if(Math.abs(innerWidth-(go.w||0))>40){go.w=innerWidth;go()}});go.w=innerWidth;setTimeout(build,1800);}
+
+document.querySelectorAll('#ba video[poster]').forEach(v=>v.style.backgroundImage=`url(${v.getAttribute('poster')})`);
+
+{const fit=()=>{const h=document.getElementById('top'),st=document.getElementById('hstats'),ba=document.getElementById('ba');if(!h||!st)return;const hb=h.offsetTop+h.offsetHeight;let t=0,x=st;while(x){t+=x.offsetTop;x=x.offsetParent}const sb=t+st.offsetHeight;const mt=Math.min(0,-(hb-(sb+(innerWidth<=900?44:64))));ba.style.marginTop=mt+'px'};fit();addEventListener('resize',fit);addEventListener('load',fit);}
+
 </script>
 </body>
 </html>
