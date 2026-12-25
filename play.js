@@ -2,7 +2,7 @@
 // so a video is already moving before its first pixel scrolls into view.
 // The full-length file fades in over it, at the same moment of the clip, once it can play.
 window.Play=(()=>{
- const S={DdzQXtwM9A3:1.15,DdgSr_mKeW1:1.65,DeHuPdZMjCD:.7,DbLjXqBx7kT:.5,DSxg8hjjD1Z:.5,DdPEbyOxXO9:.7,DbqUp0Uh3JZ:1.4,DdwWd5FgBSJ:.4,swan_raw:1.65,swan_en:1.65,kabir_after:1.2,p_mahboub:.6,p_moharam:0,p_nazari:1.4,cong25:.4,congre:.6,dregai:0,dregev:.8,kafaee:.7,sarkarat:.9,gush_l:0,gush_r:0};
+ const S={DdzQXtwM9A3:1.15,DdgSr_mKeW1:1.65,DeHuPdZMjCD:.7,DbLjXqBx7kT:.5,DSxg8hjjD1Z:.5,DdPEbyOxXO9:.7,DbqUp0Uh3JZ:1.4,DdwWd5FgBSJ:.4,swan_raw:1.65,swan_en:1.65,kabir_after:1.2,p_mahboub:.6,p_moharam:0,p_nazari:1.4,cong25:.4,congre:.6,dregai:0,dregev:.8,kafaee:.7,sarkarat:.9};
  const key=src=>(src||'').split('/').pop().replace('.mp4','').replace(/^(hq|m)_/,'');
  const has=k=>k in S,url=k=>`m/s/${k}.mp4`,still=k=>`m/s/${k}.jpg`;
  const save=navigator.connection&&navigator.connection.saveData;
@@ -39,6 +39,8 @@ window.Play=(()=>{
   // play state set by the page (coverflow): lite=visible, full=in the middle
   set(f,lite,full){const v=f._lite;if(!v)return;v._ok=lite;f._ok=full;tick(v)},
   // swap the file (sound on/off) without ever showing an empty box
-  swap(f,src,sound){const v=f._lite;f._on=false;f._st=1;f._hold=!!sound;f.style.opacity=0;load(v);go(v);if(src!==f.getAttribute('src')){f.src=src}
-   f.muted=!sound;const t=f._s;const at=()=>{f.currentTime=t};f.readyState?at():f.addEventListener('loadedmetadata',at,{once:true});go(f);f.addEventListener('playing',()=>reveal(f),{once:true});if(!f.paused&&f.readyState>2)reveal(f)}}
+  // keep=true: go on from the same moment instead of the start of the clip
+  swap(f,src,sound,keep){const v=f._lite;if(keep&&f._on&&!f.paused&&src===f.getAttribute('src')){f._hold=!!sound;f.muted=!sound;return}
+   const now=f._on?f.currentTime:f._s+(v.currentTime||0);f._on=false;f._st=1;f._hold=!!sound;f.style.opacity=0;load(v);go(v);if(src!==f.getAttribute('src')){f.src=src}
+   f.muted=!sound;const t=keep?now:f._s;const at=()=>{f.currentTime=t};f.readyState?at():f.addEventListener('loadedmetadata',at,{once:true});go(f);f.addEventListener('playing',()=>reveal(f),{once:true});if(!f.paused&&f.readyState>2)reveal(f)}}
 })();
