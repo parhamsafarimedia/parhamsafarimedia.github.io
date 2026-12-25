@@ -411,6 +411,19 @@ section{padding-top:96px}
 @media(prefers-reduced-motion:reduce){.fw{animation:none}}
 /* v1.7 instant video */
 .lite,.fullv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.fullv{z-index:1;transition:opacity .3s}.scr .still,.snd,.snd2,.tag{z-index:2}.card:after{z-index:1}.card .vw,.card .cw{z-index:2}
+/* Sarkarat: the event stage. Film on the center wall, two loops on the side screens. Sound on = the camera moves up to the wall. */
+.scr.hall{isolation:isolate;container-type:inline-size;background:#0b0d1a}
+.hall .cam{position:absolute;inset:0;transform-origin:0 0;transform:scale(1) translate(0,0);transition:transform .9s cubic-bezier(.65,0,.2,1)}
+.hall .hb,.hall .hf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hall .hf{z-index:3;transition:opacity .6s}.hall:has(.snd2.on) .hf{opacity:0}
+.hall .hg{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;filter:blur(3.2cqw);opacity:.55;pointer-events:none}
+.hall .wl{position:absolute;left:21.927%;top:19.815%;width:56.146%;height:56.204%;overflow:hidden;background:#05060a}
+.scr.hall .sd{inset:auto;top:19.815%;width:11.51%;height:56.204%;opacity:.88}.scr.hall .sl{left:7.656%}.scr.hall .sr{left:80.833%}
+.fcase .scr.hall:hover video,.fcase .scr.hall:hover .still{scale:1}
+.hall:has(.snd2.on) .cam{transform:scale(1.79) translate(-22.067%,-19.984%)}
+@media(max-width:700px){.scr.hall{margin-inline:-14px;border-radius:14px}.hall .cam{transform:scale(1.17) translate(-7.265%,-6.4%)}
+ .hall:has(.snd2.on) .cam,.one .hall .cam{transform:scale(1.79) translate(-22.067%,-19.984%)}.one .hall .hf{opacity:0}}
+@media(prefers-reduced-motion:reduce){.hall .cam{transition:none}}
 </style>
 </head>
 <body>
@@ -450,9 +463,9 @@ section{padding-top:96px}
     <div class="fi"><div><span class="lab">Brand film · AI · 0:38</span><h3>Dr. Elham Kafaee</h3><p>A real clinic turns into an AI-made dream. The film ran for months on the screens of a luxury shopping mall.</p></div><a class="pwho" href="https://www.instagram.com/dr.kafaee/" target="_blank" rel="noopener"><img src="m/f/av_kafaee.webp" alt=""><span><b>@dr.kafaee</b><small>268K followers · Instagram ↗</small></span></a></div>
   </article>
   <article class="fcase rv" data-full="m/v/hq_sarkarat.mp4">
-    <div class="scr"><video src="m/v/hq_sarkarat.mp4" poster="m/f/sarkarat.jpg" muted loop playsinline preload="none"></video><img class="still" alt=""><button class="snd2" type="button"><i></i><span>Play with sound</span></button></div>
+    <div class="scr hall"><div class="cam"><img class="hb" src="m/f/stage_hall.webp" alt=""><canvas class="hg" width="64" height="36" aria-hidden="true"></canvas><div class="wl"><video src="m/v/hq_sarkarat.mp4" poster="m/f/sarkarat.jpg" muted loop playsinline preload="none"></video><img class="still" alt=""></div><video class="sd sl" data-k="gush_l" poster="m/s/gush_l.jpg" muted loop playsinline preload="none" aria-label="Left side screen: product loop"></video><video class="sd sr" data-k="gush_r" poster="m/s/gush_r.jpg" muted loop playsinline preload="none" aria-label="Right side screen: product loop"></video><img class="hf" src="m/f/stage_front.webp" alt=""></div><button class="snd2" type="button"><i></i><span>Play with sound</span></button></div>
     <div class="fr"><button class="sel" data-film aria-label="Play the film"><img src="m/f/sarkarat.jpg" alt=""></button><button data-still="m/f/sar1_l.jpg" aria-label="Frame: hotel at dusk"><img src="m/f/sar1.jpg" alt=""></button><button data-still="m/f/sar2_l.jpg" aria-label="Frame: guests"><img src="m/f/sar2.jpg" alt=""></button><button data-still="m/f/sar3_l.jpg" aria-label="Frame: doctor preparing a treatment"><img src="m/f/sar3.jpg" alt=""></button><button data-still="m/f/sar4_l.jpg" aria-label="Frame: question from the audience"><img src="m/f/sar4.jpg" alt=""></button><button data-still="m/f/sar5_l.jpg" aria-label="Frame: the cake"><img src="m/f/sar5.jpg" alt=""></button><button data-still="m/f/sar6_l.jpg" aria-label="Frame: group photo"><img src="m/f/sar6.jpg" alt=""></button></div>
-    <div class="fi"><div><span class="lab">Workshop film + live switching · 1:02</span><h3>Dr. Farzin Sarkarat</h3><p>A Spinas workshop in one minute: the hotel at dusk, the talk, a live treatment on stage and the team at the end. I also ran the live camera switching and recorded the program feed of the whole workshop.</p></div><a class="pwho" href="https://www.instagram.com/farzinsarkarat_clinic/" target="_blank" rel="noopener"><img data-doc="farzinsarkarat_clinic" alt=""><span><b>@farzinsarkarat_clinic</b><small>149K followers · Instagram ↗</small></span></a></div>
+    <div class="fi"><div><span class="lab">Workshop film + live switching · 1:02</span><h3>Dr. Farzin Sarkarat</h3><p>A Spinas workshop in one minute: the hotel at dusk, the talk, a live treatment on stage and the team at the end. I also ran the live camera switching and recorded the program feed of the whole workshop. Shown here on a 3D stage, with the two side-screen loops I designed.</p></div><a class="pwho" href="https://www.instagram.com/farzinsarkarat_clinic/" target="_blank" rel="noopener"><img data-doc="farzinsarkarat_clinic" alt=""><span><b>@farzinsarkarat_clinic</b><small>149K followers · Instagram ↗</small></span></a></div>
   </article>
   <div class="cong">
     <div class="cgh rv"><span class="lab">Congress films · one pharma client</span><h3>Two medical congresses, a year apart</h3></div>
@@ -535,7 +548,7 @@ section{padding-top:96px}
 <div class="tip" id="tip"></div>
 
 <script src="data.js?v=20"></script>
-<script src="play.js?v=1"></script>
+<script src="play.js?v=2"></script>
 <script src="gsap.min.js"></script>
 <script src="ScrollTrigger.min.js"></script>
 <script>
@@ -615,6 +628,11 @@ document.querySelectorAll('.fcase,.fino').forEach(F=>{const v=F.querySelector('.
  b.onclick=()=>{if(full)return mute();document.querySelectorAll('.fcase,.fino').forEach(o=>o!==F&&o.mute&&o.mute());full=true;F.classList.remove('one');pick(L[0]);Play.swap(v,F.dataset.full,true);b.classList.add('on');b.lastChild.textContent='Sound off'};F.mute=mute;
  L.forEach(e=>e.onclick=()=>{if('film'in e.dataset){F.classList.remove('one');pick(e);return}pick(e);st.src=e.dataset.still;F.classList.add('one')});
  new IntersectionObserver(([e])=>{if(!e.isIntersecting)mute()}).observe(F)});
+// Sarkarat stage: side loops in step, and the film lighting the room
+document.querySelectorAll('.hall').forEach(H=>{const [l,r]=[...H.querySelectorAll('[data-k]')].map(v=>Play.loop(v,v.dataset.k)),f=H.querySelector('.fullv'),x=H.querySelector('.hg').getContext('2d',{alpha:false});let id=0,t=0;
+ const draw=n=>{id=requestAnimationFrame(draw);if(n-t<80)return;t=n;const v=f._on?f:f._lite;if(v&&v.readyState>1){x.fillRect(0,0,64,36);x.drawImage(v,14,7,36,20.3)}
+  if(!l.paused&&!r.paused&&!r.seeking&&Math.abs(l.currentTime-r.currentTime)>.25&&Math.abs(l.currentTime-r.currentTime)<7)r.currentTime=l.currentTime};
+ new IntersectionObserver(([e])=>{cancelAnimationFrame(id);if(e.isIntersecting)id=requestAnimationFrame(draw)}).observe(H)});
 document.querySelectorAll('.fino').forEach(F=>{const v=F.querySelector('.fullv'),C=[...F.querySelectorAll('.chs button')],mark=t=>C.forEach((e,i)=>e.classList.toggle('now',t>=+e.dataset.s&&(!C[i+1]||t<+C[i+1].dataset.s)));mark(0);
  C.forEach(e=>e.onclick=()=>{if(!v._on){v._on=true;v._st=1;v.style.opacity=1}v.currentTime=+e.dataset.s+.5;v.play().catch(()=>{});mark(+e.dataset.s)});v.addEventListener('timeupdate',()=>mark(v.currentTime))})
 {const pick=D.top.filter(t=>t.vid&&(t.hl||/swan|rezvani|jahangiri|fazeli|ehsani/.test(t.img||''))).slice(0,8),cols=[0,1,2,3].map(c=>pick.filter((_,i)=>i%4==c));
