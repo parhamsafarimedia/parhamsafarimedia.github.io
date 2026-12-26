@@ -500,6 +500,68 @@ main{--u:min(1vw,1.934svh)}
 .pan{margin-top:-9.6vw}.desk.filming .pan{margin-top:20px;opacity:.5}.desk.filming .pan:hover,.desk.filming .pan:focus-within{opacity:1}.onfilm .tml{cursor:pointer}
 @media(max-width:900px){.mon{--mr:16/11}.liv .t{margin-bottom:0}.pan{margin-top:-8px}.desk:not(.filming) #wf{bottom:calc(var(--fb) - 49px)}.mon .onl{left:calc(var(--fl) + 8px);top:calc(var(--ft) + 8px)}.mon .tc{display:none}#wf{right:calc(var(--fl) + 8px);bottom:calc(var(--fb) + 8px);font-size:14px;padding:7px 12px 7px 13px;gap:7px}.liv .film.sfr{margin-top:22px}}
 @media(prefers-reduced-motion:reduce){.sta{transition:none}}
+/* ---------- The phone. Composed for a tall screen of its own: --lv is the full height, --sv the part that is always in sight, --bb the strip the browser's bar can cover. */
+#wc2{display:none}#cpt{height:100lvh;bottom:auto;perspective:900px;perspective-origin:50% 50%}
+@media(max-width:900px){
+main{--lv:100lvh;--sv:100svh;--bb:calc(100lvh - 100svh);--wh:min(100svh - 104px,(100vw - 40px)*16/9,800px);--wb:max(20px,(100svh - var(--wh))/2 - 14px)}
+.cut{height:100lvh;bottom:auto}#cline{height:auto}
+.glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.btn.glass,.tag.glass{--b:rgba(38,52,104,.72);background:rgba(38,52,104,.72)}
+nav.glass{top:12px;background:#0b1335f2;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 14px rgba(0,6,40,.3);transition:transform .5s cubic-bezier(.3,.7,.1,1)}nav.glass.up{transform:translate(-50%,-84px)}
+section:before{-webkit-mask:none!important;mask:none!important}
+section{padding:72px 20px}
+/* pinned stretches: a little less than one screen each */
+.po:after,.pi:after{height:calc(95lvh + var(--hold,0lvh))}.po:after{height:95lvh}[data-in]{margin-top:calc(-195lvh)}[data-in]>.mk{top:95lvh}
+.po>.pi,.po>section{top:calc(100lvh - var(--ph,100lvh))}
+[data-in=fluff]{--hold:115lvh}[data-in=disc],[data-in=deal],[data-in=phone],[data-in=dive]{--hold:0lvh}
+/* opening screen: name, the Reel in one piece, two buttons. It stands still while the Reel lands in the ring */
+.hero{position:sticky;top:0;height:100lvh;min-height:0;max-height:none;margin-bottom:-100lvh;padding:max(78px,10.8svh) 20px calc(var(--bb) + max(16px,2.4svh));display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:0 10px}
+.hero.go,.hero.go *{pointer-events:none!important}.hero.off{visibility:hidden}.hero:before{opacity:calc(1 - var(--pf,0))}
+.hero .copy{display:contents}.hero h1{grid-area:1/1/2/3;font-size:min(14.6vw,96px);line-height:1;white-space:nowrap;letter-spacing:-.055em}.hero h1 br{display:none}.hero .copy p{grid-area:2/1/3/3;margin:10px 0 0;font-size:min(4.25vw,22px);line-height:1.42;max-width:32em;text-wrap:pretty}
+.hero .stage{grid-area:3/1/4/3;height:auto;margin:max(8px,1.6svh) -8px max(10px,2svh);min-height:0}
+.hero .copy .btn{grid-area:4/1/5/2;z-index:5}.hero .hnow{grid-area:4/2/5/3;margin:0;padding:0;display:block;left:auto}.hero .hnow>span{display:none}.hero .btn{width:100%;justify-content:center;font-size:min(4.1vw,17px);padding:14px 8px;gap:8px}
+.lw{inset:0;height:100%}#lc{position:absolute;inset:0;height:100%}
+.lay{font-size:13px}
+.hold{height:calc(100lvh + 246lvh)}.hold>.mk{top:98lvh}.mk[id]{scroll-margin-top:0!important}.wk{top:0;height:100lvh;overflow:clip}
+.wk .orb{--nf:min(25vw,20svh,200px);--nt:max(74px,11.4svh);--w:min(29vw,16.6svh,190px)}
+.orb h2{top:var(--nt);font-size:var(--nf);transform:none;opacity:0;padding-bottom:.1em;will-change:transform,opacity}.orb p{top:calc(var(--nt) + var(--nf)*.8 + 12px);font-size:min(4.3vw,21px);line-height:1.4;opacity:0;will-change:transform,opacity}
+.ring{top:59svh}.floor{top:calc(59svh + 21vw + var(--w)*.62)}.ring i:before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;background:#030818;opacity:var(--dk,0)}.ring i:after{display:none}.ring i{will-change:transform}
+.wk .shelf{bottom:calc(var(--bb) + max(14px,2.6svh))}.wk .shelf .row{--cw:max(120px,min(46vw,(100svh - max(74px,11.4svh) - min(25vw,20svh,200px) - 252px)*.5625,240px));grid-template-columns:repeat(8,var(--cw));gap:13px;padding:4px 20px 4px;scroll-padding:20px;overscroll-behavior-x:contain}.shelf figure{scroll-snap-align:start}.shelf .v9{border-radius:18px}.shelf .vw{font-size:27px;margin-bottom:10px}.shelf .who{gap:7px}.shelf .who img{width:38px;height:38px}.shelf .who>span{gap:1px}
+/* before and after: words first, then the picture in the middle of the screen, where the next film takes its place */
+.raw{min-height:0;display:block;padding:84px 20px calc(var(--bb) + var(--wb))}.raw .r{display:flex;flex-direction:column;gap:max(30px,5svh);align-items:center}.raw .rx{order:1;width:100%}.raw .wipe{order:2;width:calc(var(--wh)*.5625);height:var(--wh);max-width:none;margin:0;border-radius:26px;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+#wc2{display:block}.wipe canvas{will-change:transform}#wc2{clip-path:inset(0 calc(100% - var(--w,50%)) 0 0)}#cline{border-radius:26px}
+.raw .a{margin:22px 0 24px}.raw .btn{font-size:16.5px;padding:14px 20px 14px 22px}
+.rdx{min-height:100lvh;padding:calc(100svh - var(--wb) - var(--wh)) 20px calc(var(--bb) + 44px);display:flex;flex-direction:column;align-items:stretch;gap:0}.rdx .fm{order:-1;height:var(--wh);width:calc(var(--wh)*.5625);max-width:none;aspect-ratio:auto;margin:0 auto 34px;-webkit-mask:linear-gradient(#000 78%,#0000 99%);mask:linear-gradient(#000 78%,#0000 99%)}.rdx h2{margin-bottom:20px}.rdx p{font-size:18px;max-width:none}.rdx #rs{margin:22px 0 34px;width:100%;justify-content:center}.rdx .rt{justify-self:auto;margin-top:14px}.ls.rxs{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* MeaVana: one screen, everything on its middle line */
+.mea{height:100lvh;min-height:0;padding:max(74px,11.2svh) 26px 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center}.mea h2{font-size:min(14vw,96px)}.mea p{font-size:min(4.2vw,21px);line-height:1.45;margin-top:14px;max-width:30em;text-wrap:balance}
+.mea video{top:var(--gy,60%);height:var(--gh,560px);transform:translateY(-50%)}.mea .btn{position:absolute;right:auto;left:50%;translate:-50% 0;bottom:calc(var(--bb) + max(18px,3.4svh));margin:0}
+/* the carpet: a real plane in space, the same cloth the next page is made of */
+.zar{--bg:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px),repeating-linear-gradient(rgba(255,255,255,.028) 0 1px,transparent 1px 4px),radial-gradient(130% 86lvh at 50% 52lvh,#e0194f,#a30f3a 58%,#6d0927);padding:84px 20px calc(var(--bb) + max(16px,3svh))}
+#cpt .pl{position:absolute;left:0;top:0;width:100vw;height:142lvh;transform-origin:50% 0;will-change:transform,clip-path;background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 4px),repeating-linear-gradient(rgba(255,255,255,.028) 0 1px,transparent 1px 4px),radial-gradient(130% 86lvh at 50% 52lvh,#e0194f,#a30f3a 58%,#6d0927)}
+#cpt .pl i{position:absolute;inset:0;background:linear-gradient(90deg,#f0c55b 0 1.1%,#8d0c31 1.1% 2.2%,#f0c55b 2.2% 2.7%,transparent 2.7% 97.3%,#f0c55b 97.3% 97.8%,#8d0c31 97.8% 98.900%,#f0c55b 98.900%),linear-gradient(rgba(20,0,10,.78),rgba(20,0,10,.22) 34%,transparent 60%)}
+#cpt .ro{position:absolute;left:0;top:0;width:100vw;height:100px;transform-origin:0 0;border-radius:12px;background:linear-gradient(rgba(30,0,12,.82),rgba(80,2,26,.35) 18%,rgba(255,150,175,.55) 37%,rgba(224,25,79,0) 52%,rgba(60,2,20,.55) 78%,rgba(20,0,8,.9)),repeating-linear-gradient(#c3143f 0 9px,#b01039 9px 10px) 0 calc(var(--sp,0)*100px);box-shadow:0 26px 34px -4px rgba(0,0,0,.7);will-change:transform}
+#cpt .ro b{position:absolute;top:0;width:34px;height:100px;border-radius:50%;background:repeating-radial-gradient(circle,#7a0c2c 0 9%,#e64a74 10% 12%,#5c061f 13% 18%);box-shadow:inset 0 0 0 3px #e64a74}#cpt .ro b:first-child{left:-17px}#cpt .ro b:last-child{right:-17px}
+.zar .t{gap:18px;margin-bottom:26px}.zar .t p{font-size:17.5px}.zar .host{margin-bottom:16px}.zar .bar{margin-top:18px}
+.flow{--fh:min(453px,100svh - 212px);height:calc(var(--fh) + 8px)}.flow .play{height:var(--fh);width:calc(var(--fh)*.5625);margin-left:calc(var(--fh)*-.28125);box-shadow:0 20px 44px rgba(40,0,16,.55),0 0 0 1px rgba(255,255,255,.22);will-change:transform}
+/* Sarkarat: the hall and the desk are two cards on one margin */
+.liv{padding:84px 20px 40px}.liv .t{gap:16px;margin-bottom:22px}.liv .t p{font-size:17.5px}.liv .desk{margin:0}.mon{width:100%;left:0;translate:none;--mr:16/11.4;border-radius:22px;overflow:hidden;background:#090d1e;box-shadow:0 0 0 1px rgba(255,255,255,.16)!important}.stg,.amb{display:none}.sta{top:7%}.sth{-webkit-mask:none;mask:none}
+.desk:not(.filming) #wf{bottom:10px}#wf{right:10px!important}.pan{margin-top:12px!important;padding:14px;border-radius:22px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.07),0 5px 0 #07090d}.desk.filming .pan{margin-top:12px!important}.mvw button{box-shadow:0 0 0 1px rgba(255,255,255,.2),0 4px 0 #05070a}
+.onfilm .rec{display:none}.pan .seg button{min-width:0;padding:4px 8px}.pan .tbar{flex:0 0 76px}.pan{grid-template-columns:minmax(0,1fr)}.liv .note{margin-top:22px}.liv .film.sfr{margin:20px -20px 0;padding:3px 20px;overscroll-behavior-x:contain}
+.kaf{padding-top:70px}
+/* congresses: each film with its chapters as a strip under it, so a tap and its answer are seen together */
+.ino{padding:92px 20px calc(var(--bb) + 40px)}.ino .t{gap:14px;margin-bottom:44px}.ino .t p,.exp .t p,.mot .t p{font-size:17.5px}.two{gap:84px;grid-template-columns:minmax(0,1fr)}.two article{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:0}.two article:before{display:none}.two .d{display:contents}.two strong{order:1;font-size:min(19vw,120px)}.two h3{order:2;margin:14px 0 12px;font-size:21px}.two .d em{order:3;align-self:flex-start;margin:0 0 20px}
+.ino .two .v9{order:4;height:min(100svh - 190px,(100vw - 40px)*16/9,720px);width:auto;aspect-ratio:9/16;margin:0 auto;box-shadow:0 0 0 1px rgba(255,255,255,.26)}.two .chs{order:5;display:flex;gap:10px;margin:14px -20px 20px;padding:4px 20px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:20px;overscroll-behavior-x:contain}.two .chs::-webkit-scrollbar{display:none}.two .chs button{flex:0 0 112px;display:grid;grid-template-columns:auto 1fr;gap:7px 7px;padding:0;border:0!important;font-size:14px;line-height:1.2;align-items:baseline;scroll-snap-align:start}.two .chs img{grid-column:1/3;width:112px;height:66px;border-radius:11px}.two .chs b{font-size:13px}.two .chs .now img{box-shadow:0 0 0 2.5px #a6e22e}.two .who{order:6}
+/* booths: the row stands on the first screen, the story follows under it */
+.exp{padding:92px 20px calc(var(--bb) + 36px);min-height:100lvh;display:flex;flex-direction:column}.exp .t,.exp .t>div{display:contents}.exp h2{order:1}.exp .cli{order:2;margin:16px 0 22px;gap:2px 10px}.exp .cli b{font-size:25px}.exp .hall{order:3;--hh:clamp(270px,100svh - 396px,440px);gap:14px;margin:0 -20px;padding:4px 20px 6px;overscroll-behavior-x:contain;scroll-padding:20px;flex:none}.exp .hall figure{flex:0 0 calc(var(--hh)*.5625);max-width:none;scroll-snap-align:start}.exp .v9{box-shadow:0 0 0 1px rgba(160,200,255,.22);border-radius:22px}.exp .t p{order:4;margin-top:24px}
+/* the ad on its two screens, inside the margins */
+.mot{padding:84px 20px calc(var(--bb) + 30px);min-height:100lvh;justify-content:center}.mot .t{gap:14px;margin-bottom:30px}.mot h2{font-size:min(11.6vw,72px)}.mot .room{margin:0;padding:0 5.6% 15% 5.6%}.base{left:-6%;right:-6%}.phn{right:0;box-shadow:inset 0 0 0 1px #2b2e34,0 0 0 2px #a9a6a0,0 0 0 3px #5b5955}.mot .on{margin-top:30px}
+/* experience: cards that stay and stack up while the page moves on, until his portrait is on their back */
+.cv{padding:84px 20px calc(var(--bb) + 36px)}.jobs{gap:18px}.job,.job:nth-child(n){position:sticky;top:calc(76px + var(--n,0)*13px);margin-top:44px;background:linear-gradient(#25439f,#14296d);box-shadow:inset 0 0 0 1px rgba(200,220,255,.24),0 -14px 34px rgba(2,6,40,.42);min-height:300px;animation:none!important}.job:nth-child(2){--n:1}.job:nth-child(3){--n:2}.job:nth-child(4){--n:3}.job i{box-shadow:0 10px 24px rgba(2,6,40,.4)}
+.tools{margin-top:34px}.end{padding-bottom:calc(var(--bb)*.4)}.end .me{margin:76px 20px 0;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.two article .play,.two .d{animation:none!important}
+}
+@media(max-width:900px) and (min-width:600px){.raw .rx,.liv .t,.mot .t,.ino .t{max-width:640px}}
+@media(max-width:900px) and (max-height:600px){.shelf .fo{display:none!important}.ring{top:61svh}}
+@media(max-width:900px) and (prefers-reduced-motion:reduce){.hero{position:relative;margin-bottom:0}.hold{height:auto}.orb h2,.orb p{opacity:1}[data-in]{margin-top:0}[data-in]>.mk{top:0}.po>.pi,.po>section{top:0}.job{position:relative!important;top:0!important}}
 </style>
 </head>
 <body>
@@ -507,16 +569,16 @@ main{--u:min(1vw,1.934svh)}
 <nav class="glass" aria-label="Main"><a href="#top">Parham Safari</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="f/Parham-Safari-Resume.pdf" target="_blank">Resume</a><a href="#contact">Contact</a></nav>
 <main>
 <section class="hero" id="top">
-  <div class="copy"><h1>Parham<br>Safari</h1><p>Creative director and video producer. Brand films, event films, Reels, motion graphics and AI visuals, from the first idea to the final cut.</p><a class="btn glass" href="#work"><span>See the work</span></a></div>
+  <div class="copy"><h1>Parham <br>Safari</h1><p>Creative director and video producer. Brand films, event films, Reels, motion graphics and AI visuals, from the first idea to the final cut.</p><a class="btn glass" href="#work"><span>See the work</span></a></div>
   <div class="stage"><button type="button" class="hb" id="hb" data-v="nazari" data-n="Dr. Shahrzad Bagher Nazari, Reel" aria-label="Play the Reel of Dr. Shahrzad Bagher Nazari"><img src="p/nazari.jpg" alt="" hidden></button>
   <i class="lay" aria-hidden="true">Background</i><i class="lay" aria-hidden="true">Subject</i><i class="lay" aria-hidden="true">Graphics</i><i class="lay" aria-hidden="true">Titles</i></div>
   <div class="hnow"><span>One Reel, opened layer by layer</span><button type="button" class="btn glass i-play" id="lcap"><span>Play the Reel, 0:28</span></button></div>
-  <div class="lw"><canvas id="lc" aria-hidden="true"></canvas></div><video id="hv" src="h/nz.mp4" muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+  <div class="lw"><canvas id="lc" aria-hidden="true"></canvas></div><video id="hv" data-src="h/nz.mp4" data-m="v/m/nz.mp4" muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
 </section>
 
 <div class="hold"><i class="mk" id="work"></i><div class="wk">
 <section class="orb">
-  <i class="floor" aria-hidden="true"></i><div class="wd b" aria-hidden="true"><div class="ring"></div></div><h2>4.9M+</h2><div class="wd fw" aria-hidden="true"><div class="ring"></div></div><video id="rgv" src="v/ring.mp4" muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+  <i class="floor" aria-hidden="true"></i><div class="wd b" aria-hidden="true"><div class="ring"></div></div><h2>4.9M+</h2><div class="wd fw" aria-hidden="true"><div class="ring"></div></div><video id="rgv" data-src="v/ring.mp4" data-m="v/m/ring.mp4" muted loop playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
   <p>views on Instagram for the work I’ve made with doctors and clinics.</p>
 </section>
 
@@ -534,7 +596,7 @@ main{--u:min(1vw,1.934svh)}
 
 <div class="po">
 <section class="raw"><div class="r">
-  <div class="wipe"><video id="wv" src="v/swan_wipe.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><canvas id="wc" width="720" height="1280" role="img" aria-label="The same moment before and after editing"></canvas><i class="ln" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i><span class="glass lb l">Raw footage</span><span class="glass lb rr">Edited</span><input id="wr" type="range" min="0" max="100" value="50" aria-label="Wipe between raw footage and edit"></div>
+  <div class="wipe"><video id="wv" data-src="v/swan_wipe.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><canvas id="wc" width="720" height="1280" role="img" aria-label="The same moment before and after editing"></canvas><canvas id="wc2" width="720" height="1280" aria-hidden="true"></canvas><i class="ln" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i><span class="glass lb l">Raw footage</span><span class="glass lb rr">Edited</span><input id="wr" type="range" min="0" max="100" value="50" aria-label="Wipe between raw footage and edit"></div>
   <div class="rx"><h2>Before and after the edit</h2><p>The doctor spoke Persian to a plain camera. I designed the graphics and captions, gave him an English voice made from his own, and matched his lips to it. Drag across the picture to compare.</p>
   <div class="a"><button type="button" class="btn glass b-swan i-snd" id="ws" aria-pressed="false"><span>Turn sound on</span></button><button type="button" class="btn glass b-swan i-play play2" data-v="swan_en" data-n="Swan Clinic, English version"><span>Watch the full Reel, 1:35</span></button></div><div class="pf"><a class="who " href="https://www.instagram.com/dr.swanclinic/" target="_blank" rel="noopener"><img src="av/swan.webp" alt="" loading="lazy"><span>Swan Clinic<small>@dr.swanclinic</small><small class="fo">29K followers</small></span></a></div></div>
 </div></section>
@@ -555,7 +617,7 @@ main{--u:min(1vw,1.934svh)}
 <section class="mea">
   <video id="mv" src="v/meavana.mp4" poster="p/meavana.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <h2>MeaVana</h2>
-  <p>MeaVana is a free browser extension from the US. It turns every new tab into a personal dashboard, with wallpapers, to-dos, notes and quotes. I animated its logo.</p>
+  <p>MeaVana is a free browser extension from the US. It turns every new tab into a personal dashboard, with wallpapers, <span style="white-space:nowrap">to-dos</span>, notes and quotes. I animated its logo.</p>
   <button type="button" class="btn b-mea i-again" id="mr"><span>Play it again</span></button>
 </section>
 </div></div>
@@ -580,7 +642,7 @@ main{--u:min(1vw,1.934svh)}
   <div class="t"><h2>Dr. Farzin Sarkarat</h2><div><a class="who " href="https://www.instagram.com/farzinsarkarat_clinic/" target="_blank" rel="noopener"><img src="av/sarkarat.webp" alt="" loading="lazy"><span>@farzinsarkarat_clinic<small class="fo">149K followers</small></span></a><p>The film of a medical summit, and the live output I switched and recorded there. <span class="hv">Point at</span><span class="tp">Tap</span> the keys to cut between six feeds, then play your edit back with the film’s own music.</p></div></div>
   <div class="desk onfilm"><div class="mon"><div class="sta"><img class="sth" src="p/stage_hall.webp" alt="" loading="lazy"><canvas class="stg" id="am" width="64" height="36" aria-hidden="true"></canvas>
   <div class="wal"><canvas id="pg" width="960" height="540" role="img" aria-label="Center wall with the shot that is on"></canvas><video id="fv" muted loop playsinline preload="none" poster="p/sarkarat.jpg" aria-label="Dr. Farzin Sarkarat, summit film"></video></div>
-  <video class="sid" id="gl" src="v/l/gush_l.mp4" poster="p/gush_l.jpg" muted loop playsinline preload="none" tabindex="-1" aria-label="Left side screen, Profhilo loop"></video><video class="sid" id="gr" src="v/l/gush_r.mp4" poster="p/gush_r.jpg" muted loop playsinline preload="none" tabindex="-1" aria-label="Right side screen, Profhilo Structura loop"></video>
+  <video class="sid" id="gl" data-src="v/l/gush_l.mp4" data-m="v/m/gush_l.mp4" poster="p/gush_l.jpg" muted loop playsinline preload="none" tabindex="-1" aria-label="Left side screen, Profhilo loop"></video><video class="sid" id="gr" data-src="v/l/gush_r.mp4" data-m="v/m/gush_r.mp4" poster="p/gush_r.jpg" muted loop playsinline preload="none" tabindex="-1" aria-label="Right side screen, Profhilo Structura loop"></video>
   <img class="stf" src="p/stage_front.webp" alt="" loading="lazy"></div><span class="onl" id="ol"><i></i><b>FILM</b></span><span class="tc" id="tc1">00:00:00:00</span><button type="button" class="btn glass i-snd" id="wf" aria-pressed="false"><span>Turn sound on</span></button></div>
   <div class="pan"><div class="mvw" id="mw" role="group" aria-label="Shots"><button type="button" data-i="0"><canvas width="400" height="225"></canvas><span><b>1</b>Speaker</span></button><button type="button" data-i="1"><canvas width="400" height="225"></canvas><span><b>2</b>Treatment</span></button><button type="button" data-i="2"><canvas width="400" height="225"></canvas><span><b>3</b>Room</span></button><button type="button" data-i="3"><canvas width="400" height="225"></canvas><span><b>4</b>Audience</span></button><button type="button" data-i="4"><canvas width="400" height="225"></canvas><span><b>5</b>Guests</span></button><button type="button" data-i="5"><canvas width="400" height="225"></canvas><span><b>6</b>Details</span></button></div>
   <div class="side"><div class="seg" role="group" aria-label="Transition"><button type="button" aria-pressed="true">Cut</button><button type="button" aria-pressed="false">Mix</button><button type="button" aria-pressed="false">Wipe</button></div><div class="tbar" id="tb" aria-hidden="true"><i></i></div></div>
@@ -588,7 +650,7 @@ main{--u:min(1vw,1.934svh)}
   <canvas class="tml" id="tl" role="img" aria-label="Timeline of the film, or of your recorded cuts"></canvas></div></div>
   <p class="note">The hall is a 3D scene, with the film on the center wall and the two loops I designed for the side screens. The desk is a demo made with more than 40 shots from the film, not the live recording.</p>
   <div class="film sfr" id="sf"><button type="button" data-still="p/sar1.jpg" aria-label="Show frame: Hotel building at dusk with a Profhilo title"><img src="p/t/sar1.jpg" alt="Hotel building at dusk with a Profhilo title" loading="lazy"></button><button type="button" data-still="p/sar2.jpg" aria-label="Show frame: Two guests smiling at the event"><img src="p/t/sar2.jpg" alt="Two guests smiling at the event" loading="lazy"></button><button type="button" data-still="p/sar3.jpg" aria-label="Show frame: Doctor preparing a treatment"><img src="p/t/sar3.jpg" alt="Doctor preparing a treatment" loading="lazy"></button><button type="button" data-still="p/sar4.jpg" aria-label="Show frame: Guest asking a question on a microphone"><img src="p/t/sar4.jpg" alt="Guest asking a question on a microphone" loading="lazy"></button><button type="button" data-still="p/sar5.jpg" aria-label="Show frame: Team cutting the event cake"><img src="p/t/sar5.jpg" alt="Team cutting the event cake" loading="lazy"></button><button type="button" data-still="p/sar6.jpg" aria-label="Show frame: Group photo with certificates"><img src="p/t/sar6.jpg" alt="Group photo with certificates" loading="lazy"></button></div>
-  <video id="kv" src="v/desk.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><audio id="ka" src="v/sar.mp3" preload="none"></audio><img id="ki" src="p/desk.jpg" alt="">
+  <video id="kv" data-src="v/desk.mp4" data-m="v/m/desk.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><audio id="ka" src="v/sar.mp3" preload="none"></audio><img id="ki" src="p/desk.jpg" alt="">
 </section>
 </div></div>
 
@@ -673,7 +735,7 @@ main{--u:min(1vw,1.934svh)}
 
 <div class="cut" id="cline" aria-hidden="true"><i><svg viewBox="0 0 12 24"><path d="M7.4 8.2l-3.8 3.8 3.8 3.8"/></svg></i><i><svg viewBox="0 0 12 24"><path d="M4.6 8.2l3.8 3.8-3.8 3.8"/></svg></i></div>
 <div class="cut" id="cgear" aria-hidden="true"></div>
-<div class="cut" id="croll" aria-hidden="true"><i></i><b></b><b></b></div>
+<div class="cut" id="cpt" aria-hidden="true"><i class="pl"><i></i></i><i class="ro"><b></b><b></b></i></div><div class="cut" id="croll" aria-hidden="true"><i></i><b></b><b></b></div>
 </main>
 
 <dialog id="dlg" aria-labelledby="dt"><div><span id="dt"></span><button type="button" id="dx" aria-label="Close" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><video id="dv" controls playsinline></video><a class="btn glass i-out" id="di" href="https://www.instagram.com/" target="_blank" rel="noopener" hidden><span></span></a></dialog>
@@ -682,7 +744,13 @@ main{--u:min(1vw,1.934svh)}
 {
 const $=i=>document.getElementById(i),q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const small=()=>innerWidth<901;
+// Sizes are read once and again only when the window really changes: asking for them on every frame would make the browser lay out the page each time.
+let sm=innerWidth<901;const small=()=>sm;
+// One height for everything. On a phone the address bar slides in and out all the time, and nothing on the page may move because of it: VH is the full screen without that bar.
+const rod=k=>{const e=document.createElement('i');e.style.cssText=`position:fixed;left:0;top:0;width:0;height:100${k};visibility:hidden;pointer-events:none`;document.body.append(e);return e},rL=rod('lvh');let lv=rL.offsetHeight;const VH=()=>sm&&lv||innerHeight;self.VH=VH;addEventListener('resize',()=>{sm=innerWidth<901;lv=rL.offsetHeight});
+const resized=f=>{let w=innerWidth;addEventListener('resize',()=>{const same=innerWidth===w;w=innerWidth;if(!(same&&small()))f()})};
+// A phone gets films of its own size; if one is missing, the full one plays.
+const own=(v,full,m)=>{if(small()&&m){v.onerror=()=>{v.onerror=null;v.src=full;if(v.autoplay||v.dataset.go)v.play().catch(()=>{})};v.src=m}else v.src=full};document.querySelectorAll('video[data-src]').forEach(v=>own(v,v.dataset.src,v.dataset.m));
 const net=navigator.connection||{},slow=net.saveData||net.downlink<3;
 const film=n=>`v/${n}.mp4`;
 // The player opens the sharper 1080p copy where there is one, the page itself runs on the light ones.
@@ -717,15 +785,16 @@ const watch=th=>new IntersectionObserver(es=>es.forEach(({target:b,isIntersectin
 const still=calm||net.saveData,seen=watch(.35),most=watch(.6);
 if(!still)qa('.play:not([data-rest])').forEach(b=>{if(!b.closest('.flow'))(b.closest('.hall')?most:seen).observe(b)});
 // Videos with a place of their own start loading a little before they scroll in.
-{const soon=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on){soon.unobserve(v);v.preload='auto';v.load()}}),{rootMargin:'900px'});$('fv').src=film('sarkarat');['wv','mv'].forEach(i=>soon.observe($(i)));const early=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on){early.unobserve(v);v.preload='auto'}}),{rootMargin:'250% 0px'});['fv','gl','gr'].forEach(i=>early.observe($(i)))}
+{const soon=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on){soon.unobserve(v);v.preload='auto';v.load()}}),{rootMargin:'900px'});own($('fv'),film('sarkarat'),'v/m/sarkarat.mp4');['wv','mv'].forEach(i=>soon.observe($(i)));const early=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{if(on){early.unobserve(v);v.preload='auto'}}),{rootMargin:'250% 0px'});['fv','gl','gr'].forEach(i=>early.observe($(i)))}
 /* always starts from its first frame, once half of it is on screen */
 if(!calm)new IntersectionObserver(([{target:v,intersectionRatio:r}])=>{if(r>=.5&&v.paused){v.play().catch(()=>{})}else if(!r)v.pause()},{threshold:[0,.5]}).observe(document.getElementById('mv'));
 // RiderX: the panel copies the colour of the film's own background, frame by frame.
+const TR=t=>t.split(' ').map(x=>x.split(':')),TINT={mea:TR('0:000000 4.36667:330f97 5.33333:2d0e87 5.36667:280c77 5.4:230b64 5.43333:1d0954 5.46667:150743 5.5:100533 5.53333:0b0320 5.56667:050210'),rdx:TR('0:000000 0.2:1c1701 0.266667:322a01 0.333333:493f00 0.4:6a5c00 0.466667:a68f00 0.533333:bba101 0.6:cdaf00 0.733333:e0c200 0.866667:f0cf01 9.13333:000000 9.2:f1d00f 9.26667:0a0903 9.33333:e6c70f 9.4:221d09 9.46667:322c10 9.53333:a18d0c 9.6:7f6f0e 9.66667:393313 9.73333:51470c 9.8:3c360e 10.3333:b69f0f 10.4:3a330e 10.5333:f5d50e 20.1333:e0c201 20.2:ccb200 20.3333:bca200 20.4667:a18b01 20.6:907b00 20.7333:7d6c00 20.8:685902 20.8667:594c02 20.9333:453d01 21:342d01 21.0667:201c00 21.1333:0a0800')},tint=(k,t)=>{const a=TINT[k];let c=a[0][1];for(const x of a){if(+x[0]>t+.02)break;c=x[1]}return'#'+c};
 {const m=$('mv'),k=document.createElement('canvas').getContext('2d',{willReadFrequently:true});k.canvas.width=k.canvas.height=1;let go=false;
-const dye=()=>{if(!go)return;if(m.readyState>1)try{k.drawImage(m,m.videoWidth*.02,m.videoHeight*.5,8,8,0,0,1,1);const[r,g,b]=k.getImageData(0,0,1,1).data;q('.mea').style.setProperty('--c',`rgb(${r},${g},${b})`)}catch{}requestAnimationFrame(dye)};
+const dye=()=>{if(!go)return;if(small()){const c=tint('mea',m.currentTime);if(c!==k.was)q('.mea').style.setProperty('--c',k.was=c)}else if(m.readyState>1)try{k.drawImage(m,m.videoWidth*.02,m.videoHeight*.5,8,8,0,0,1,1);const[r,g,b]=k.getImageData(0,0,1,1).data;q('.mea').style.setProperty('--c',`rgb(${r},${g},${b})`)}catch{}requestAnimationFrame(dye)};
 new IntersectionObserver(([e])=>{const w=go;go=e.isIntersecting;if(go&&!w)dye()}).observe(q('.mea'))}
 {const v=$('rv');v.src=film('riderx');v.addEventListener('timeupdate',()=>{if(v.currentTime>.75)v.dataset.lit=1});const box=q('.rdx'),b=$('rs'),c=document.createElement('canvas').getContext('2d',{willReadFrequently:true});c.canvas.width=c.canvas.height=1;let on=false;
-const paint=()=>{if(!on)return;if(!v.dataset.lit&&v.currentTime>.75)v.dataset.lit=1;if(v.dataset.lit)try{c.drawImage(v,v.videoWidth*.03,v.videoHeight*.04,8,8,0,0,1,1);const[r,g,l]=c.getImageData(0,0,1,1).data;box.style.setProperty('--c',`rgb(${r},${g},${l})`);box.classList.toggle('nite',g<120)}catch{}requestAnimationFrame(paint)};
+const paint=()=>{if(!on)return;if(!v.dataset.lit&&v.currentTime>.75)v.dataset.lit=1;if(v.dataset.lit&&small()){const h=tint('rdx',v.currentTime);if(h!==c.was){box.style.setProperty('--c',c.was=h);box.classList.toggle('nite',parseInt(h.slice(3,5),16)<120)}}else if(v.dataset.lit)try{c.drawImage(v,v.videoWidth*.03,v.videoHeight*.04,8,8,0,0,1,1);const[r,g,l]=c.getImageData(0,0,1,1).data;box.style.setProperty('--c',`rgb(${r},${g},${l})`);box.classList.toggle('nite',g<120)}catch{}requestAnimationFrame(paint)};
 new IntersectionObserver(([e])=>{const w=on;on=e.isIntersecting;if(on){if(!calm)v.play().catch(()=>{});if(!w)paint()}else v.pause()},{threshold:.15}).observe(v);
 b.onclick=()=>{v.muted=!v.muted;if(!v.muted){look(v);v.currentTime=0;v.play().catch(()=>{})}b.firstChild.textContent=v.muted?'Play with sound':'Sound off';b.setAttribute('aria-pressed',!v.muted)}}
 // Exact cover frames are loaded a little before their card scrolls in.
@@ -749,7 +818,7 @@ const lay=()=>{f.forEach((e,i)=>{let d=(i-c+N)%N;if(d>N/2)d-=N;const m=Math.abs(
 // The film in front plays, on a wide screen its two neighbours as well. The others load when their turn comes.
 let flowOn=false;const roll=()=>{if(still)return;f.forEach((e,i)=>{const k=Math.abs(i-c),d=Math.min(k,N-k),on=flowOn&&d<=(small()||slow?0:1);e.dataset.on=on?1:'';if(on)make(e).play().catch(()=>{});else{if(flowOn&&d===1)make(e);e.querySelector('video')?.pause()}})};
 new IntersectionObserver(([e])=>{flowOn=e.isIntersecting;roll()},{threshold:.2}).observe(q('.flow'));
-const turn=n=>{c=(n+N)%N;lay();roll()};lay();addEventListener('resize',lay);q('.zar').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')turn(c-1);if(e.key==='ArrowRight')turn(c+1)});
+const turn=n=>{c=(n+N)%N;lay();roll()};lay();resized(lay);q('.zar').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')turn(c-1);if(e.key==='ArrowRight')turn(c+1)});
 $('pv').onclick=()=>turn(c-1);$('nx').onclick=()=>turn(c+1);$('go').onclick=()=>open(f[c]);
 let sx=null,sw=false;q('.flow').addEventListener('pointerdown',e=>{sx=e.clientX;sw=false});addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>40){sw=true;turn(c+(d<0?1:-1))}});q('.flow').style.touchAction='pan-y';
 document.addEventListener('click',e=>{if(e.target.closest('.who'))return;const w=e.target.closest('.play2');if(w)return open(w);const b=e.target.closest('.play');if(!b)return;if('inline'in b.dataset)return b.closest('.screen').film();const i=f.indexOf(b);if(i<0)return open(b);if(sw){sw=false;return}i===c?open(b):turn(i)});
@@ -761,17 +830,17 @@ b.addEventListener('timeupdate',e=>mark(e.target.currentTime),true)});
 qa('.mot .play').forEach(b=>b.addEventListener('timeupdate',e=>{b.querySelector('.tl u').style.width=100*e.target.currentTime/e.target.duration+'%'},true))}
 
 // Wipe: one video holds both takes side by side, so they can never drift apart
-{const v=$('wv'),g=$('wc').getContext('2d'),w=q('.wipe'),r=$('wr'),L=q('.lb.l'),E=q('.lb.rr');let x=50,free=true,on=false,ph=0,pt=0;
+{const v=$('wv'),g=$('wc').getContext('2d'),g2=$('wc2').getContext('2d'),w=q('.wipe'),r=$('wr'),L=q('.lb.l'),E=q('.lb.rr');let x=50,free=true,on=false,ph=0,pt=0,vt=-1;const sw=()=>v.videoWidth/2,sh=()=>v.videoHeight;
 const set=n=>{x=n;w.style.setProperty('--w',n+'%');L.style.opacity=n<30?0:1;E.style.opacity=n>78?0:1};set(50);
 r.addEventListener('input',()=>{free=false;set(+r.value)});r.addEventListener('pointerdown',()=>{free=false});
-v.addEventListener('loadeddata',()=>{if(!on)g.drawImage(v,720,0,720,1280,0,0,720,1280)},{once:true});
-const loop=t=>{if(!on)return;const dt=Math.min(60,t-pt);pt=t;if(free&&!calm&&!w.dataset.hold){ph+=dt;const n=50+30*Math.sin(ph/1300);set(n);r.value=n}if(v.readyState>1){const c=720*x/100;g.drawImage(v,720,0,720,1280,0,0,720,1280);if(c>1)g.drawImage(v,0,0,c,1280,0,0,c,1280)}requestAnimationFrame(loop)};
+v.addEventListener('loadeddata',()=>{if(!on)g.drawImage(v,sw(),0,sw(),sh(),0,0,720,1280)},{once:true});
+const loop=t=>{if(!on)return;const dt=Math.min(60,t-pt);pt=t;if(w.dataset.x)set(+w.dataset.x);else if(free&&!calm&&!w.dataset.hold){ph+=dt;const n=50+30*Math.sin(ph/1300);set(n);r.value=n}if(small()){if(v.readyState>1&&v.currentTime!==vt){vt=v.currentTime;const W=sw(),H=sh(),a=Math.max(0,Math.floor(x*7.2)-50),b=Math.min(720,Math.ceil(x*7.2)+50),k=W/720;if(a<720)g.drawImage(v,W+a*k,0,W-a*k,H,a,0,720-a,1280);if(x>0)g2.drawImage(v,0,0,b*k,H,0,0,b,1280)}}else if(v.readyState>1){const c=720*x/100;g.drawImage(v,720,0,720,1280,0,0,720,1280);if(c>1)g.drawImage(v,0,0,c,1280,0,0,c,1280)}requestAnimationFrame(loop)};
 new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on){v.play().catch(()=>{});if(!was)requestAnimationFrame(loop)}else v.pause()},{threshold:.2}).observe(w);
 $('ws').onclick=()=>{v.muted=!v.muted;if(!v.muted){look(w);v.currentTime=0;v.play().catch(()=>{})}$('ws').firstChild.textContent=v.muted?'Turn sound on':'Turn sound off';$('ws').setAttribute('aria-pressed',!v.muted)}}
 
 // Live desk: one video holds six shots, so every cut is instant and always in sync.
 {const v=$('kv');const im=$('ki'),S=q('.desk'),W=$('mw'),B=[...W.children],pg=$('pg').getContext('2d'),am=$('am').getContext('2d'),tl=$('tl'),g=tl.getContext('2d'),mini=B.map(b=>b.firstChild.getContext('2d')),SG=[...q('.seg').children];
-const LEN=16,HUE=['#ff7a59','#4f9dff','#36c690','#b98cff','#ffc247','#ff6fa8'],plan=[1,3,0,4,1,5,2,3,0,4,5,1,3,2];let on=false,last=0,T=0,cur=0,from=-1,cutAt=-9,kind='Cut',trans='Cut',next=2.4,pi=0,hold=0,back=null,vt=-1,wait=0;
+const LEN=16,HUE=['#ff7a59','#4f9dff','#36c690','#b98cff','#ffc247','#ff6fa8'],plan=[1,3,0,4,1,5,2,3,0,4,5,1,3,2];let on=false,last=0,T=0,cur=0,from=-1,cutAt=-9,kind='Cut',trans='Cut',next=2.4,pi=0,hold=0,back=null,vt=-1,wait=0,mt=-1,mk=0,lt=0;
 const clips=[];const src=()=>v.readyState>1?v:im.complete&&im.naturalWidth?im:null;
 const from6=(c,i,x,y,w,h)=>{const o=src();if(!o)return;const sw=(o.videoWidth||o.naturalWidth)/2,sh=(o.videoHeight||o.naturalHeight)/3;c.drawImage(o,(i%2)*sw+1,(i>>1)*sh+1,sw-2,sh-2,x,y,w,h)};
 const thumb=i=>{const c=document.createElement('canvas');c.width=160;c.height=90;from6(c.getContext('2d'),i,0,0,160,90);return c};
@@ -785,7 +854,7 @@ const M=q('.mon'),wall=q('.wal'),fv=$('fv'),wf=$('wf'),sf=[...$('sf').children],
 const cap=()=>{const shot=!!wall.querySelector('.full'),d=shot||!filmOn;S.classList.toggle('onfilm',filmOn);S.classList.toggle('filming',shot||filmOn&&!fv.muted);wf.classList.toggle('i-play',d);wf.classList.toggle('i-snd',!d);wf.firstChild.textContent=d?'Back to the film':fv.muted?'Turn sound on':'Turn sound off';wf.setAttribute('aria-pressed',filmOn&&!fv.muted);
 $('ol').lastChild.textContent=filmOn?'FILM':back?'PLAYBACK':'LIVE';if(filmOn)$('pb').firstChild.textContent='Go live';else if(!back)$('pb').firstChild.textContent='Play my edit';fit()};
 // The hall fills the page width; with sound on, or with a frame open, the wall itself fills the view.
-const fit=()=>{const w=M.clientWidth,h=M.clientHeight,sh=w*9/16,big=S.classList.contains('filming'),ph=small(),W=big?Math.min(ph?w:w*.892,(innerHeight-(ph?0:120))*16/9,h*16/9):w*.56146*(ph?1.17:1),z=W/(w*.56146),L=(w-W)/2,T=big?(h-W*9/16)/2:ph?h*.15:sh*.19815,p=(k,v)=>M.style.setProperty(k,v);
+const fit=()=>{const w=M.clientWidth,h=M.clientHeight,sh=w*9/16,big=S.classList.contains('filming'),ph=small(),W=big?Math.min(ph?w:w*.892,(innerHeight-(ph?0:120))*16/9,h*16/9):w*.56146*(ph?1.13:1),z=W/(w*.56146),L=(w-W)/2,T=big?(h-W*9/16)/2:ph?h*.215:sh*.19815,p=(k,v)=>M.style.setProperty(k,v);
 p('--z',z.toFixed(4));p('--x',(L-z*w*.21927).toFixed(1)+'px');p('--y',(T-z*sh*.19815).toFixed(1)+'px');p('--fl',L.toFixed(1)+'px');p('--ft',T.toFixed(1)+'px');p('--fb',(h-T-W*9/16).toFixed(1)+'px')};
 const sound=x=>{if(x===!fv.muted)return;fv.muted=!x;if(x){$('wv').muted=true;$('ws').setAttribute('aria-pressed',false);$('ws').firstChild.textContent='Turn sound on'}cap()},end=()=>{if(!wall.querySelector('.full'))return;wall.querySelector('.full').remove();mark();if(filmOn&&seen1&&!calm)fv.play().catch(()=>{});cap()};
 const live=()=>{filmOn=false;fv.muted=true;fv.pause();wall.querySelector('.full')?.remove();mark();next=T+4;cur=-1;cap()},home=()=>{if(back)stop();filmOn=true;B.forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed',false)});if(seen1&&!calm)fv.play().catch(()=>{});cap()};
@@ -797,7 +866,7 @@ wall.addEventListener('click',()=>{if(wall.querySelector('.full'))end();else if(
 wf.onclick=()=>{if(wall.querySelector('.full')){end();if(!filmOn)home();return}if(!filmOn)return home();if(fv.muted){fv.currentTime=0;sound(true);see();fv.play().catch(()=>{})}else sound(false)};
 document.addEventListener('play',e=>{if(e.target!==fv&&!e.target.muted)sound(false)},true);
 new IntersectionObserver(es=>{const e=es.at(-1);seen1=e.isIntersecting;if(!seen1){sound(false);fv.pause();if(back)stop();if(wall.querySelector('.full'))end();if(!filmOn)home();$('gl').pause();$('gr').pause()}else if(!calm){if(filmOn&&!wall.querySelector('.full'))fv.play().catch(()=>{});$('gl').play().catch(()=>{});$('gr').play().catch(()=>{})}}).observe(M);
-S.querySelector('.pan').addEventListener('pointerdown',()=>{if(!filmOn)end()});addEventListener('resize',fit);cap();
+S.querySelector('.pan').addEventListener('pointerdown',()=>{if(!filmOn)end()});resized(fit);cap();
 // the film's own cuts on the timeline: [second each shot starts], one small picture each
 const CUT=[0,1.76,2.86,3.86,4.86,5.8,6.48,8.58,10.48,11.28,11.98,13.22,14.26,15.02,15.72,16.46,18.06,20.96,21.68,22.46,23.18,23.96,25.28,26.88,27.6,28.44,29.16,29.9,31.38,32.84,34.74,35.9,36.66,37.42,38.16,39.22,40.52,42.66,44.16,45.56,47.12,47.88,48.64,52.42,53.92,55.38,56.88,57.68,58.38,62.92],strip=new Image;strip.src='p/sar_strip.jpg';
 tl.addEventListener('pointerdown',e=>{if(!filmOn)return;tl.setPointerCapture(e.pointerId);const to=e=>{const r=tl.getBoundingClientRect();fv.currentTime=Math.min(62.6,Math.max(0,(e.clientX-r.left-14)/(r.width-28)*62.92))};to(e);tl.onpointermove=to;tl.onpointerup=tl.onpointercancel=()=>{tl.onpointermove=null}});
@@ -823,8 +892,8 @@ return p<1&&kind!=='Cut'};
 const tick=now=>{if(!on)return;const dt=Math.min(.06,(now-last)/1000||0);last=now;if(!clips.length&&src()&&!filmOn){B[0].classList.add('on');start(0,'Cut')}
 if(back){back.t+=dt;const n=clips.findIndex(c=>back.t>=c.a&&back.t<c.b);if(n>=0&&n!==back.k){back.k=n;const c=clips[n];if(c.i!==cur)show(c.i,c.tr)}if(back.t>=T)stop()}
 else if(clips.length&&!filmOn){T+=dt;clips[clips.length-1].b=T;while(clips.length>1&&clips[0].b<T-LEN-1)clips.shift();if(!calm&&T>next&&T>hold){let i=plan[pi++%plan.length];if(i===cur)i=(i+1)%6;take(i)}}
-const c=v.currentTime,fresh=c!==vt;const mv=pic(now);if(fresh||mv||vt<0){vt=c;mini.forEach((m,i)=>from6(m,i,0,0,400,225));}if(filmOn?fv.readyState>1:fresh||mv){am.fillStyle='#000';am.fillRect(0,0,64,36);am.drawImage(filmOn?fv:$('pg'),14,7,36,20.3)}
-$('tc1').textContent=code(filmOn?fv.currentTime:back?back.t:T);line();requestAnimationFrame(tick)};
+const c=v.currentTime,fresh=c!==vt;const mv=pic(now);if(fresh||mv||vt<0){vt=c;if(small()){if(now-mt>90||mt<0){mt=now;from6(mini[mk%6],mk%6,0,0,400,225);if(mk++<6)mt=-1}}else mini.forEach((m,i)=>from6(m,i,0,0,400,225));}if(small());else if(filmOn?fv.readyState>1:fresh||mv){am.fillStyle='#000';am.fillRect(0,0,64,36);am.drawImage(filmOn?fv:$('pg'),14,7,36,20.3)}
+$('tc1').textContent=code(filmOn?fv.currentTime:back?back.t:T);if(!small()||now-lt>(filmOn?120:40)){lt=now;line()}requestAnimationFrame(tick)};
 new IntersectionObserver(([e])=>{const w=on;on=e.isIntersecting;if(on){if(!calm){v.preload='auto';v.play().catch(()=>{})}if(!w){last=0;requestAnimationFrame(tick)}}else v.pause()}).observe(S);{const z=new IntersectionObserver(([e])=>{if(e.isIntersecting){z.disconnect();v.preload='auto';v.load()}},{rootMargin:'100% 0px'});z.observe(q('.zar'))}}
 
 // One screen for a film and its frames: everything opens in place, at the top. The light silent cut is there at once; the whole film takes over
@@ -852,18 +921,23 @@ const ss=(a,b,t)=>{const x=lim(t,a,b);return x*x*(3-2*x)};
 const I='swan_final ehsani1 fazeli rezvani azar mahboub moharam nazari'.split(' '),K=I.length,orb=q('.orb'),wk=q('.wk'),hold=q('.hold'),hero=q('.hero'),fl=q('.floor'),seat=qa('.shelf .v9'),cap=qa('.shelf figcaption');
 const rs=qa('.ring').map(r=>I.map(n=>{const e=document.createElement('i');e.style.backgroundImage=`url(p/t/${n}.jpg)`;r.append(e);return e}));
 // Every cover plays. One film holds the eight Reels side by side, each starting on its cover frame, and is painted into the cards that are in sight.
-const RV=$('rgv'),still8=calm||navigator.connection?.saveData,pane=e=>{const k=document.createElement('canvas');k.width=288;k.height=512;k.setAttribute('aria-hidden','true');return{k,c:k.getContext('2d',{alpha:false}),e,lit:false}},cell=still8?[]:rs.map(L=>L.map(pane)),row=still8?[]:seat.map(pane);let rt0=-1;
-const dab=(p,i)=>{p.c.drawImage(RV,i%4*288,(i>>2)*512,288,512,0,0,288,512);if(!p.lit){p.lit=true;p.e.append(p.k)}};
-const paint8=()=>{if(still8||RV.readyState<2||RV.currentTime===rt0)return;rt0=RV.currentTime;I.forEach((n,i)=>{if(P<1)rs.forEach((L,q)=>{if(L[i].style.visibility==='visible')dab(cell[q][i],i)});if(P>.7)dab(row[i],i)})};
+const RV=$('rgv'),still8=calm||navigator.connection?.saveData,pane=e=>{const k=document.createElement('canvas');k.width=small()?216:288;k.height=small()?384:512;k.setAttribute('aria-hidden','true');return{k,c:k.getContext('2d',{alpha:false}),e,lit:false}},cell=still8?[]:rs.map(L=>L.map(pane)),row=still8?[]:seat.map(pane);let rt0=-1;
+const dab=(p,i)=>{const w=RV.videoWidth/4,h=RV.videoHeight/2;p.c.drawImage(RV,i%4*w,(i>>2)*h,w,h,0,0,p.k.width,p.k.height);if(!p.lit){p.lit=true;p.e.append(p.k)}};
+const paint8=()=>{if(still8||RV.readyState<2||RV.currentTime===rt0)return;rt0=RV.currentTime;I.forEach((n,i)=>{if(P<1&&!(small()&&hero.progress()<.3))rs.forEach((L,q)=>{if(L[i].style.visibility==='visible'&&(!small()||q||P>0))dab(cell[q][i],i)});if(P>.7&&(!small()||Math.abs(geo.S[i].x)<340))dab(row[i],i)})};
 let a=45,go=0,boost=0,last=0,on=false,held=null,turnBy=0,geo=null,P=0;
-const plot=()=>{const o=orb.getBoundingClientRect(),c=q('.ring').offsetTop,w=rs[0][0].offsetWidth,vh=innerHeight,h0=hold.getBoundingClientRect().top+scrollY+wk.offsetHeight-vh;
-geo={h0,from:h0+vh*.26,to:h0+vh*1.76,vh,S:seat.map(e=>{const r=e.parentElement.getBoundingClientRect();return{x:r.left+r.width/2-o.left-o.width/2,y:r.top+e.offsetHeight/2-o.top-c,k:e.offsetWidth/w}})}};
+const plot=()=>{const o=orb.getBoundingClientRect(),c=q('.ring').offsetTop,w=rs[0][0].offsetWidth,vh=VH(),h0=hold.getBoundingClientRect().top+scrollY+wk.offsetHeight-vh;
+geo={h0,from:h0+vh*(small()?1.12:.26),to:h0+vh*(small()?2.36:1.76),vh,S:seat.map(e=>{const r=e.parentElement.getBoundingClientRect();return{x:r.left+r.width/2-o.left-o.width/2,y:r.top+e.offsetHeight/2-o.top-c,k:e.offsetWidth/w}})}};
 // 0 while the hero is at rest, 1 once its Reel has landed
-hero.progress=()=>geo&&!calm?lim(scrollY,geo.h0-geo.vh*.9,geo.h0-geo.vh*.03):0;
+let fp=0;hero.progress=()=>!geo||calm?0:small()?fp:lim(scrollY,geo.h0-geo.vh*.9,geo.h0-geo.vh*.03);
+// On a phone the opening screen stands still: its words leave first, then the Reel closes and lands in the ring, then the number comes in.
+const HW=[q('.hero h1'),q('.hero .copy p'),q('.hero .copy .btn'),q('.hero .hnow')],NB=[q('.orb h2'),q('.orb p')];let fs=-1;
+const front=d=>{if(!small()||calm||!geo)return;const g=lim(scrollY,2,geo.vh*.95);fp+=(g-fp)*(d?1-Math.exp(-d/75):1);if(Math.abs(g-fp)<.0005)fp=g;if(fp===fs)return;fs=fp;
+HW.forEach((e,i)=>{const k=ss(i*.03,.24+i*.04,fp);e.style.opacity=1-k;e.style.transform=`translateY(${(-(i<2?70:-46)*k).toFixed(1)}px)`});NB.forEach((e,i)=>{const k=ss(.66+i*.08,.92+i*.08,fp);e.style.opacity=k;e.style.transform=`translateY(${(44*(1-k)).toFixed(1)}px)`});
+hero.style.setProperty('--pf',fp);hero.classList.toggle('off',fp>=1);if(fp<1)hero.wake?.();hero.classList.toggle('go',fp>.12)};
 hero.target=()=>{const f=rs[1][K-1],b=rs[0][K-1];return(b.style.visibility==='visible'?b:f).getBoundingClientRect()};
-const place=d=>{if(!geo)return;const R=small()?innerWidth*.74:Math.min(innerWidth*.43,760),dip=small()?R*.34:innerHeight*.066,goal=calm?1:lim(scrollY,geo.from,geo.to),pf=calm?1:hero.progress();
-if(calm||!d)P=goal;else{const m=d/2600;P+=Math.max(-m*1.5,Math.min(m,(goal-P)*(1-Math.exp(-d/170))))}if(Math.abs(goal-P)<.0004)P=goal;
-fl.style.setProperty('--fw',R*2.1+'px');orb.style.setProperty('--P',ss(.05,.8,P));orb.style.setProperty('--Q',ss(.78,1,pf));
+const place=d=>{if(!geo)return;const R=small()?Math.min(innerWidth*.74,VH()*.46):Math.min(innerWidth*.43,760),dip=small()?R*.25:innerHeight*.066,goal=calm?1:lim(scrollY,geo.from,geo.to),pf=calm?1:hero.progress();
+front(d);if(calm||!d)P=goal;else{const m=d/(small()?1500:2600);P+=Math.max(-m*1.5,Math.min(m,(goal-P)*(1-Math.exp(-d/170))))}if(Math.abs(goal-P)<.0004)P=goal;
+fl.style.setProperty('--fw',R*2.1+'px');if(!small()){orb.style.setProperty('--P',ss(.05,.8,P));orb.style.setProperty('--Q',ss(.78,1,pf))}
 if(P>0&&held===null){held=a;turnBy=((202.5-a)%360+540)%360-180}if(P<=0)held=null;fl.style.opacity=.8*(1-lim(P,0,.7));
 const b=held!==null?held+turnBy*ss(0,.72,P):45+(((a-45)%360+540)%360-180)*ss(.5,1,pf);
 I.forEach((n,i)=>{const g=((b+i*360/K)%360+360)%360,r=g*Math.PI/180,T=geo.S[i],st=(Math.abs(i-3.5)-.5)*.1,p=lim(P,st,st+.7),e=p*p*p*(p*(6*p-15)+10),f=1-(1-p)**2.4;let z=Math.cos(r)*R,x=Math.sin(r)*R,y=z/R*dip,ry=g>90&&g<270?g+180:g;if(ry>180)ry-=360;
@@ -871,7 +945,7 @@ const front=z>=0,lit=.45+.275*(z/R+1);
 // the other seven rise out of the depth while the hero's Reel is on its way
 const up=i===K-1?ss(.93,1,pf):ss(.30+i*.04,.72+i*.04,pf),in1=i===K-1?1:.55+.45*up;x*=in1;z*=in1;y+=i===K-1?0:(1-up)*90;
 x+=(T.x-x)*e;y+=(T.y-y)*f;z*=1-e;ry*=1-e;
-rs.forEach((L,q)=>{const c=L[i].style,see=p<1&&(q===1)===front?'visible':'hidden';if(see==='visible'&&c.visibility!=='visible'&&!still8&&RV.readyState>1)dab(cell[q][i],i);c.visibility=see;c.opacity=up;c.transform=`translate3d(${x}px,${y}px,${z}px) rotateY(${ry}deg) scale(${1+(T.k-1)*e})`;c.filter=`brightness(${lit+(1-lit)*e})`;c.setProperty('--rf',.5*(1-Math.min(1,p*3)))});
+rs.forEach((L,q)=>{const c=L[i].style,see=p<1&&(q===1)===front?'visible':'hidden';if(see==='visible'&&c.visibility!=='visible'&&!still8&&RV.readyState>1)dab(cell[q][i],i);c.visibility=see;c.opacity=up;c.transform=`translate3d(${x}px,${y}px,${z}px) rotateY(${ry}deg) scale(${1+(T.k-1)*e})`;if(small())c.setProperty('--dk',((1-lit)*(1-e)).toFixed(3));else c.filter=`brightness(${lit+(1-lit)*e})`;c.setProperty('--rf',.5*(1-Math.min(1,p*3)))});
 seat[i].style.opacity=p<1?0:'';seat[i].style.pointerEvents=p<1?'none':'';cap[i].style.opacity=p<1?lim(p,.86,1):''})};
 const spin=t=>{if(!on)return;const d=Math.min(50,t-last||0);last=t;const f=hero.progress();if(f<.5){a=45;go=0}if(held===null&&f>=1){go=Math.min(1,go+d/1600);a=(a+d*.007*go*(1+boost)+360)%360}boost*=.95;place(d);paint8();requestAnimationFrame(spin)};
 q('.shelf').addEventListener('focusin',e=>{if(!calm&&geo&&(P<1||scrollY<geo.to)&&e.target.matches(':focus-visible')){scrollTo({top:geo.to+2,behavior:'auto'});P=1;place()}});
@@ -879,19 +953,19 @@ const again=()=>{plot();place()};q('.shelf .row').addEventListener('scroll',agai
 if(!calm){new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(!still8)on?RV.play().catch(()=>{}):RV.pause();if(on&&!was){last=0;requestAnimationFrame(spin)}else if(!on)place()},{rootMargin:'30%'}).observe(orb);addEventListener('scroll',()=>{boost=Math.min(6,boost+.25)},{passive:true})}
 
 // Cuts. Between two worlds the page holds still, and an object from the first section opens the second one over it.
-const gearPts=(cx,cy,r,rot,n=9)=>{const p=[];for(let i=0;i<180;i++){const t=i/180*Math.PI*2,k=r*(.885+.115*Math.tanh(2.4*Math.sin(n*t))/.984);p.push([cx+Math.cos(t+rot)*k,cy+Math.sin(t+rot)*k])}return p};
+const gearPts=(cx,cy,r,rot,n=9,M=small()?108:180)=>{const p=[];for(let i=0;i<M;i++){const t=i/M*Math.PI*2,k=r*(.885+.115*Math.tanh(2.4*Math.sin(n*t))/.984);p.push([cx+Math.cos(t+rot)*k,cy+Math.sin(t+rot)*k])}return p};
 const pth=p=>'M'+p.map(a=>a[0].toFixed(1)+' '+a[1].toFixed(1)).join('L')+'Z',circ=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
-const far=(x,y)=>Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)),mix=(a,b,k)=>a+(b-a)*k;
+const far=(x,y)=>Math.hypot(Math.max(x,innerWidth-x),Math.max(y,VH()-y)),mix=(a,b,k)=>a+(b-a)*k;
 const L=$('cline'),G=$('cgear'),RO=$('croll');
 // where an element stands in its section when nothing moves it
 const spot=(e,root,oy=0)=>{const w=e.offsetWidth,h=e.offsetHeight,s=e.closest('.hall');let x=0,y=oy,n=e;while(n&&n!==root){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}if(s&&root.contains(s))x-=s.scrollLeft;return{x,y,w,h,cx:x+w/2,cy:y+h/2}};
 // styles that a cut puts on, and takes off again when it is over
-const put=(m,e,o)=>{(m.t??=new Set).add(e);e.style.transition='none';for(const k in o)k[0]==='-'?e.style.setProperty(k,o[k]):e.style[k]=o[k]},free=(m,B)=>{const e=B.querySelector('.hall');if(!small()||m.sl)return;m.sl=[e,e.scrollLeft];put(m,e,{overflow:'visible',transform:`translateX(${-m.sl[1]}px)`})},undo=m=>{m.t?.forEach(e=>{for(const k of['transform','background','transformOrigin','opacity','visibility','clipPath','zIndex','filter','backgroundColor','transition','overflow'])e.style[k]='';e.style.removeProperty('--lt')});m.t=null;if(m.sl){m.sl[0].scrollLeft=m.sl[1];m.sl=null}};
+const put=(m,e,o)=>{(m.t??=new Set).add(e);e.style.transition='none';for(const k in o)k[0]==='-'?e.style.setProperty(k,o[k]):e.style[k]=o[k]},free=(m,B)=>{const e=B.querySelector('.hall');if(!small()||m.sl)return;m.sl=[e,e.scrollLeft];put(m,e,{overflow:'visible',transform:`translateX(${-m.sl[1]}px)`})},undo=m=>{m.t?.forEach(e=>{for(const k of['transform','background','transformOrigin','opacity','visibility','clipPath','zIndex','filter','backgroundColor','transition','overflow','borderRadius'])e.style[k]='';e.style.removeProperty('--lt')});m.t=null;if(m.sl){m.sl[0].scrollLeft=m.sl[1];m.sl=null}};
 const turn3=(x,y,o={})=>`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) perspective(1500px) rotateY(${(o.ry||0).toFixed(2)}deg) rotate(${(o.r||0).toFixed(2)}deg) scale(${(o.s??1).toFixed(4)})`;
 // Section B starts inside a window of section A: its element f fills the window a, then the camera pulls back (g 0 to 1) until B is the page. R: the open part of the window.
 /* the centre wall of the hall: the hall is scaled to the page by --fl and --ft, so its layout box is not where the wall is seen */
 const hallWall=B=>{const M=q('.mon'),v=k=>parseFloat(M.style.getPropertyValue(k))||0,x=v('--fl'),w=M.clientWidth-2*x,h=w*9/16;let y=v('--ft'),n=M;while(n&&n!==B){y+=n.offsetTop;n=n.offsetParent}return{x,y,w,h,cx:x+w/2,cy:y+h/2}};
-const pull=(B,a,f,R,g,rad,s0=Math.max(a.w/f.w,a.h/f.h))=>{const W=innerWidth,H=innerHeight,s=Math.exp(Math.log(s0)*(1-g)),cx=mix(a.cx,f.cx,g),cy=mix(a.cy,f.cy,g),tx=cx-s*f.cx,ty=cy-s*f.cy,x0=mix(R.x,0,g),x1=mix(R.x+R.w,W,g),y0=mix(R.y,0,g),y1=mix(R.y+R.h,H,g),bw=B.offsetWidth,bh=B.offsetHeight;
+const pull=(B,a,f,R,g,rad,s0=Math.max(a.w/f.w,a.h/f.h))=>{const W=innerWidth,H=VH(),s=Math.exp(Math.log(s0)*(1-g)),cx=mix(a.cx,f.cx,g),cy=mix(a.cy,f.cy,g),tx=cx-s*f.cx,ty=cy-s*f.cy,x0=mix(R.x,0,g),x1=mix(R.x+R.w,W,g),y0=mix(R.y,0,g),y1=mix(R.y+R.h,H,g),bw=B.offsetWidth,bh=B.offsetHeight;
 B.style.transformOrigin='0 0';B.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;B.style.clipPath=`inset(${Math.max(0,(y0-ty)/s)}px ${Math.max(0,bw-(x1-tx)/s)}px ${Math.max(0,bh-(y1-ty)/s)}px ${Math.max(0,(x0-tx)/s)}px round ${rad*(1-g)/s}px)`;return{s,s0,cx,cy}};
 const rect=e=>{const r=e.getBoundingClientRect();return{x:r.left,y:r.top,w:r.width,h:r.height,cx:r.left+r.width/2,cy:r.top+r.height/2}};
 const CUT={
@@ -899,39 +973,78 @@ const CUT={
 line(p,B,A,m){const a=m.a??=rect(q('.wipe')),f=m.f??=spot($('rv'),B);m.x??=rect(q('.ln')).cx;const o=ss(0,.40,p),g=ss(.40,1,p),l=mix(m.x,a.x,o),r=mix(m.x,a.x+a.w,o),e=Math.min(l-a.x,a.x+a.w-r),R={x:l,y:a.y,w:r-l,h:a.h};
 pull(B,a,f,R,g,Math.max(0,Math.min(32,34-e)));L.style.cssText=`left:${a.x}px;top:${a.y}px;width:${a.w}px;height:${a.h}px;opacity:${1-lim(o,.86,1)}`;L.children[0].style.transform=`translateX(${l-a.x}px)`;L.children[1].style.transform=`translateX(${r-a.x}px)`},
 // a gear turns open out of the RiderX film
-gear(p,B,A,m){const f=q('.rdx .fm').getBoundingClientRect(),x=f.left+f.width/2,y=innerHeight/2,R=far(x,y)*1.34,k=ss(0,1,p),r=R*k*k,t=-1.2+p*2.6;B.style.clipPath=`path("${pth(gearPts(x,y,r,t))}")`;G.style.clipPath=`path(evenodd,"${pth(gearPts(x,y,r+Math.min(26,r*.12)+2,t))}${pth(gearPts(x,y,Math.max(0,r-1),t))}")`},
+gear(p,B,A,m){const f=q('.rdx .fm').getBoundingClientRect(),x=f.left+f.width/2,y=VH()/2,R=far(x,y)*1.34,k=ss(0,1,p),r=R*k*k,t=-1.2+p*2.6;B.style.clipPath=`path("${pth(gearPts(x,y,r,t))}")`;G.style.clipPath=`path(evenodd,"${pth(gearPts(x,y,r+Math.min(26,r*.12)+2,t))}${pth(gearPts(x,y,Math.max(0,r-1),t))}")`},
 // the red carpet is rolled out towards the viewer, then widens to the whole screen
-carpet(p,B,A,m){const w=innerWidth,h=innerHeight,k=ss(0,.74,p),o=ss(.66,1,p),n=small()?.2:.3,tl=w*n*(1-o),d=(small()?92:150)*(1-.62*k),y=(h+d*1.4)*k,e=Math.min(1,y/h),bl=tl*(1-e)-w*.02*e;
+carpet(p,B,A,m){const w=innerWidth,h=VH(),k=ss(0,.74,p),o=ss(.66,1,p),n=small()?.2:.3,tl=w*n*(1-o),d=(small()?92:150)*(1-.62*k),y=(h+d*1.4)*k,e=Math.min(1,y/h),bl=tl*(1-e)-w*.02*e;
 B.style.clipPath=`polygon(${tl}px 0,${w-tl}px 0,${w-bl}px ${y}px,${bl}px ${y}px)`;const R=RO.children,x=bl-w*.004,ww=w-2*x;R[0].style.cssText=`width:${ww}px;height:${d}px;transform:translate(${x}px,${y-d*.55}px)`;[x,w-x].forEach((c,i)=>R[i+1].style.cssText=`width:${d*.42}px;height:${d}px;transform:translate(${c-d*.21}px,${y-d*.55}px)`);RO.style.opacity=lim(p,0,.03)*(1-lim(k,.96,1))},
 // the front card of the carousel is switched to the summit's feed: it was the video wall all along, and the camera pulls back over the stage
 wall(p,B,A,m){const a=m.a??=rect(f[c]),d=m.f??=hallWall(B),o=ss(0,.3,p),g=ss(.26,1,p);pull(B,a,d,{x:a.x+a.w*(1-o),y:a.y,w:a.w*o,h:a.h},g,Math.max(0,34-a.w*(1-o)))},
 // a dandelion comes so close that its white fills the screen, and the products burst out of it
 fluff(p,B,A,m){B.style.clipPath='none';B.style.opacity=ss(.44,.52,p);DR.in=p},
 // the white page closes to a ring at its centre and takes everything on it along
-disc(p,B,A,m){const x=innerWidth/2,y=innerHeight/2,r0=far(x,y)+20,R=Math.min(innerWidth*.40,innerHeight*.36),r=p<.6?R+(r0-R)*(1-ss(0,.56,p)):R*(1-ss(.66,1,p));B.style.clipPath=`path(evenodd,"M0 0H${innerWidth+2}V${B.offsetHeight+2}H0Z${circ(x,y,Math.max(.01,r))}")`;DR.out=p},
+disc(p,B,A,m){const x=innerWidth/2,y=VH()/2,r0=far(x,y)+20,R=Math.min(innerWidth*.40,VH()*.36),r=p<.6?R+(r0-R)*(1-ss(0,.56,p)):R*(1-ss(.66,1,p));B.style.clipPath=`path(evenodd,"M0 0H${innerWidth+2}V${B.offsetHeight+2}H0Z${circ(x,y,Math.max(.01,r))}")`;DR.out=p},
 // the congress card turns over: on its back are five booths, and they are dealt out
-deal(p,B,A,m){const H=innerHeight,W=innerWidth,oy=m.oy??=A.getBoundingClientRect().top,c=A.querySelector('.c26 .play'),F=[...B.querySelectorAll('.hall figure')];if(!m.a){const s=spot(c,A,oy),b=spot(F[0].firstElementChild,B);m.off=s.cy<H*.2||s.cy>H*.9;m.a=m.off?{cx:W/2,cy:H*.5,w:b.w,h:b.h}:s;m.F=F.map(e=>spot(e.firstElementChild,B))}free(m,B);
+deal(p,B,A,m){const H=VH(),W=innerWidth,oy=m.oy??=A.getBoundingClientRect().top,c=A.querySelector('.c26 .play'),F=[...B.querySelectorAll('.hall figure')];if(!m.a){const s=spot(c,A,oy),b=spot(F[0].firstElementChild,B);m.off=s.cy<H*.2||s.cy>H*.9;m.a=m.off?{cx:W/2,cy:H*.5,w:b.w,h:b.h}:s;m.F=F.map(e=>spot(e.firstElementChild,B))}free(m,B);
 const a=m.a,out=ss(0,.6,p);put(m,B,{backgroundColor:'transparent',clipPath:'none','--lt':ss(.3,1,p)});
 [A.querySelector('.t'),A.querySelector('.c25'),A.querySelector('.c26 .d')].forEach((e,i)=>put(m,e,{transform:`translateY(${-H*1.15*ss(i*.03,.56+i*.05,p)}px)`,opacity:1-ss(.3,.6,p)}));
 put(m,c,m.off?{transform:`translateY(${-H*1.15*out}px)`}:{transform:turn3(0,0,{ry:90*ss(0,.24,p)}),visibility:p>=.24?'hidden':'visible'});
 put(m,B.querySelector('.t'),{transform:`translateY(${H*.34*(1-ss(.5,.96,p))}px)`,opacity:ss(.5,.86,p)});
 F.forEach((e,i)=>{const b=m.F[i],k=ss(.40+i*.045,.80+i*.045,p),s=mix(a.h/b.h,1,k),n=i-2,b1=e.firstElementChild;put(m,e,{zIndex:k>.5?1:9-Math.abs(n)});put(m,b1,{transform:turn3((a.cx+n*9-b.cx)*(1-k),(a.cy-b.cy)*(1-k)-Math.sin(k*Math.PI)*H*.07,{ry:-90*(1-ss(.24,.44,p)),r:n*3.2*(1-k)*ss(.3,.44,p),s}),visibility:p<.24?'hidden':'visible'});put(m,e.lastElementChild,{opacity:lim(k,.86,1)})})},
 // one booth card turns over and is the phone; the others leave
-phone(p,B,A,m){const H=innerHeight,W=innerWidth,oy=m.oy??=A.getBoundingClientRect().top,F=[...A.querySelectorAll('.hall figure')],ph=B.querySelector('.phn'),tv=B.querySelector('.tv');if(!m.a){const s=F.map(e=>spot(e.firstElementChild,A,oy));m.S=s;m.k=s.map((r,i)=>[Math.abs(r.cx-W/2),i]).sort((x,y)=>x[0]-y[0])[0][1];m.a=s[m.k];m.b=spot(ph,B)}free(m,A);
+phone(p,B,A,m){const H=VH(),W=innerWidth,oy=m.oy??=A.getBoundingClientRect().top,F=[...A.querySelectorAll('.hall figure')],ph=B.querySelector('.phn'),tv=B.querySelector('.tv');if(!m.a){const s=F.map(e=>spot(e.firstElementChild,A,oy));m.S=s;m.k=s.map((r,i)=>[Math.abs(r.cx-W/2),i]).sort((x,y)=>x[0]-y[0])[0][1];m.a=s[m.k];m.b=spot(ph,B)}free(m,A);
 const a=m.a,b=m.b;put(m,B,{backgroundColor:'transparent',clipPath:'none','--lt':ss(.3,1,p)});put(m,A.querySelector('.t'),{transform:`translateY(${-H*.8*ss(0,.5,p)}px)`,opacity:1-ss(.2,.5,p)});
 F.forEach((e,i)=>{const d=i-m.k,b1=e.firstElementChild;put(m,e.lastElementChild,{opacity:1-lim(p,0,.16)});if(!d)put(m,b1,{transform:turn3(0,0,{ry:90*ss(.02,.26,p),s:1}),visibility:p>=.26?'hidden':'visible'});else{const k=ss(Math.abs(d)*.03,.54+Math.abs(d)*.03,p);put(m,b1,{transform:turn3(d*W*.09*k,H*1.12*k*k,{r:d*13*k})})}});
 const k=ss(.46,.94,p),s=mix(a.h/b.w,1,k);put(m,ph,{zIndex:5,transform:turn3((a.cx-b.cx)*(1-k),(a.cy-b.cy)*(1-k)-Math.sin(k*Math.PI)*H*.08,{ry:-90*(1-ss(.26,.5,p)),r:90*(1-k),s}),visibility:p<.26?'hidden':'visible'});
 put(m,tv,{transform:`translateY(${H*.9*(1-ss(.40,.94,p))}px)`});lid(p<1?ss(.6,1,p)*(HOLDS()?.12:1):1,m);
 [B.querySelector('.t'),B.querySelector('.on')].forEach((e,i)=>put(m,e,{transform:small()?`translateY(${H*.3*(1-ss(.5+i*.06,.94,p))}px)`:`translateX(${-W*.34*(1-ss(.46+i*.05,.94,p))}px)`,opacity:ss(.5,.8,p)}))},
 // the laptop's screen switches to the next page, and the camera flies into it
-dive(p,B,A,m){const W=innerWidth,H=innerHeight,oy=m.oy??=A.getBoundingClientRect().top,a=m.a??=spot(A.querySelector('.tv .play'),A,oy),o=ss(.08,.32,p),g=ss(.28,1,p),f={x:0,y:0,w:W,h:H,cx:W/2,cy:H/2};
+dive(p,B,A,m){const W=innerWidth,H=VH(),oy=m.oy??=A.getBoundingClientRect().top,a=m.a??=spot(A.querySelector('.tv .play'),A,oy),o=ss(.08,.32,p),g=ss(.28,1,p),f={x:0,y:0,w:W,h:H,cx:W/2,cy:H/2};
 const c=pull(B,a,f,{x:a.x,y:a.y+a.h*(1-o),w:a.w,h:a.h*o},g,8,small()?undefined:Math.min(a.w/W,a.h/H)),k=c.s/c.s0;put(m,A.querySelector('.tv .play'),{opacity:p>.32?0:1});put(m,A,{transformOrigin:'0 0',transform:`translate(${c.cx-k*a.cx}px,${c.cy-oy-k*(a.cy-oy)}px) scale(${k})`});
 put(m,A.querySelector('.phn'),{transform:turn3(W*.16*ss(0,.16,p),H*.30*ss(0,.16,p),{r:10*ss(0,.16,p)})})},
 // the four logo cards gather into one stack, and its top card is his portrait
-stack(p,B,A,m){const H=innerHeight,W=innerWidth,oy=m.oy??=A.getBoundingClientRect().top,J=[...A.querySelectorAll('.job')],me=B.querySelector('.me');if(!m.F){m.F=spot(me,B);m.J=J.map(e=>spot(e,A,oy))}
+stack(p,B,A,m){const H=VH(),W=innerWidth,oy=m.oy??=A.getBoundingClientRect().top,J=[...A.querySelectorAll('.job')],me=B.querySelector('.me');if(!m.F){m.F=spot(me,B);m.J=J.map(e=>spot(e,A,oy))}
 const F=m.F;put(m,B,{backgroundColor:'transparent',clipPath:'none','--lt':ss(.3,1,p)});[A.querySelector('h2'),A.querySelector('.tools')].forEach((e,i)=>put(m,e,{transform:`translateY(${(i?1:-1)*H*.5*ss(0,.4,p)}px)`,opacity:1-ss(.06,.34,p)}));
 J.forEach((e,i)=>{const b=m.J[i],k=ss(i*.04,.36+i*.04,p),s=mix(1,Math.min(F.w/b.w,F.h/b.h*1.12),k);const lg=e.querySelector('i');[...e.children].forEach(x=>x!==lg&&put(m,x,{opacity:1-ss(0,.14,p)}));put(m,lg,{transform:`translateY(${(e.offsetHeight-lg.offsetHeight)/2*k*.86}px)`});put(m,e,{zIndex:i+1,background:`linear-gradient(rgba(52,92,206,${ss(0,.14,p)}),rgba(24,48,140,${ss(0,.14,p)})),linear-gradient(rgba(190,212,255,.2),rgba(150,185,255,.07))`,transform:turn3((F.cx-b.cx)*k,(F.cy-b.cy)*k-Math.sin(k*Math.PI)*H*.10,{ry:90*ss(.50,.64,p),r:(i-1.5)*5*k*(1-ss(.48,.62,p)),s}),visibility:p>=.64?'hidden':'visible'})});
 put(m,me,{transform:turn3(0,0,{ry:-90*(1-ss(.64,.84,p))}),visibility:p<.64?'hidden':'visible'});[...B.querySelector('.ab').children].forEach((e,i)=>put(m,e,{transform:`translateX(${W*.22*(1-ss(.56+i*.025,.86+i*.02,p))}px)`,opacity:ss(.58+i*.025,.80+i*.02,p)}))}};
+// The same cuts, composed for a tall screen held in one hand. Nothing is ever sliced: words leave before an object passes and come in after it.
+const shy=(m,E,k,y=34)=>E.forEach((e,i)=>e&&put(m,e,{opacity:k,transform:`translateY(${(y*(1-k)*(1+i*.35)).toFixed(1)}px)`}));
+const CM=[...document.querySelectorAll('#cpt,#cpt i')];
+const PHONE={
+// the line of the comparison finishes the edit, comes back across the card with the RiderX film behind it, and the card opens to the whole screen. The film never moves: it already stands where it belongs
+line(p,B,A,m){const a=m.a??=rect(q('.wipe')),W=innerWidth,bh=B.offsetHeight,H=VH();m.x??=rect(q('.ln')).cx;const o=ss(0,.18,p),s=ss(.16,.58,p),g=ss(.55,1,p),x=p<.17?mix(m.x,a.x,o):mix(a.x,a.x+a.w,s);q('.wipe').dataset.x=100*(1-o)*(m.x-a.x)/a.w;
+const r=26*(1-g),l=a.x*(1-g),t=a.y*(1-g),R=mix(W-x,0,g),b=mix(bh-a.y-a.h,bh-H,g),e=s>.94?r:0;B.style.clipPath=s<=0?'inset(50%)':`inset(${t.toFixed(1)}px ${R.toFixed(1)}px ${b.toFixed(1)}px ${l.toFixed(1)}px round ${r}px ${e}px ${e}px ${r}px)`;
+L.style.cssText=`left:${a.x}px;top:${a.y}px;width:${a.w}px;height:${a.h}px;opacity:${1-lim(s,.9,1)}`;L.children[0].style.transform=L.children[1].style.transform=`translateX(${(x-a.x).toFixed(1)}px)`},
+// a gear turns open in the middle of the screen, round the very point where the gear of the logo turns
+gear(p,B,A,m){const W=innerWidth,y=m.y??=parseFloat(getComputedStyle(B).getPropertyValue('--gy'))||VH()/2,x=W/2,R=Math.hypot(x,Math.max(y,VH()-y))*1.18,k=ss(0,1,p),r=R*k**1.7+26*Math.min(1,p*12),t=-1.1+p*2.2;B.style.clipPath=`path("${pth(gearPts(x,y,r,t))}")`;G.style.clipPath=`path(evenodd,"${pth(gearPts(x,y,r+Math.min(20,r*.13)+2,t))}${pth(gearPts(x,y,Math.max(0,r-1),t))}")`;shy(m,[B.querySelector('h2'),B.querySelector('p'),B.querySelector('.btn')],ss(.72,.98,p))},
+// a real carpet on the floor: it is rolled out towards the viewer, then the camera looks down on it until it is the page
+carpet(p,B,A,m){const W=innerWidth,H=VH(),D=900,o=ss(.02,.56,p),t=ss(.44,.80,p),th=mix(72,0,t)*Math.PI/180,sn=Math.sin(th),cs=Math.cos(th),Y0=mix(H*.36,0,t)-H/2,Z0=mix(-620,0,t),w=mix(W*1.16,W,t),Lg=H*1.42,T=CM[0],pl=CM[1],lt=CM[2],ro=CM[3];
+const near=(D*.62-Z0)/Math.max(.001,sn),len=Math.min(Lg,mix(0,Math.min(Lg,near),o)),pt=s=>{const z=Z0+s*sn,k=D/(D-z);return{y:H/2+(Y0+s*cs)*k,k}};
+put(m,B,{clipPath:'none',opacity:p>=.80?1:0});shy(m,[A.querySelector('h2'),A.querySelector('p'),A.querySelector('.btn')],1-ss(0,.16,p),-30);put(m,A.querySelector('video'),{opacity:1-.8*ss(.06,.4,p)});
+T.style.opacity=p>=.80?0:1;pl.style.transform=`translate3d(0,${(H/2+Y0).toFixed(1)}px,${Z0.toFixed(1)}px) rotateX(${(th*180/Math.PI).toFixed(3)}deg) scaleX(${(w/W).toFixed(4)})`;pl.style.clipPath=`inset(0 0 ${(100-100*len/Lg).toFixed(3)}% 0)`;lt.style.opacity=1-t;
+const f=pt(len),d=mix(150,44,o)*f.k,on=t<.5&&o<1;ro.style.opacity=on?lim(p,.02,.05)*(1-lim(o,.985,1)):0;if(on)ro.style.transform=`translate(${(W/2).toFixed(1)}px,${(f.y-d*.62).toFixed(1)}px) scale(${(w*f.k/W).toFixed(4)},${(d/100).toFixed(4)}) translateX(-50%)`,ro.style.setProperty('--sp',(o*5).toFixed(3));
+[...B.querySelector('.t').children[1].children].concat(B.querySelector('.flow'),B.querySelector('.bar')).forEach((e,i)=>shy(m,[e],ss(.80+i*.014,.91+i*.014,p),46));shy(m,[B.querySelector('h2')],ss(.78,.90,p),46)},
+// the front card is switched to the summit's feed, then the camera pulls back: it was the video wall of the hall all along
+wall(p,B,A,m){const a=m.a??=rect(f[c]),d=m.f??=hallWall(B),o=ss(0,.30,p),g=ss(.28,.92,p),M=q('.mon'),W=innerWidth,H=VH(),bh=B.offsetHeight;m.w??=spot(M,B);
+const s=Math.exp(Math.log(Math.max(a.w/d.w,a.h/d.h))*(1-g)),cx=mix(a.cx,d.cx,g),cy=mix(a.cy,d.cy,g),N=B.querySelector('.desk');put(m,B,{clipPath:`inset(${mix(a.y,0,g).toFixed(1)}px ${mix(W-a.x-a.w*o,0,g).toFixed(1)}px ${mix(bh-a.y-a.h,bh-H,g).toFixed(1)}px ${mix(a.x,0,g).toFixed(1)}px round ${(26*(1-g)).toFixed(1)}px)`});
+put(m,M,{transformOrigin:`${(d.cx-m.w.x).toFixed(1)}px ${(d.cy-m.w.y).toFixed(1)}px`,transform:`translate(${(cx-d.cx).toFixed(1)}px,${(cy-d.cy).toFixed(1)}px) scale(${s.toFixed(4)})`,zIndex:5});put(m,M,{borderRadius:`${(22*ss(.6,1,g)).toFixed(1)}px`});
+shy(m,[B.querySelector('.t')],ss(.80,1,p),-26);shy(m,[B.querySelector('.pan'),B.querySelector('.note'),B.querySelector('.sfr')],ss(.78,1,p),50);shy(m,[M.querySelector('.onl'),q('#wf')],ss(.9,1,p),0)},
+fluff(p,B,A,m){CUT.fluff(p,B,A,m)},
+disc(p,B,A,m){CUT.disc(Math.min(1,p/.88),B,A,m);const k=ss(.84,1,p),[t,w]=[B.querySelector('.t'),B.querySelector('.two')];shy(m,[t],k,60);shy(m,[w],ss(.86,1,p),80)},
+// the deck of five booth films turns over in the middle of the screen and is dealt into the row
+deal(p,B,A,m){const H=VH(),W=innerWidth,F=[...B.querySelectorAll('.hall figure')];m.F??=F.map(e=>spot(e.firstElementChild,B));free(m,B);put(m,B,{backgroundColor:'transparent',clipPath:'none','--lt':ss(.3,1,p)});
+put(m,A,{transform:`translateY(${(-H*.9*ss(0,.5,p)).toFixed(1)}px)`,opacity:1-ss(.1,.42,p)});const b0=m.F[0],cx=W/2,cy=Math.min(H*.5,b0.cy);
+F.forEach((e,i)=>{const b=m.F[i],k=ss(.46+i*.05,.86+i*.05,p),n=i-2,c=e.firstElementChild,u=ss(.10,.44,p);put(m,e,{zIndex:k>.5?1:9-i});put(m,c,{transform:turn3((cx+n*7-b.cx)*(1-k),(cy-b.cy)*(1-k)+H*.75*(1-u)-Math.sin(k*Math.PI)*H*.05,{ry:-88*(1-ss(.12,.46,p)),r:n*3.4*(1-k),s:mix(1.12,1,k)}),visibility:p<.1?'hidden':'visible'});put(m,e.lastElementChild,{opacity:lim(k,.84,1)})});
+shy(m,[B.querySelector('h2'),B.querySelector('.cli')],ss(.76,1,p),-30);shy(m,[B.querySelector('.t p')],ss(.8,1,p),40)},
+phone(p,B,A,m){CUT.phone(p,B,A,m);const k=ss(.80,1,p);shy(m,[B.querySelector('.t'),B.querySelector('.on')],k,40);shy(m,[A.querySelector('h2'),A.querySelector('.cli')],1-ss(0,.3,p),-60);shy(m,[A.querySelector('.t p')],1-ss(0,.2,p),40)},
+// the next page opens on the laptop's own screen, and the camera flies into it
+dive(p,B,A,m){const W=innerWidth,H=VH(),bh=B.offsetHeight,a=m.a??=rect(A.querySelector('.tv .play')),o=ss(.10,.34,p),g=ss(.32,1,p),s=Math.exp(Math.log(a.w/W)*(1-g)),h0=a.h/s,x=a.x*(1-g),y=a.y*(1-g),v=mix(a.h,H,g);
+B.style.transformOrigin='0 0';B.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${s.toFixed(4)})`;B.style.clipPath=`inset(0 0 ${Math.max(0,bh-v*(p<.34?o:1)/s).toFixed(1)}px 0 round ${(6*(1-g)).toFixed(1)}px)`;
+const k=s/(a.w/W),ar=m.r??=A.getBoundingClientRect(),ox=a.x-ar.left,oy=a.y-ar.top;put(m,A,{transformOrigin:`${ox}px ${oy}px`,transform:`translate(${(x-a.x).toFixed(2)}px,${(y-a.y).toFixed(2)}px) scale(${k.toFixed(4)})`});
+shy(m,[A.querySelector('.t')],1-ss(0,.2,p),-40);shy(m,[A.querySelector('.on')],1-ss(0,.2,p),50);put(m,A.querySelector('.phn'),{transform:turn3(W*.9*ss(.02,.3,p),H*.12*ss(.02,.3,p),{r:24*ss(.02,.3,p)})})},
+// the stack of cards he worked on turns over, and its other side is his portrait
+stack(p,B,A,m){const H=VH(),W=innerWidth,J=[...A.querySelectorAll('.job')],me=B.querySelector('.me');m.F??=spot(me,B);m.J??=J.map(rect);const F=m.F;put(m,B,{backgroundColor:'transparent',clipPath:'none','--lt':ss(.3,1,p)});shy(m,[A.querySelector('.tools')],1-ss(0,.22,p),40);
+J.forEach((e,i)=>{const b=m.J[i],k=ss(.04,.46,p),n=i-3;put(m,e,{transform:turn3((F.cx-b.cx)*k,(F.cy-b.cy)*k-Math.sin(k*Math.PI)*H*.04,{ry:90*ss(.42,.60,p),r:n*3.2*Math.sin(k*Math.PI)+n*1.6*k*(1-ss(.42,.58,p)),s:mix(1,F.w/b.w,k)}),visibility:p>=.60?'hidden':'visible'});[...e.children].forEach(x=>x.tagName!=='I'&&put(m,x,{opacity:1-ss(0,.2,p)}))});
+put(m,me,{transform:turn3(0,0,{ry:-90*(1-ss(.60,.84,p))}),visibility:p<.60?'hidden':'visible'});[...B.querySelector('.ab').children].forEach((e,i)=>shy(m,[e],ss(.66+i*.02,.88+i*.02,p),50))}};
 // the lid of the laptop: 0 is nearly shut, 1 is open
 const lid=(k,m)=>{const e=q('.mot .lid'),v=k>=1?'':`perspective(1700px) rotateX(${(-78*(1-k)).toFixed(2)}deg)`;e.style.transform=v;q('.tv').style.setProperty('--sh',1-k)};
 const HOLDS=()=>!small();
@@ -944,49 +1057,54 @@ const seekTo=(W,n)=>{if(W.at===n)return;W.at=n;if(n>=0)W.querySelectorAll('.chs 
 const DR={in:0,t:0,out:0},DS=(()=>{const S=q('.der'),box=q('.der .dp'),E=[...box.children],LG=q('.der h2 img'),tx=[q('.der .dl p'),q('.der .dl .a')],FC=qa('.der .fc'),rs=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 // x, y as shares of the screen; h: height; r: turn; d: depth. First around the logo, then beside the films
 const W1={purify:[.10,.37,20,-10,1],b_vitc:[.235,.215,12.5,8,.3],vitc:[.262,.70,19,12,.9],b_tranex:[.055,.805,10,-6,.15],tranex:[.392,.245,14.5,-8,.55],eye:[.432,.80,13.5,14,.5],b_ha:[.532,.21,11,5,.2],ha:[.588,.775,17,-9,.8],aha:[.668,.255,15.5,10,.6],b_retinol:[.722,.79,13.5,7,.35],retinol:[.812,.33,18.5,-6,.85],gentle:[.895,.66,20,9,1],b_eye:[.945,.215,10,-7,.1]},
-M1={purify:[.165,.235,.20,-10,1],vitc:[.31,.73,.19,10,.9],tranex:[.43,.20,.15,-7,.5],eye:[.115,.625,.15,12,.5],ha:[.80,.70,.19,-9,.8],aha:[.655,.235,.16,9,.6],retinol:[.865,.24,.19,-6,.85],gentle:[.56,.76,.19,8,1],b_vitc:[.10,.405,.11,8,.2],b_ha:[.90,.415,.11,-6,.2],b_retinol:[.11,.835,.115,-8,.3],b_eye:[.89,.87,.11,7,.2],b_tranex:[.5,.375,.09,4,.1]};
+M1={purify:[.165,.235,.20,-10,1],vitc:[.31,.73,.19,10,.9],tranex:[.43,.20,.15,-7,.5],eye:[.115,.665,.15,12,.5],ha:[.80,.715,.19,-9,.8],aha:[.655,.235,.16,9,.6],retinol:[.865,.24,.19,-6,.85],gentle:[.56,.76,.19,8,1],b_vitc:[.10,.385,.10,8,.2],b_ha:[.90,.390,.10,-6,.2],b_retinol:[.11,.835,.115,-8,.3],b_eye:[.89,.87,.11,7,.2],b_tranex:[.5,.375,.09,4,.1]};
 const N=E.map((e,i)=>({e,n:e.dataset.p,i,a:rs(i,1),b:rs(i,2),c:rs(i,3),f:.32+.30*rs(i,4),g:.27+.26*rs(i,5),lag:0}));let G=null,on=false,mx=0,my=0,ax=0,ay=0,vy=0,ly=scrollY;
-const size=()=>{const W=box.clientWidth,H=innerHeight;G={W,H,u:Math.min(W/100,H*.01934),L:(r=>({x:r.x,y:r.y,w:r.w,h:r.h,cx:r.cx,cy:r.cy}))(spot(LG,S)),F:FC.map(e=>spot(e,S)),P:N.map(p=>({x:p.e.offsetLeft,y:p.e.offsetTop,h:p.e.offsetHeight*.8197}))}};
+const size=()=>{const W=box.clientWidth,H=VH();G={W,H,u:Math.min(W/100,H*.01934),L:(r=>({x:r.x,y:r.y,w:r.w,h:r.h,cx:r.cx,cy:r.cy}))(spot(LG,S)),F:FC.map(e=>spot(e,S)),P:N.map(p=>({x:p.e.offsetLeft,y:p.e.offsetTop,h:p.e.offsetHeight*.8197}))}};
 const draw=(ms)=>{if(!G||calm)return;const{W,H,u,L}=G,s=ms/1000,m=small(),t=DR.t,o=DR.out,k0=DR.in,cx=W/2,cy=H/2,gather=ss(0,.58,o),shut=ss(.6,1,o);ax+=(mx-ax)*.05;ay+=(my-ay)*.05;vy*=.9;
-N.forEach((p,i)=>{const w=(m?M1:W1)[p.n],P=G.P[i],h1=m?w[2]*H:w[2]*u,b=ss(.42+p.a*.08,.84+p.a*.14,k0),k=ss(.12+p.b*.10,.70+p.b*.12,t),z=w[4];
+N.forEach((p,i)=>{const w=(m?M1:W1)[p.n],P=G.P[i],h1=m?w[2]*H:w[2]*u,b=m?ss(.36+p.a*.06,.80+p.a*.14,k0):ss(.42+p.a*.08,.84+p.a*.14,k0),k=ss(.12+p.b*.10,.70+p.b*.12,t),z=w[4];
 const X=mix(w[0]*W,P.x,k),Y=mix(w[1]*H,P.y,k),r2=+p.e.dataset.r;let x=mix(cx,X,b),y=mix(cy,Y,b)-Math.sin(k*Math.PI)*H*.05*(p.c-.3),sc=mix(h1/P.h,1,k)*mix(.22,1,b),r=mix(w[3]+(p.c-.5)*150,w[3],b)*(1-k)+r2*k;
 // its own slow float: two unrelated periods, never in step with a neighbour
 const amp=(m?.55:1)*u*(.42+.5*z);x+=Math.sin(s*p.f+p.a*6.3)*amp*.6;y+=Math.sin(s*p.g*1.31+p.b*6.3)*amp;r+=Math.sin(s*p.g*.83+p.c*6.3)*2.6;
 p.lag+=(vy*(.25+.75*z)-p.lag)*(.05+.07*p.a);x-=ax*z*u*1.5;y-=ay*z*u*1.1-p.lag*.5;
 if(o>0){const an=i/N.length*6.283+gather*1.9,R=H*(m?.10:.15);x=mix(x,cx+Math.cos(an)*R*(1-shut),gather);y=mix(y,cy+Math.sin(an)*R*(1-shut),gather);sc*=mix(1,.42,gather)*(1-shut*.9);r+=gather*(p.c-.5)*120}
-p.e.style.transform=`translate(-50%,-50%) translate3d(${(x-P.x).toFixed(2)}px,${(y-P.y).toFixed(2)}px,0) rotate(${r.toFixed(2)}deg) scale(${sc.toFixed(4)})`;p.e.style.opacity=lim(k0,.42,.50)*(m&&p.n[1]==='_'?1-lim(k,.25,.7):1)});
-const k=ss(.06,.58,t),b=ss(.40,.80,k0),l1=(m?W*.86:Math.min(W*.40,38*u))/L.w;LG.style.transform=`translate(${((cx-L.cx)*(1-k)+(cx-L.cx)*gather*k).toFixed(2)}px,${((cy*(m?1.02:1)-L.cy)*(1-k)+(cy-L.cy)*gather*k).toFixed(2)}px) scale(${(mix(l1,1,k)*mix(.55,1,b)*(1-.6*gather)).toFixed(4)})`;LG.style.opacity=b*(1-ss(.05,.35,o));
-tx.forEach((e,i)=>{const n=ss(.46+i*.07,.74+i*.07,t);e.style.opacity=n*(1-ss(.0,.3,o));e.style.transform=`translateY(${(4*u*(1-n)).toFixed(2)}px)`;e.style.pointerEvents=n<.7||k0<1?'none':''});
-FC.forEach((e,i)=>{const n=ss(.26+i*.09,.78+i*.09,t),F=G.F[i],r=i?2.2:-2.2;e.style.transform=`translate3d(${((cx+(i-.5)*u*5-F.cx)*gather-ax*u*.7).toFixed(2)}px,${(H*1.04*(1-n)+Math.sin(s*(.41+i*.13)+i*2)*u*.35*n+(cy-F.cy)*gather-ay*u*.5).toFixed(2)}px,0) rotate(${(r+(1-n)*(i?14:-14)).toFixed(2)}deg) scale(${(1-.55*gather).toFixed(4)})`;e.style.visibility=n<=0?'hidden':'visible'})};
+p.e.style.transform=`translate(-50%,-50%) translate3d(${(x-P.x).toFixed(2)}px,${(y-P.y).toFixed(2)}px,0) rotate(${r.toFixed(2)}deg) scale(${sc.toFixed(4)})`;p.e.style.opacity=(m?lim(k0,.40,.46):lim(k0,.42,.50))*(m&&p.n[1]==='_'?1-lim(k,.25,.7):1)});
+const k=m?ss(.16,.50,t):ss(.06,.58,t),b=ss(.40,.80,k0),l1=(m?W*.86:Math.min(W*.40,38*u))/L.w;LG.style.transform=`translate(${((cx-L.cx)*(1-k)+(cx-L.cx)*gather*k).toFixed(2)}px,${((cy*(m?1.02:1)-L.cy)*(1-k)+(cy-L.cy)*gather*k).toFixed(2)}px) scale(${(mix(l1,1,k)*mix(.55,1,b)*(1-.6*gather)).toFixed(4)})`;LG.style.opacity=b*(1-ss(.05,.35,o))*(m?1-ss(.02,.16,t)+ss(.56,.78,t):1);
+tx.forEach((e,i)=>{const n=m?ss(.60+i*.07,.84+i*.07,t):ss(.46+i*.07,.74+i*.07,t);e.style.opacity=n*(1-ss(.0,.3,o));e.style.transform=`translateY(${(4*u*(1-n)).toFixed(2)}px)`;e.style.pointerEvents=n<.7||k0<1?'none':''});
+FC.forEach((e,i)=>{const n=ss(.26+i*.09,(m?.70:.78)+i*.09,t),F=G.F[i],r=i?2.2:-2.2;e.style.transform=`translate3d(${((cx+(i-.5)*u*5-F.cx)*gather-ax*u*.7).toFixed(2)}px,${((m?-H*.62:H*1.04)*(1-n)+Math.sin(s*(.41+i*.13)+i*2)*u*.35*n+(cy-F.cy)*gather-ay*u*.5).toFixed(2)}px,0) rotate(${(r+(1-n)*(i?14:-14)*(m?-1:1)).toFixed(2)}deg) scale(${(1-.55*gather).toFixed(4)})`;e.style.visibility=n<=0?'hidden':'visible'})};
 const loop=t=>{if(!on)return;draw(t);requestAnimationFrame(loop)};DR.draw=()=>{size();draw(performance.now())};
-if(!calm){new IntersectionObserver(([e])=>{const w=on;on=e.isIntersecting;if(on&&!w){size();requestAnimationFrame(loop)}}).observe(S);addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1}},{passive:true});addEventListener('scroll',()=>{vy=Math.max(-90,Math.min(90,vy+(scrollY-ly)*.35));ly=scrollY},{passive:true});new ResizeObserver(()=>{size()}).observe(S);LG.addEventListener('load',size)}
+if(!calm){new IntersectionObserver(([e])=>{const w=on;on=e.isIntersecting;if(on&&!w){size();requestAnimationFrame(loop)}}).observe(S);addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){mx=e.clientX/innerWidth*2-1;my=e.clientY/VH()*2-1}},{passive:true});addEventListener('scroll',()=>{vy=Math.max(-90,Math.min(90,vy+(scrollY-ly)*.35));ly=scrollY},{passive:true});new ResizeObserver(()=>{size()}).observe(S);LG.addEventListener('load',size)}
 return DR})();
 const HOLD={
 fluff(t){DR.t=t},
-disc(t,B){if(small())return;const u=innerHeight*.0193,W=innerWidth,T=B.querySelectorAll('.two article'),k=ss(0,.40,t);T.forEach((e,i)=>{const b=e.querySelector('.play'),d=e.querySelector('.d'),s=spot(b,B),n=i?1:-1;b.style.transition=k<1?'none':'';b.style.transform=k<1?turn3((W/2+n*3.4*u-s.cx)*(1-k),(innerHeight*.585-s.cy)*(1-k),{r:n*4.5*(1-k),s:.93+.07*k,ry:-n*14*Math.sin(k*Math.PI)}):'';e.style.zIndex=k<1?2-i:'';const o=ss(.22+i*.05,.42+i*.05,t);d.style.opacity=o<1?o:'';d.style.transform=o<1?`translateX(${-9*u*(1-o)}px)`:'';d.style.pointerEvents=o<1?'none':''});
+disc(t,B){if(small())return;const u=VH()*.0193,W=innerWidth,T=B.querySelectorAll('.two article'),k=ss(0,.40,t);T.forEach((e,i)=>{const b=e.querySelector('.play'),d=e.querySelector('.d'),s=spot(b,B),n=i?1:-1;b.style.transition=k<1?'none':'';b.style.transform=k<1?turn3((W/2+n*3.4*u-s.cx)*(1-k),(VH()*.585-s.cy)*(1-k),{r:n*4.5*(1-k),s:.93+.07*k,ry:-n*14*Math.sin(k*Math.PI)}):'';e.style.zIndex=k<1?2-i:'';const o=ss(.22+i*.05,.42+i*.05,t);d.style.opacity=o<1?o:'';d.style.transform=o<1?`translateX(${-9*u*(1-o)}px)`:'';d.style.pointerEvents=o<1?'none':''});
 const go=t>.46&&t<.99;[[.46,.72],[.72,.98]].forEach(([a,z],i)=>{const n=T[i].querySelectorAll('.chs button').length;seekTo(T[i],go&&t>=a?Math.min(n-1,Math.floor(lim(t,a,z)*n)):-1)})},
-deal(t,B){if(!small())sweep([...B.querySelectorAll('.hall .play')],t,innerHeight*.014)},
+deal(t,B){if(!small())sweep([...B.querySelectorAll('.hall .play')],t,VH()*.014)},
 phone(t){if(!small())lid(mix(.12,1,ss(0,.8,t)))},
-dive(t,B){if(!small())sweep([...B.querySelectorAll('.job')],t,innerHeight*.014)}};
-const OV={line:L,gear:G,carpet:RO};
+dive(t,B){if(!small())sweep([...B.querySelectorAll('.job')],t,VH()*.014)}};
+const OV={line:L,gear:G,carpet:small()?CM[0]:RO};
 const joins=calm?[]:qa('[data-in]').map(W=>({W,kind:W.dataset.in,B:W.querySelector('.pi>section'),A:W.previousElementSibling,a:W.previousElementSibling.querySelector('section'),p:0,shown:-1,T:0,Ts:-1,m:{},s0:0,H:1,h:0,lock:null}));
-const gauge=()=>{qa('.po').forEach(e=>e.style.setProperty('--ph',e.firstElementChild.matches('.mk')?e.children[1].offsetHeight+'px':e.firstElementChild.offsetHeight+'px'));joins.forEach(j=>{j.s0=j.W.getBoundingClientRect().top+scrollY;j.H=innerHeight*1.15;j.h=Math.max(0,j.B.parentElement.offsetHeight-j.B.offsetHeight-j.H)})};
-const seal=j=>{const p=j.p;if(p===j.shown)return;const was=j.shown;j.shown=p;const o=OV[j.kind],mid=p>0&&p<1;o&&o.classList.toggle('on',mid);j.W.classList.toggle('in',p>=.98);/* what is fully covered rests: its films and loops stop */j.A.style.clipPath=p>=1?'inset(50%)':'';j.B.style.opacity='';if(j.kind==='line'){const w=q('.wipe');mid?w.dataset.hold=1:delete w.dataset.hold;q('.ln').style.opacity=mid?0:''}
-if(!mid){undo(j.m);j.m={};j.B.style.transform=j.B.style.transformOrigin='';j.B.style.clipPath=p>0?'none':'inset(50%)';if(j.kind==='fluff')DR.in=p;if(j.kind==='disc')DR.out=p;if(j.kind==='phone'&&small())lid(1)}else CUT[j.kind](p,j.B,j.a,j.m);
+const gauge=()=>{qa('.po').forEach(e=>e.style.setProperty('--ph',e.firstElementChild.matches('.mk')?e.children[1].offsetHeight+'px':e.firstElementChild.offsetHeight+'px'));if(small()){/* MeaVana: the logo stands in the middle of what is free between the words and the button */const B=q('.mea'),t=spot(B.querySelector('p'),B),b=spot($('mr'),B),y0=t.y+t.h+10,y1=b.y-12,d=Math.min(y1-y0,innerWidth*.80,420);B.style.setProperty('--gy',((y0+y1)/2).toFixed(1)+'px');B.style.setProperty('--gh',(d/.49).toFixed(1)+'px')}joins.forEach(j=>{j.s0=j.W.getBoundingClientRect().top+scrollY;j.H=VH()*(small()?.95:1.15);j.h=Math.max(0,j.B.parentElement.offsetHeight-j.B.offsetHeight-j.H)})};
+const seal=j=>{const p=j.p;if(p===j.shown)return;const was=j.shown;j.shown=p;const o=OV[j.kind],mid=p>0&&p<1;o&&o.classList.toggle('on',mid);j.W.classList.toggle('in',p>=.98);/* what is fully covered rests: its films and loops stop */j.A.style.clipPath=p>=1?'inset(50%)':'';j.B.style.opacity='';if(j.kind==='line'){const w=q('.wipe');mid?w.dataset.hold=1:delete w.dataset.hold;if(!mid)delete w.dataset.x;q('.ln').style.opacity=mid?0:''}
+if(!mid){undo(j.m);j.m={};j.B.style.transform=j.B.style.transformOrigin='';j.B.style.clipPath=p>0?'none':'inset(50%)';if(j.kind==='fluff')DR.in=p;if(j.kind==='disc')DR.out=p;if(j.kind==='phone'&&small())lid(1)}else(small()?PHONE:CUT)[j.kind](p,j.B,j.a,j.m);
 if(j.kind==='fluff')q('.kaf').dispatchEvent(new CustomEvent('blow',{detail:p}));if(p>.4&&was<=.4&&j.kind==='gear'){const v=$('mv');v.currentTime=0;v.play().catch(()=>{})}};
 if(joins.length){let t0=0,run=false,ys=scrollY,dir=1,ts=0,hand=false;const raw=()=>document.documentElement.dataset.raw;
-const step=t=>{const d=Math.min(180,t-t0||16);t0=t;let busy=false;const rest=!hand&&!raw()&&t-ts>300;for(const j of joins){const g=lim(scrollY,j.s0,j.s0+j.H*.9),away=scrollY<j.s0-2||scrollY>j.s0+j.H*.995;/* off its own stretch of the page a cut is finished at once */
+const step=t=>{const d=Math.min(180,t-t0||16);t0=t;const Y=scrollY;let busy=false;const ph=small(),rest=!hand&&!raw()&&t-ts>(ph?170:300);for(const j of joins){const g=lim(Y,j.s0,j.s0+j.H*.9),away=Y<j.s0-2||Y>j.s0+j.H*.995;/* off its own stretch of the page a cut is finished at once */
 /* a cut never stays half open: when the scrolling stops it finishes by itself, the way it was going */
-if(g<=0||g>=1||away)j.lock=null;else if(rest)j.lock=dir>0?(g>.05?1:0):(g<.95?0:1);const to=j.lock??g;if(!rest&&g>0&&g<1&&j.lock===null)busy=true;
-if(away)j.p=g;else{const s=(to-j.p)*(1-Math.exp(-d/(j.lock===null?85:190))),v=d/520;j.p+=Math.max(-v,Math.min(v,s))}if(Math.abs(to-j.p)<.0006)j.p=to;else busy=true;seal(j);
-if(HOLD[j.kind]){const G=j.h>9?lim(scrollY,j.s0+j.H*.92,j.s0+j.H*.92+j.h):(j.p>=1?1:0);const gone=scrollY<j.s0-2||scrollY>j.s0+j.H+j.h+innerHeight*.12;j.T=gone?G:j.T+(G-j.T)*(1-Math.exp(-d/110));if(Math.abs(G-j.T)<.0006)j.T=G;else busy=true;if(j.T!==j.Ts){j.Ts=j.T;HOLD[j.kind](j.T,j.B)}}}
-if(busy)requestAnimationFrame(step);else{run=false;t0=0}};
+if(ph||g<=0||g>=1||away)j.lock=null;else if(rest)j.lock=dir>0?(g>.05?1:0):(g<.95?0:1);const to=j.lock??g;if(!rest&&g>0&&g<1&&j.lock===null)busy=true;
+if(away)j.p=g;else if(ph){j.p+=(to-j.p)*(1-Math.exp(-d/55));if(Math.abs(to-j.p)<.0006)j.p=to;else busy=true;if(!rest&&g>0&&g<1)busy=true;seal(j)}else{const s=(to-j.p)*(1-Math.exp(-d/(j.lock===null?85:190))),v=d/520;j.p+=Math.max(-v,Math.min(v,s));if(Math.abs(to-j.p)<.0006)j.p=to;else busy=true;seal(j)}if(away)seal(j);
+if(HOLD[j.kind]){const G=j.h>9?lim(Y,j.s0+j.H*.92,j.s0+j.H*.92+j.h):(j.p>=1?1:0);const gone=Y<j.s0-2||Y>j.s0+j.H+j.h+VH()*.12;j.T=gone?G:j.T+(G-j.T)*(1-Math.exp(-d/110));if(Math.abs(G-j.T)<.0006)j.T=G;else busy=true;if(j.T!==j.Ts){j.Ts=j.T;HOLD[j.kind](j.T,j.B)}}}
+if(ph&&!glide){const z=span(Y);if(z){if(rest)coast(...z,Y);busy=true}}if(busy)requestAnimationFrame(step);else{run=false;t0=0}};
+// the stretches of the page in which something is on its way: the opening screen, the ring, every cut, and the Dermaregen range
+let glide=0;const span=y=>{const L=geo?[[0,geo.vh*.97],[geo.from,geo.to+4]]:[];joins.forEach(j=>{L.push([j.s0-1,j.s0+j.H*.9+1]);if(j.kind==='fluff')L.push([j.s0+j.H*.92,j.s0+j.H*.92+j.h*.92])});return L.find(([a,z])=>y>a+3&&y<z-3)},coast=(a,z,y0)=>{const g=(y0-a)/(z-a),y1=dir>0?(g>.05?z:a):(g<.95?a:z),T=Math.max(280,Math.min(z-a>VH()?1500:760,Math.abs(y1-y0)*1.3)),t1=performance.now();
+const f=t=>{if(!glide)return;const k=Math.min(1,(t-t1)/T);scrollTo({top:y0+(y1-y0)*(k<.5?2*k*k:1-(-2*k+2)**2/2),behavior:'instant'});glide=k<1?requestAnimationFrame(f):0};glide=requestAnimationFrame(f)},halt=()=>{if(glide){cancelAnimationFrame(glide);glide=0}};
 const kick=()=>{if(!run){run=true;requestAnimationFrame(step)}};addEventListener('scroll',()=>{const y=scrollY,e=y-ys;ys=y;ts=performance.now();if(Math.abs(e)>.5){const n=e>0?1:-1;if(n!==dir){dir=n;joins.forEach(j=>j.lock=null)}}kick()},{passive:true});
-addEventListener('touchstart',()=>{hand=true},{passive:true});['touchend','touchcancel'].forEach(n=>addEventListener(n,()=>{hand=false;ts=performance.now();kick()},{passive:true}));
+addEventListener('touchstart',()=>{hand=true;halt()},{passive:true});addEventListener('wheel',halt,{passive:true});['touchend','touchcancel'].forEach(n=>addEventListener(n,()=>{hand=false;ts=performance.now();kick()},{passive:true}));
 joins.kick=()=>{joins.forEach(j=>{undo(j.m);j.m={};j.B.style.transform='';j.shown=j.Ts=-1});gauge();kick()};
 // keyboard focus never lands behind a closed cut
-document.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;const y=scrollY;for(const j of joins){if(j.B.contains(e.target)&&y<j.s0+j.H+j.h)return scrollTo({top:j.s0+j.H+j.h-2,behavior:'auto'});if(j.A.contains(e.target)&&y>j.s0-2&&y<j.s0+j.H+innerHeight*2)return scrollTo({top:Math.max(0,j.s0-2),behavior:'auto'})}})}else gauge();
-let rt=0;const relay=()=>{joins.kick?joins.kick():gauge();again()},later=()=>{clearTimeout(rt);rt=setTimeout(relay,120)};relay();new ResizeObserver(later).observe(q('main'));document.fonts?.ready.then(later);addEventListener('load',later);addEventListener('resize',later);
+document.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;const y=scrollY;for(const j of joins){if(j.B.contains(e.target)&&y<j.s0+j.H+j.h)return scrollTo({top:j.s0+j.H+j.h-2,behavior:'auto'});if(j.A.contains(e.target)&&y>j.s0-2&&y<j.s0+j.H+VH()*2)return scrollTo({top:Math.max(0,j.s0-2),behavior:'auto'})}})}else gauge();
+let rt=0;const relay=()=>{joins.kick?joins.kick():gauge();again()},later=()=>{clearTimeout(rt);rt=setTimeout(relay,120)};relay();new ResizeObserver(later).observe(q('main'));document.fonts?.ready.then(later);addEventListener('load',later);resized(later);
+// the menu steps aside while you read on, and comes back when you scroll up
+{const n=q('nav.glass');let y0=scrollY,s=0;addEventListener('scroll',()=>{const y=scrollY,d=y-y0;y0=y;s=Math.sign(d)===Math.sign(s)?s+d:d;if(y<60||s<-24)n.classList.remove('up');else if(s>16)n.classList.add('up')},{passive:true});n.addEventListener('focusin',()=>n.classList.remove('up'))}
 }
 </script>
 <script src="j/hero.js" defer></script><script src="j/dand.js" defer></script>

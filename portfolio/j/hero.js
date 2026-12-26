@@ -54,13 +54,15 @@ const lim=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),ss=(a,b,t)=>{const x=lim(
 let W=0,Hh=0,dpr=1,mx=0,my=0,tx=0,ty=0,t0=0,last=0,on=true,wd=false;
 const size=()=>{const w=c.clientWidth,h=c.clientHeight,d=Math.min(innerWidth<901?2:1.75,devicePixelRatio||1);if(w===W&&h===Hh&&d===dpr)return;W=w;Hh=h;dpr=d;c.width=Math.round(w*d);c.height=Math.round(h*d);wd=w>900};
 /* where each pane stands when the Reel is open: depth, and what rides on it */
-const Z=()=>wd?[-.40,0,.66,1.02]:[-.24,0,.34,.62];
+// on a phone the stack is composed for the room it has: wide and deep in a low one, stepping down in a high one
+let tall=0;const Z=()=>wd?[-.40,0,.66,1.02]:[mix(-.36,-.24,tall),0,mix(.46,.34,tall),mix(.80,.62,tall)];
 const draw=(ms,pf,force)=>{size();film();if(!ready)return;
 const cyc=(ms/1000)%15,O=force??(calm?1:(ss(.9,3.3,cyc)-ss(12.4,14.5,cyc))),o=O*(1-ss(0,.42,pf));
 tx+=(mx-tx)*.06;ty+=(my-ty)*.06;
 const box=c.parentElement.parentElement.querySelector('.stage').getBoundingClientRect(),cr=c.getBoundingClientRect();
+tall=lim(box.height/box.width,.95,1.6);
 // fit the stack, as it stands now, into the space beside the name
-const by=mix(-.10,wd?-.585:-.5,o),bp=mix(0,.05,o),st=i=>ss(0,1,lim(o,[0,0,.1,.18][i],[.8,.85,.93,1][i])),z=Z(),D=z.map((d,i)=>d*st(i)+(i-1)*.004),L=wd?[0,0,0,0]:[.05,0,-.45,-.53].map((d,i)=>d*st(i));
+const by=mix(-.10,wd?-.585:mix(-.60,-.5,tall),o),bp=mix(0,.05,o),st=i=>ss(0,1,lim(o,[0,0,.1,.18][i],[.8,.85,.93,1][i])),z=Z(),D=z.map((d,i)=>d*st(i)+(i-1)*.004),L=wd?[0,0,0,0]:[mix(.03,.05,tall),0,mix(-.12,-.45,tall),mix(-.17,-.53,tall)].map((d,i)=>d*st(i));
 let x0=9,x1=-9,y0=9,y1=-9;D.forEach((d,i)=>{for(const a of[-.292,.292])for(const b0 of[-.52,.52]){const b=b0+L[i];const x=Math.cos(by)*a+Math.sin(by)*d,y=Math.sin(bp)*Math.sin(by)*a+Math.cos(bp)*b-Math.sin(bp)*Math.cos(by)*d,w=5.2/(5.2+Math.cos(bp)*Math.sin(by)*a-Math.sin(bp)*b-Math.cos(bp)*Math.cos(by)*d);x0=Math.min(x0,x*w);x1=Math.max(x1,x*w);y0=Math.min(y0,y*w);y1=Math.max(y1,y*w)}});
 const lab=wd?24:20;let H=Math.min(box.width/(x1-x0),(box.height-lab)/(y1-y0)),X=mix(box.left+box.width*(wd?.6:.5),wd?box.right-x1*H:box.left+(box.width-(x1+x0)*H)/2,ss(0,.5,o))-cr.left,Y=box.top+lab+(box.height-lab-(y1-y0)*H)/2+y1*H-cr.top;
 let yaw=by+(Math.sin(ms/2600)*.02+tx*.05)*(wd?1:.6),pit=bp+Math.sin(ms/3300)*.008+ty*.035;
@@ -91,7 +93,8 @@ b.style.opacity=ca;b.style.transform=`translate(${Math.min(innerWidth-14-b.offse
 };
 c.at=(s,pf=0,o)=>draw(s*1000,pf,o);
 let pf=0;const where=()=>hero.progress?hero.progress():0;
-const loop=n=>{if(!on)return;if(!t0)t0=n;pf=where();if(!c.hold)draw(n-t0,pf);if(calm&&(ready&1))return;requestAnimationFrame(loop)};
+let nap=false;hero.wake=()=>{if(nap&&on){nap=false;if(!calm)v.play().catch(()=>{});requestAnimationFrame(loop)}};
+const loop=n=>{if(!on)return;if(hero.classList.contains('off')){nap=true;v.pause();return}if(!t0)t0=n;pf=where();if(!c.hold)draw(n-t0,pf);if(calm&&(ready&1))return;requestAnimationFrame(loop)};
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
 new IntersectionObserver(([e])=>{const w=on;on=e.isIntersecting;if(on){if(!calm)v.play().catch(()=>{});if(!w||!last){last=1;requestAnimationFrame(loop)}}else{v.pause();if(!calm){c.width=c.height=1;W=0}}}).observe(c);
 Promise.all(['plate','logo','title','b1','b2'].map(pic)).then(()=>{ready|=2;if(calm)requestAnimationFrame(loop)});

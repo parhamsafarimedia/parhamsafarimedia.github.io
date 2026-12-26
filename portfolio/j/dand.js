@@ -31,7 +31,7 @@ else if(K==1){float a=(1.-smoothstep(.86,1.,r))*T.x;float n=sqrt(max(0.,1.-r*r))
 else if(K==2){float a=(.05+.20*smoothstep(.25,.9,r))*(1.-smoothstep(.86,1.04,r))*T.x;vec3 c=mix(vec3(.50,.62,1.),vec3(1.,.98,.94),smoothstep(.7,-.8,u.y-u.x*.4));o=vec4(c*a,a);}
 else{vec2 q=(gl_FragCoord.xy/V-T.xy)*vec2(V.x/V.y,1.);float a=smoothstep(T.z*2.6,T.z*2.6-1.3,length(q)*1.);a=T.z<=0.?0.:max(a,smoothstep(.72,1.,T.z));vec3 c=vec3(.966,.97,.974);o=vec4(c*a,a);}}`;
 const mk=(vs,fs)=>{const p=g.createProgram();[[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,fs]].forEach(([k,s])=>{const h=g.createShader(k);g.shaderSource(h,s);g.compileShader(h);g.attachShader(p,h)});g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw g.getProgramInfoLog(p)+g.getShaderInfoLog(g.getAttachedShaders(p)[0])+g.getShaderInfoLog(g.getAttachedShaders(p)[1]);const u={};for(let i=0;i<g.getProgramParameter(p,g.ACTIVE_UNIFORMS);i++){const n=g.getActiveUniform(p,i).name;u[n]=g.getUniformLocation(p,n)}return{p,u}};
-const S=mk(SV,SF),P=mk(PV,PF),small=()=>innerWidth<901,N=small()?128:168,HA=small()?20:25,FLY=70;
+const VH=()=>self.VH?self.VH():innerHeight;const S=mk(SV,SF),P=mk(PV,PF),small=()=>innerWidth<901,N=small()?104:168,HA=small()?17:25,FLY=70;
 K.classList.add('d3');K.append(cv);
 // the shape of one seed
 const vb=[],ib=[];const rib=(f,n)=>{const s=vb.length/4;for(let i=0;i<=n;i++)vb.push(i/n,-1,f,0,i/n,1,f,0);for(let i=0;i<n;i++){const k=s+i*2;ib.push(k,k+1,k+2,k+2,k+1,k+3)}};rib(-1,5);for(let i=0;i<HA;i++)rib(i/HA*6.2832+.001,3);
@@ -43,7 +43,7 @@ const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(20261225);
 const dirs=[...Array(N)].map((_,i)=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),f=i*2.39996;return[r*Math.cos(f),y,r*Math.sin(f)]}).filter(d=>!(d[1]>.93)).sort((a,b)=>a[2]-b[2]);
 // where the heads stand: x, y in the section; r radius; z depth; b softness; m 0 behind the film, 2 in front of it
 let on=false,W=0,H=0,dpr=1,heads=[],box=[0,0,0,0],txt=[0,0,0,0],rad=0,F=1500,goal=0,fly=[],ready=false;
-const place=()=>{const k=K.getBoundingClientRect(),b=K.querySelector('.box').getBoundingClientRect(),st=K.querySelector('.film').getBoundingClientRect();W=K.clientWidth;H=K.offsetHeight;dpr=Math.min(devicePixelRatio||1,small()?2:1.6,Math.sqrt(5.2e6/(W*H)));
+const place=()=>{const k=K.getBoundingClientRect(),b=K.querySelector('.box').getBoundingClientRect(),st=K.querySelector('.film').getBoundingClientRect();W=K.clientWidth;H=K.offsetHeight;dpr=Math.min(devicePixelRatio||1,1.6,Math.sqrt(5.2e6/(W*H)));
 if(on||calm)fit();const L=b.left-k.left,T=b.top-k.top,R=L+b.width,B=T+b.height,bw=b.width,gx=L;box=[(L+R)/2,(T+B)/2,bw/2,b.height/2];rad=parseFloat(getComputedStyle(K.querySelector('.box')).borderRadius)||0;F=Math.max(1100,W*1.05);
 const f=st.bottom-k.top;let q;
 if(small()){const h=H-f,u=W/390;q=[[.50*W,f+h*.40,64*u,-90,0,2],[.86*W,f+h*.34,58*u,-40,0,2],[.16*W,f+h*.47,76*u,30,0,2],[.69*W,f+h*.66,92*u,80,0,2],[1.0*W,f+h*.86,96*u,170,0,2],[.01*W,f+h*.98,86*u,190,0,2]];goal=3}
@@ -76,7 +76,7 @@ const parts=()=>{const o=[],R=[],quad=(k,h,s,w)=>{const b=o.length/6;for(const[a
 for(const h of[...heads].sort((a,b)=>a.z-b.z)){const b=o.length/6,n=14,ex=h.x+(h.x<W/2?-1:1)*-h.r*.10+Math.sin(h.ph*3)*h.r*.25,ey=box[1]+(H+70-box[1])*(F-h.z)/F,w=h.r*.052+h.b*.8;for(let i=0;i<=n;i++){const t=i/n,q=1-t,x=(h.x+h.dx)*q*q+(h.x*.7+ex*.3)*2*q*t+ex*t*t,y=(h.y+h.dy)*(1-t)+ey*t,ww=w*(1+.35*t);for(const s of[-1,1])o.push(x+s*ww,y,h.z,.25+h.b*.07,s,t)}R.push([0,b,h,(n+1)*2]);quad(1,h,h.r*.15+h.b*.5,0);quad(2,h,h.r*1.06+h.b,0)}
 return[new Float32Array(o),R]};
 const draw=()=>{if(!ready)return;g.viewport(0,0,cv.width,cv.height);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);
-let ex=0,ey=0,ez=0,wh=0;const cx=box[0],cy=box[1],G=heads[goal];if(blow>0){const e=Math.min(1,blow/.66),s=e*e*(3-2*e);const vy=H-innerHeight/2,vx=W/2;ez=(F-G.z)*(1-1/(1+13*Math.pow(s,2.2)));const w=(F-G.z-ez)/F,a=Math.min(1,s*1.5),k=a*a*(3-2*a);
+let ex=0,ey=0,ez=0,wh=0;const cx=box[0],cy=box[1],G=heads[goal];if(blow>0){const e=Math.min(1,blow/.66),s=e*e*(3-2*e);const vy=H-VH()/2,vx=W/2;ez=(F-G.z)*(1-1/(1+13*Math.pow(s,2.2)));const w=(F-G.z-ez)/F,a=Math.min(1,s*1.5),k=a*a*(3-2*a);
 // the camera moves so that the head comes to the middle of the screen
 const tx=G.x+(vx-G.x)*k,ty=G.y+(vy-G.y)*k;ex=(G.x+G.dx)-(tx-W/2+(W/2-cx)*1)*w-cx-(cx-W/2)*0;ey=(G.y+G.dy)-(ty-cy)*w-cy;ex=(G.x+G.dx)-(tx-cx)*w-cx;wh=Math.max(0,Math.min(1,(blow-.33)/.17))}
 const U=u=>{g.uniform2f(u.V,W,H);g.uniform2f(u.C,cx,cy);g.uniform1f(u.F,F);g.uniform3f(u.E,ex,ey,ez)};
@@ -85,8 +85,8 @@ const[pd,R]=parts();g.useProgram(P.p);U(P.u);g.bindVertexArray(VP);g.bindBuffer(
 const clip=h=>{if(h.m||blow>0){g.disable(g.SCISSOR_TEST);return[[0,0,W,H]]}const L=box[0]-box[2],r=box[0]+box[2];return h.sx<box[0]?[[0,0,L,H]]:[[r,0,W-r,H]]};
 for(const k of[0,2,1])for(const[t,b,h,n]of R){if(t!==k)continue;const c=clip(h)[0];g.enable(g.SCISSOR_TEST);g.scissor(c[0]*dpr,c[1]*dpr,c[2]*dpr,c[3]*dpr);g.uniform1i(P.u.K,t);g.uniform4f(P.u.T,(t===0?(h.b?.5:1):t===1?.9:1)*(t===2?1:fade),0,0,0);g.drawArrays(g.TRIANGLE_STRIP,b,n||4)}
 g.disable(g.SCISSOR_TEST);const n=inst();g.useProgram(S.p);U(S.u);g.uniform1f(S.u.W,1/Math.min(dpr,1.5));g.uniform4f(S.u.B,...(blow>0?[-1e5,0,1,1]:box));g.uniform4f(S.u.X,...(blow>0?[-1e5,0,1,1]:txt));g.uniform1f(S.u.R,rad);g.uniform1f(S.u.Z,1-fade);g.bindVertexArray(VA);g.bindBuffer(g.ARRAY_BUFFER,DB);g.bufferSubData(g.ARRAY_BUFFER,0,D,0,n*12);g.drawElementsInstanced(g.TRIANGLES,ib.length,g.UNSIGNED_SHORT,0,n);
-if(wh>0){g.useProgram(P.p);g.bindVertexArray(VP);g.bindBuffer(g.ARRAY_BUFFER,PB);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,0,0,0,0,1,-1,0,0,0,0,-1,1,0,0,0,0,1,1,0,0,0,0]),g.DYNAMIC_DRAW);g.uniform1i(P.u.K,3);g.uniform2f(P.u.V,cv.width,cv.height);g.uniform4f(P.u.T,.5,innerHeight/2/H,wh,0);g.drawArrays(g.TRIANGLE_STRIP,0,4)}g.bindVertexArray(null)};
-let run=0;const loop=t=>{run=0;if(!on)return;const dt=Math.min(.04,(t-lt)/1000||.016);lt=t;sim(dt);draw();run=requestAnimationFrame(loop)};
+if(wh>0){g.useProgram(P.p);g.bindVertexArray(VP);g.bindBuffer(g.ARRAY_BUFFER,PB);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,0,0,0,0,1,-1,0,0,0,0,-1,1,0,0,0,0,1,1,0,0,0,0]),g.DYNAMIC_DRAW);g.uniform1i(P.u.K,3);g.uniform2f(P.u.V,cv.width,cv.height);g.uniform4f(P.u.T,.5,VH()/2/H,wh,0);g.drawArrays(g.TRIANGLE_STRIP,0,4)}g.bindVertexArray(null)};
+let run=0;const loop=t=>{run=0;if(!on)return;if(small()&&blow<=0&&t-lt<30){run=requestAnimationFrame(loop);return}const dt=Math.min(.04,(t-lt)/1000||.016);lt=t;sim(dt);draw();run=requestAnimationFrame(loop)};
 const start=()=>{if(on&&!run&&!calm)run=requestAnimationFrame(loop)};
 const lay=()=>{const f=!ready;if(K.offsetHeight===H&&K.clientWidth===W&&!f)return;place();if(f){{const h=heads[1];dirs.forEach((d,i)=>{if(d[0]*.8-d[1]*.5>.25&&rnd()<.62){h.on[i]=0;h.back[i]=1e9}})}seed0();for(let i=0;i<60;i++)sim(.05)}draw()};
 new ResizeObserver(lay).observe(K);lay();
